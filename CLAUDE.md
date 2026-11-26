@@ -50,3 +50,4 @@ In the main folder, keep only project-level files: LICENSE, README.md, CLAUDE.md
 # Navigation map
 When specs are created, list each one here with a one-line note on when to read it.
 - docs/tech-stack.md: read before adding, replacing or questioning a library.
+- docs/roadmap/roadmap.md: read at the start of a session, then the current step's file.
