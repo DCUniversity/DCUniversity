@@ -21,6 +21,8 @@ The website is an engine that reads a Markdown-based slide format and renders an
 - Free, static hosting. Everything runs in the browser. No accounts, no backend.
 - Dark theme first. Desktop first; phone support later. Offline/installable later.
 - No performance budget for now.
+- Older browsers are not a target for now.
+- Code highlighting: only Python is needed for now. Java and JavaScript might be added in the future, but this is very uncertain.
 
 # How to work (spec-driven development)
 - Every feature gets a spec in /docs, written by you and approved by the user BEFORE any code is written.
@@ -29,10 +31,22 @@ The website is an engine that reads a Markdown-based slide format and renders an
 - Every function must have at least one unit test. Also test the parser, validation of all content files, rendering and navigation. Tests live in /tests, not next to the source code.
 - Chosen stack: TypeScript + React + Vite.
 - Test tools: Vitest for unit tests; Playwright for browser tests (navigation, resume). Do not install Playwright until the website work starts.
-- Other tools (Markdown parser, syntax highlighter, animation) are NOT chosen yet. Discuss them with the user before adding any dependency.
+- Markdown parser (for the slides only): remark (unified ecosystem). It is ESM-only, so the project uses ESM everywhere (`"type": "module"` in package.json, no CommonJS config files).
+- Syntax highlighter: Shiki, used directly (no layer for swapping highlighters), with the Oniguruma (WASM) regex engine.
+- Animation library: Motion.
+- Discuss any new tool with the user before adding it as a dependency.
+
+# How to discuss and decide
+- Never recommend anything (a tool, a library, an approach) without showing the user a comparison of the options first.
+- Work one step at a time. Discuss one topic at a time and never bundle several decisions into the same discussion. Wait for the user's decision before moving to the next topic.
+- When comparing tools, do not use learning curve as a criterion. This is an AI-first, spec-driven project, so what matters is documentation availability (quality, completeness, examples, and how well it is covered in AI training data and up-to-date references).
+- When a comparison rates anything on a scale (low/medium/high, very high, etc.), such as compatibility, performance, size, accuracy, documentation or AI coverage, state what each rating is based on: a measurement, a cited source, or Claude's own impression. Mark unverified ratings as such, and never present an impression as a measured fact. Prefer concrete facts (sizes, supported versions, documented behaviours) over scale ratings.
+- Before writing anything to CLAUDE.md, show the user the exact text to be added and wait for approval.
+- Before writing anything anywhere else (code, specs, content), show the user the plan first and wait for approval.
 
 # What should the main file structure be?
 In the main folder, keep only project-level files: LICENSE, README.md, CLAUDE.md, and the configuration files the chosen tools require (e.g. package.json). Source code goes in /src, specs in /docs, lesson content (the Markdown decks, organized as subject/group/deck.md) in /content, and all automated tests in /tests (kept separate from the source, mirroring the structure of /src). The /docs folder has all the instructions you have to follow to build the website or the slides. The /docs, /src, /content and /tests folders will be the only folders you will be allowed to access. You shouldn't access anything else. If you need to access other folders, ask for permission.
 
 # Navigation map
-No specs exist yet. When they are created, list each one here with a one-line note on when to read it.
+When specs are created, list each one here with a one-line note on when to read it.
+- docs/tech-stack.md: read before adding, replacing or questioning a library.
