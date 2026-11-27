@@ -2,8 +2,9 @@
 
 ## Markdown parser: remark (slides only)
 - Chosen: gives a syntax tree with line and column on every node, which our
-  precise parser errors need. Phase 2 will use another stack, so it did not
-  influence this choice.
+  precise parser errors need. Phase 2's stack is not decided: it is not tied to
+  the current one and may or may not differ. So Phase 2 did not influence this
+  choice.
 - markdown-it discarded: line ranges only, no columns.
 - marked discarded: weak error positions, hard to extend with custom syntax.
 - MDX discarded: puts JSX in content, against "I only write Markdown".

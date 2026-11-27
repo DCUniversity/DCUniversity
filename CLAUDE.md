@@ -8,7 +8,7 @@ DCUniversity is a free, open teaching environment. Content is in Portuguese. It 
 # How the slides work
 The website is an engine that reads a Markdown-based slide format and renders animated slides. Slides are never hand-built. Once the site exists, your job is only to write the Markdown the site understands.
 
-- Hierarchy: **Group** (folder) > **Deck** (one .md file, one topic, roughly 10-25 slides) > **Slide** (one idea).
+- Hierarchy: **Subject** (folder, e.g. python) > **Group** (folder) > **Deck** (one .md file, one topic, roughly 10-25 slides) > **Slide** (one idea).
 
 - The homepage lists groups and decks, mirroring the folder structure.
 - Click-to-advance navigation. Syntax highlighting always. Code is shown, not run.
@@ -43,6 +43,8 @@ The website is an engine that reads a Markdown-based slide format and renders an
 - When a comparison rates anything on a scale (low/medium/high, very high, etc.), such as compatibility, performance, size, accuracy, documentation or AI coverage, state what each rating is based on: a measurement, a cited source, or Claude's own impression. Mark unverified ratings as such, and never present an impression as a measured fact. Prefer concrete facts (sizes, supported versions, documented behaviours) over scale ratings.
 - Before writing anything to CLAUDE.md, show the user the exact text to be added and wait for approval.
 - Before writing anything anywhere else (code, specs, content), show the user the plan first and wait for approval.
+- Whenever a question can be answered by picking from choices (yes/no, choosing between stacks or other options, etc.), ask it with the AskUserQuestion tool. Use plain text only for questions that need an elaborate answer.
+- Show the comparison (table and examples) in the chat first, and only then use the AskUserQuestion tool. Both can happen in the same reply.
 
 # What should the main file structure be?
 In the main folder, keep only project-level files: LICENSE, README.md, CLAUDE.md, and the configuration files the chosen tools require (e.g. package.json). Source code goes in /src, specs in /docs, lesson content (the Markdown decks, organized as subject/group/deck.md) in /content, and all automated tests in /tests (kept separate from the source, mirroring the structure of /src). The /docs folder has all the instructions you have to follow to build the website or the slides. The /docs, /src, /content and /tests folders will be the only folders you will be allowed to access. You shouldn't access anything else. If you need to access other folders, ask for permission.
