@@ -58,5 +58,10 @@ Returning opens that slide from its first step. If the deck now has fewer slides
 
 If a deck is edited, the saved number is kept as it is.
 
+## Parser errors
+Decks are parsed at build time. The browser receives ready slide data, not Markdown.
+The parser stops at the first error and the build fails.
+An error gives the file, line, column and reason.
+
 ## Open
 - Animation data

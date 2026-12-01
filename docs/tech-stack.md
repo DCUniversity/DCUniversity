@@ -9,6 +9,8 @@
 - marked discarded: weak error positions, hard to extend with custom syntax.
 - MDX discarded: puts JSX in content, against "I only write Markdown".
 - Accepted cost: ESM-only (no problem, we use no CommonJS).
+- Runs at build time, not in the browser: the browser receives ready slide data,
+  so a broken deck is never published.
 
 ## Syntax highlighter: Shiki with the Oniguruma (WASM) engine
 - Chosen: can target lines and parts of a line, and has many dark themes.
