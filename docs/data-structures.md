@@ -60,4 +60,3 @@ If a deck is edited, the saved number is kept as it is.
 
 ## Open
 - Animation data
-- Parser errors

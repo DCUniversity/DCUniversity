@@ -62,3 +62,4 @@ When specs are created, list each one here with a one-line note on when to read 
 - docs/roadmap/roadmap.md: read at the start of a session, then the current step's file.
 - docs/problems/problems.md: read at the start of a session.
 - docs/data-structures.md: read before changing content layout, index files or data types.
+- docs/slide-format.md: read before writing decks or changing the parser.
