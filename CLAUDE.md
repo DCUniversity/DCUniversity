@@ -44,12 +44,21 @@ The website is an engine that reads a Markdown-based slide format and renders an
 - Before writing anything to CLAUDE.md, show the user the exact text to be added and wait for approval.
 - Before writing anything anywhere else (code, specs, content), show the user the plan first and wait for approval.
 - Whenever a question can be answered by picking from choices (yes/no, choosing between stacks or other options, etc.), ask it with the AskUserQuestion tool. Use plain text only for questions that need an elaborate answer.
-- Show the comparison (table and examples) in the chat first, and only then use the AskUserQuestion tool. Both can happen in the same reply.
+- Text written before an AskUserQuestion box may not be visible to the user, so put everything needed to decide inside the box: each option's example, advantages and disadvantages go in its preview.
 
 # What should the main file structure be?
 In the main folder, keep only project-level files: LICENSE, README.md, CLAUDE.md, and the configuration files the chosen tools require (e.g. package.json). Source code goes in /src, specs in /docs, lesson content (the Markdown decks, organized as subject/group/deck.md) in /content, and all automated tests in /tests (kept separate from the source, mirroring the structure of /src). The /docs folder has all the instructions you have to follow to build the website or the slides. The /docs, /src, /content and /tests folders will be the only folders you will be allowed to access. You shouldn't access anything else. If you need to access other folders, ask for permission.
+
+# Problems log
+- Mistakes and recurring problems are recorded in docs/problems/ so they are not repeated.
+- Layout: problems.md is the index. Folders group by kind of work, with one file per problem.
+- Each file has: title, Status, Date, Problem, Cause, Tried, Rule.
+- The index lists each problem with a link, status and rule. Keep it in sync with the files.
+- When a mistake or recurring problem happens, propose an entry.
 
 # Navigation map
 When specs are created, list each one here with a one-line note on when to read it.
 - docs/tech-stack.md: read before adding, replacing or questioning a library.
 - docs/roadmap/roadmap.md: read at the start of a session, then the current step's file.
+- docs/problems/problems.md: read at the start of a session.
+- docs/data-structures.md: read before changing content layout, index files or data types.
