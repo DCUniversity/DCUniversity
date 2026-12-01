@@ -9,4 +9,4 @@ file. Update it when a task is finished or the plan changes.
 | 3. Math module | Not started | written when reached |
 | 4. Phone and offline support | Not started | written when reached |
 
-Already done: technology choices (see ../tech-stack.md).
+Already done: technology choices (see ../tech-stack.md); data structures spec (see ../data-structures.md).

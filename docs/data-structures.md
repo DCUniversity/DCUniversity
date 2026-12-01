@@ -1,5 +1,5 @@
 # Data structures
-Status: draft, discussion in progress
+Status: approved (nested lists in the list diagram still open)
 
 ## Content hierarchy
 Subject > Group > Deck > Slide.
@@ -59,9 +59,24 @@ Returning opens that slide from its first step. If the deck now has fewer slides
 If a deck is edited, the saved number is kept as it is.
 
 ## Parser errors
-Decks are parsed at build time. The browser receives ready slide data, not Markdown.
-The parser stops at the first error and the build fails.
-An error gives the file, line, column and reason.
+See slide-format.md.
+
+## Animation steps
+The steps of an animation are written in the deck, one per click. A test runs the deck's Python code and fails when a written value differs from what Python gives, reporting file, step, written value and real value.
+This check needs Python wherever the tests run: discuss before adding it.
+Steps that illustrate something that is not real code can turn the check off.
+Syntax belongs to the slide format spec.
+
+### Variable boxes
+One animation can show several variables at once, with no limit on their number. Any value type can be shown. Each step states the full state: every variable with its value. A variable that appears for the first time shows up; a changed one updates in place. The check compares the full state with Python.
+
+### Code blocks with steps
+There is no separate code step-through animation. A code block can have steps. Each step highlights a line and may also give the full state of the variables, shown with the same boxes as the variable boxes animation. A step without variables is plain line highlighting. Printed output is not shown. The check compares the written variables with Python. How a step names its line belongs to the slide format spec.
+
+### List diagram
+A row of cells with their indexes. Each step states the full contents of the list. A step may also mark one or more cells by index, and may mark a range of cells (a slice). Cells added or removed appear and disappear. The check compares the written contents with Python, and checks that marked indexes and ranges exist.
+
+(Not decided: nested lists, and lists of values that are not simple.)
 
 ## Open
-- Animation data
+- Nested lists in the list diagram

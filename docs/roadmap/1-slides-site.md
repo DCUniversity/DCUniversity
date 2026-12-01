@@ -21,3 +21,6 @@ Each spec needs the user's approval before the next task depends on it.
 - Test Shiki's Python grammar on f-strings, match and decorators.
 - Test that Motion can skip to the next step on a fast click.
 - Shiki Magic Move: postponed (see ../tech-stack.md).
+- Slide format: syntax for slides, titles, steps, callouts, images, tables (docs/slide-format.md has only parser errors so far).
+- Nested lists in the list diagram.
+- Python check for animation steps and remark-gfm for tables: discuss before adding.
