@@ -23,4 +23,6 @@ Each spec needs the user's approval before the next task depends on it.
 - Shiki Magic Move: postponed (see ../tech-stack.md).
 - Slide format: syntax for slides, titles, steps, callouts, images, tables (docs/slide-format.md has only parser errors so far).
 - Nested lists in the list diagram.
+- remark-directive for marked blocks: discuss before adding.
+- Design the site configuration file: a single place for values that may change (the footer text is the first one). Decide what else belongs there, and where it lives.
 - Python check for animation steps and remark-gfm for tables: discuss before adding.
