@@ -4,6 +4,7 @@ Status: approved (nested lists in the list diagram still open)
 ## Content hierarchy
 Subject > Group > Deck > Slide.
 content/<subject>/<group>/<deck>.md
+Each subject folder also has an images folder: content/<subject>/images/. It is not a group, and the index tests must ignore it.
 
 ## Index files (JSON)
 Titles are in Portuguese. The order of each list is the website order.
@@ -61,12 +62,23 @@ Returning opens that slide from its first step. If the deck now has fewer slides
 
 If a deck is edited, the saved number is kept as it is.
 
+## Site configuration
+Values that may change live in one file, src/config.json. Names are in English, values in Portuguese.
+```json
+{ "siteName": "DCU Computational University",
+  "footer": "DCU Computational University",
+  "homepageText": "...",
+  "defaultTheme": "dark",
+  "language": "pt-BR" }
+```
+siteName: homepage heading and browser tab. footer: text at the bottom left of every slide. homepageText: short text on the homepage. defaultTheme: dark for now. language: language of the site's own text for students (parser errors are always in English). Tests must fail when a value is missing. Other values may be added later through this spec.
+
 ## Parser errors
 See slide-format.md.
 
 ## Animation steps
 The steps of an animation are written in the deck, one per click. A test runs the deck's Python code and fails when a written value differs from what Python gives, reporting file, step, written value and real value.
-This check needs Python wherever the tests run: discuss before adding it.
+The check calls the Python installed on the machine, so Python is needed wherever the tests run.
 Steps that illustrate something that is not real code can turn the check off.
 Syntax belongs to the slide format spec.
 
@@ -81,7 +93,7 @@ A code block has one of two modes: highlight or reveal. In reveal mode a step sh
 ### List diagram
 A row of cells with their indexes. Each step states the full contents of the list. A step may also mark one or more cells by index, and may mark a range of cells (a slice). Cells added or removed appear and disappear. The check compares the written contents with Python, and checks that marked indexes and ranges exist.
 
-(Not decided: nested lists, and lists of values that are not simple.)
+Items may be lists (nested lists), drawn as cells inside cells.
 
-## Open
-- Nested lists in the list diagram
+Marks are index expressions written as in Python ([1], [0:2], [0][1]); the check evaluates them.
+List items may be numbers, strings, True or False, None, tuples and lists. A dictionary or any other value is an error in the list diagram. (Variable boxes still accept any value.)

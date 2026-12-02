@@ -31,7 +31,8 @@ The website is an engine that reads a Markdown-based slide format and renders an
 - Every function must have at least one unit test. Also test the parser, validation of all content files, rendering and navigation. Tests live in /tests, not next to the source code.
 - Chosen stack: TypeScript + React + Vite.
 - Test tools: Vitest for unit tests; Playwright for browser tests (navigation, resume). Do not install Playwright until the website work starts.
-- Markdown parser (for the slides only): remark (unified ecosystem). It is ESM-only, so the project uses ESM everywhere (`"type": "module"` in package.json, no CommonJS config files).
+- Animation step check: the tests call the Python installed on the machine, so Python is needed to run them (Python 3.10 or newer).
+- Markdown parser (for the slides only): remark (unified ecosystem). It is ESM-only, so the project uses ESM everywhere (`"type": "module"` in package.json, no CommonJS config files). Tables use remark-gfm. Marked blocks (:::) use remark-directive.
 - Syntax highlighter: Shiki, used directly (no layer for swapping highlighters), with the Oniguruma (WASM) regex engine.
 - Animation library: Motion.
 - Discuss any new tool with the user before adding it as a dependency.
