@@ -17,6 +17,9 @@
   own micromark extension and over fenced blocks (Markdown inside them would not
   be parsed by remark). It only builds the tree; our code turns blocks into
   slide data. ESM-only. Version to be checked with npm before pinning.
+- Literal blocks (large, steps, variables, list) use fenced blocks instead, so
+  Markdown never changes their content. Chosen over ::: with a fence inside
+  (more lines) and our own marker (parser extension).
 
 ## Syntax highlighter: Shiki with the Oniguruma (WASM) engine
 - Chosen: can target lines and parts of a line, and has many dark themes.
@@ -54,12 +57,7 @@
 - Accepted cost: layout animations do not work on SVG, so arrows that follow
   memory boxes need our own work.
 
-## Python for the animation step check
-- Chosen: the Python installed on the machine, called by the tests. No new npm
-  dependency.
-- Pyodide (Python in WebAssembly) discarded: new dependency with a large
-  download, slower start, and not the Python used daily.
-- No check discarded: a wrong value would reach the student.
-- Accepted cost: Python must be installed wherever tests run, including a future
-  CI service.
-- Minimum version: Python 3.10 (the match statement needs it).
+## No check of animation values against Python
+- Dropped: the goal is that slides render correctly, not that the code in them
+  is right.
+- Accepted cost: a wrong value can reach the student.
