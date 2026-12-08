@@ -1,0 +1,47 @@
+# File layout
+Status: approved
+
+## Root
+Only project files and the configuration files tools require: LICENSE, README.md, CLAUDE.md, package.json, tsconfig.json, vite.config.ts, and index.html (kept in the root as Vite's default).
+dist/ is the build output. It is generated, ignored by git, and never edited.
+
+## src
+```
+src/
+  config.json          site configuration (see data-structures.md)
+  types/               slide data types, shared by compiler and app
+  compiler/            the Markdown reader, run at build time as a Vite plugin
+                       (Node only): reads /content, turns decks and indexes
+                       into slide data, runs all content checks
+  app/                 the website, in the browser
+    main.tsx
+    public/            files copied as-is (favicon); Vite publicDir
+    pages/             homepage, deck page, dev error screen
+    components/
+      layouts/         cover, section title, normal slide
+      blocks/          cards, callout, table, code block, big text...
+      animations/      the animation catalog
+    progress/          saved progress
+    styles/            theme
+```
+app must never import from compiler. Steps are drawn by the components and run top to bottom by the slide layout; there is no separate steps logic.
+
+## Build
+The compiler runs inside Vite, in both dev mode and build. Slide data goes straight into the site; no generated folder is written. Deck images are copied to dist with the same path (content/python/images/caixa.svg becomes dist/content/python/images/caixa.svg).
+
+## tests
+A mirror of src, plus three folders:
+```
+tests/
+  compiler/  app/  types/   mirror of src
+  test-decks/               sample decks for tests: valid ones, broken ones,
+                            and a fake content tree with index.json and images
+  content-check/            checks every real deck in /content
+  e2e/                      Playwright browser tests (from task 1.6)
+```
+
+## Naming
+- React components: PascalCase, file name = component name (Callout.tsx).
+- Other code: camelCase (parseDeck.ts).
+- Tests: same name plus .test (Callout.test.tsx).
+- Content: see data-structures.md.
