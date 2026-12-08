@@ -4,7 +4,7 @@ Each spec needs the user's approval before the next task depends on it.
 
 ## Tasks, in order
 1.1 Spec: slide format (done)
-1.2 Spec: file layout
+1.2 Spec: file layout (done)
 1.3 Spec: animation catalog
 1.4 Spec: visual style (dark theme)
 1.5 Spec: interactions (navigation, saved progress, homepage)

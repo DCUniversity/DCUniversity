@@ -58,8 +58,9 @@ In the main folder, keep only project-level files: LICENSE, README.md, CLAUDE.md
 
 # Navigation map
 When specs are created, list each one here with a one-line note on when to read it.
-- docs/tech-stack.md: read before adding, replacing or questioning a library.
+- docs/specs/tech-stack.md: read before adding, replacing or questioning a library.
 - docs/roadmap/roadmap.md: read at the start of a session, then the current step's file.
 - docs/problems/problems.md: read at the start of a session.
-- docs/data-structures.md: read before changing content layout, index files or data types.
-- docs/slide-format.md: read before writing decks or changing the parser.
+- docs/specs/data-structures.md: read before changing content layout, index files or data types.
+- docs/specs/slide-format.md: read before writing decks or changing the parser.
+- docs/specs/file-layout.md: read before creating, moving or renaming files or folders.
