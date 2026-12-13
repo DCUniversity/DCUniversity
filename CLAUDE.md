@@ -19,7 +19,7 @@ The website is an engine that reads a Markdown-based slide format and renders an
 
 # Constraints
 - Free, static hosting. Everything runs in the browser. No accounts, no backend.
-- Dark theme first. Desktop first; phone support later. Offline/installable later.
+- Light and dark themes. Desktop first; phone support later. Offline/installable later.
 - No performance budget for now.
 - Older browsers are not a target for now.
 - Code highlighting: only Python is needed for now. Java and JavaScript might be added in the future, but this is very uncertain.
@@ -29,11 +29,6 @@ The website is an engine that reads a Markdown-based slide format and renders an
 - Specs are split by topic (e.g. slide format, animation catalog, visual style, interactions, data structures, file layout). Read the relevant spec before working on that area.
 - Specs stay as living reference. If the code needs to differ from a spec, update the spec first and get approval.
 - Every function must have at least one unit test. Also test the parser, validation of all content files, rendering and navigation. Tests live in /tests, not next to the source code.
-- Chosen stack: TypeScript + React + Vite.
-- Test tools: Vitest for unit tests; Playwright for browser tests (navigation, resume). Do not install Playwright until the website work starts.
-- Markdown parser (for the slides only): remark (unified ecosystem). It is ESM-only, so the project uses ESM everywhere (`"type": "module"` in package.json, no CommonJS config files). Tables use remark-gfm. Marked blocks (:::) use remark-directive.
-- Syntax highlighter: Shiki, used directly (no layer for swapping highlighters), with the Oniguruma (WASM) regex engine.
-- Animation library: Motion.
 - Discuss any new tool with the user before adding it as a dependency.
 
 # How to discuss and decide
@@ -51,14 +46,11 @@ In the main folder, keep only project-level files: LICENSE, README.md, CLAUDE.md
 
 # Problems log
 - Mistakes and recurring problems are recorded in docs/problems/ so they are not repeated.
-- Layout: problems.md is the index. Folders group by kind of work, with one file per problem.
-- Each file has: title, Status, Date, Problem, Cause, Tried, Rule.
-- The index lists each problem with a link, status and rule. Keep it in sync with the files.
-- When a mistake or recurring problem happens, propose an entry.
+- When a mistake or recurring problem happens, propose an entry, following the format in docs/problems/problems.md.
 
 # Navigation map
 When specs are created, list each one here with a one-line note on when to read it.
-- docs/specs/tech-stack.md: read before adding, replacing or questioning a library.
+- docs/specs/tech-stack.md: read before writing code, or adding, replacing or questioning a library.
 - docs/roadmap/roadmap.md: read at the start of a session, then the current step's file.
 - docs/problems/problems.md: read at the start of a session.
 - docs/specs/data-structures.md: read before changing content layout, index files or data types.

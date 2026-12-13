@@ -1,5 +1,14 @@
 # Technology choices and why
 
+## Base: TypeScript + React + Vite
+- ESM everywhere (remark is ESM-only): "type": "module" in package.json, no
+  CommonJS config files.
+
+## Tests: Vitest and Playwright
+- Vitest for unit tests.
+- Playwright for browser tests (navigation, resume). Not installed until the
+  website work starts.
+
 ## Markdown parser: remark (slides only)
 - Chosen: gives a syntax tree with line and column on every node, which our
   precise parser errors need. Phase 2's stack is not decided: it is not tied to
