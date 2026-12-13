@@ -61,7 +61,7 @@ mark=['caio']
 ```
 
 ## Call stack (stack)
-Piled frames, newest on top. A step lists the frames from oldest to newest. A frame is a line name: followed by its variables, one name=value per line, indented by two spaces. A frame may have no variables. Variables are drawn like variable boxes.
+Piled frames, newest on top. A step lists the frames from oldest to newest. A frame is a line name: followed by its variables, one name=value per line, indented by two spaces. A frame may have no variables. Variables are drawn as `name = value` text lines inside the frame.
 
 A variable line before any frame, any other indentation, or a repeated variable in one frame is an error.
 
