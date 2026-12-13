@@ -75,19 +75,8 @@ siteName: homepage heading and browser tab. footer: text at the bottom left of e
 See slide-format.md.
 
 ## Animation steps
-The steps of an animation are written in the deck, one per click. The code is not run and the written values are not compared with Python; tests only verify that slides are read and rendered correctly. Syntax belongs to the slide format spec.
-
-### Variable boxes
-One animation can show several variables at once, with no limit on their number. Any value type can be shown. Each step states the full state: every variable with its value. A variable that appears for the first time shows up; a changed one updates in place. Each variable is drawn as a box that holds its value and shows the variable name as a label. It does not have to look like a physical box; the exact look belongs to the visual style spec.
+The steps of an animation are written in the deck, one per click. Tests only verify that slides are read and rendered correctly. The animations and their syntax are in animation-catalog.md.
 
 ### Code blocks with steps
 There is no separate code step-through animation. A code block can have steps. Each step highlights a line and may also give the full state of the variables, shown with the same boxes as the variable boxes animation. A step without variables is plain line highlighting. Printed output is not shown. How a step names its line belongs to the slide format spec.
 A code block has one of two modes: highlight or reveal. In reveal mode a step shows its line and all earlier ones.
-
-### List diagram
-A row of cells with their indexes. Each step states the full contents of the list. A step may also mark one or more cells by index, and may mark a range of cells (a slice). Cells added or removed appear and disappear. A marked index or range that does not exist is an error.
-
-Items may be lists (nested lists), drawn as cells inside cells.
-
-Marks are index expressions written as in Python ([1], [0:2], [0][1]).
-List items may be numbers, strings, True or False, None, tuples and lists. A dictionary or any other value is an error in the list diagram. (Variable boxes still accept any value.)

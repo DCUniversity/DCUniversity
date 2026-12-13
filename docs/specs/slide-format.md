@@ -23,12 +23,12 @@ A body can hold:
 - code block with line numbers and Python syntax colors
 - big centered text (it must be marked, since the first paragraph is the description)
 - highlighted question line: large text with a code part in a highlight color
-- analogies, drawn by animations from the catalog. They are optional and never required to explain a topic. The first one is the variable box (see data-structures.md).
+- analogies, drawn by animations from the catalog. They are optional and never required to explain a topic. The catalog is in animation-catalog.md.
 
 A slide can have steps: one slide whose body changes with each click, instead of several slides. Only two things have steps:
 - Lists: every list (unordered or ordered) is revealed item by item, one click per item. There is no way to show a list all at once.
 - Code: one feature with two modes, chosen per code block: highlight (all lines visible, one lit at a time) or reveal (lines hidden until their click). Without steps, a code block is shown whole.
-Other blocks have no steps; the animations in the catalog have their own (see data-structures.md).
+Other blocks have no steps; the animations in the catalog have their own (see animation-catalog.md).
 
 When a slide has several blocks with steps (lists, code with steps, animations), clicks run top to bottom: each block finishes all its steps before the next one starts.
 
@@ -39,7 +39,7 @@ Text in paragraphs, list items and table cells allows only bold (**word**) and i
 Only what this spec describes is allowed. Any other Markdown, such as quotes (>), horizontal lines (---) and raw HTML, including HTML comments, is an error.
 
 ## Code blocks
-A normal code block is a fenced block marked python. A block with no language, or with any other name, is an error. The only other fenced block names are the literal blocks (large, steps, variables, list).
+A normal code block is a fenced block marked python. A block with no language, or with any other name, is an error. The only other fenced block names are the literal blocks (large, steps, variables, list, dict, stack).
 
 ## Code steps
 A code block is a standard fenced block. Its steps are written right after it in a fenced block named steps, with the mode as a setting. Each step starts with a line holding the code line number followed by a colon. Optionally, the full state of the variables follows, one name=value pair per line. A blank line separates steps, with the same blank line rules as the variables block.
@@ -70,38 +70,7 @@ The mode setting is required: a steps block without it, or with any value other 
 A steps block must come right after a python block (blank lines between them are allowed). A steps block anywhere else is an error.
 
 ## Animations
-An animation is a fenced block that lists its steps, one per click. Each step gives the full state, with values written as in Python.
-
-variables: each line holds one name=value pair, split at the first =. A blank line separates steps. Several blank lines count as one, and blank lines at the start or end of the block are ignored.
-````markdown
-```variables
-a=2
-
-a=2
-b='oi'
-
-a=5
-b='oi'
-```
-````
-
-list: each step is a line with the list name and the full list (name=value), optionally followed by a line mark= with an index expression written exactly as in Python: [1], [0:2], or [0][1] for a nested list. A blank line separates steps, with the same blank line rules as the variables block. A list cannot be named mark.
-````markdown
-```list
-nomes=['ana', 'bia']
-
-nomes=['ana', 'bia', 'caio']
-mark=[1]
-
-nomes=['ana', 'bia', 'caio']
-mark=[0:2]
-
-m=[[1, 2], [3, 4]]
-mark=[0][1]
-```
-````
-Items of a list may themselves be lists, e.g. m=[[1, 2], [3, 4]]. Other allowed items: numbers, strings, True, False, None and tuples. Anything else is an error.
-A value that is not valid Python, or a mark outside the list, is an error.
+See animation-catalog.md.
 
 ## Images
 Images use standard Markdown and are a kind of body content. Image files live in an images folder inside each subject, and are shared by all its decks; a deck refers to a file by name:
@@ -122,7 +91,7 @@ Tables are standard Markdown tables, read with the remark-gfm add-on:
 (The look of a table belongs to the visual style spec.)
 
 ## Literal blocks
-Large code, code steps and animations are fenced blocks named large, steps, variables and list. Their content is read exactly as written, never as Markdown. If the content itself contains ```, the block uses a longer fence (````).
+Large code, code steps and animations are fenced blocks named large, steps, variables, list, dict and stack. Their content is read exactly as written, never as Markdown. If the content itself contains ```, the block uses a longer fence (````).
 
 ## Marked blocks
 Everything in a slide body that is not standard Markdown uses one style: a marked block with an opening and a closing marker (:::name ... :::), and settings in braces when needed. This covers cards, callouts, big centered text and the highlighted question line. A block name that is not in the catalog is an error. Lists, bold, code blocks and images stay standard Markdown.
