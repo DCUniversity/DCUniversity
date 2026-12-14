@@ -80,6 +80,20 @@ Other tokens follow the theme. Only the background, line numbers and lit line ar
 
 Code blocks, tables, callouts and animations sit in the body area, below the description, between the left and right margins.
 
+## Spacing
+All chosen.
+
+| Element | Spacing |
+|---|---|
+| Cards | 14 between card and name |
+| Callouts | padding 10 top and bottom, 26 at the sides; 18 between callouts |
+| Tables | cell padding 14 top and bottom, 48 at the sides |
+| Code blocks | line number column 52 wide; line padding 14 at the sides; 120 between code and variable boxes |
+| Variable boxes | 20 above and below the name; 100 between boxes, 30 when beside code |
+| List diagram | 30 between name and cells; 56 between lists; 12 padding at the sides of cells; value size 32 |
+| Dictionary | cell padding 16; value size 32; 30 between name and columns |
+| Call stack | frame padding 14 top and bottom, 26 at the sides; line height 42 |
+
 ## Elements
 
 ### Cards
