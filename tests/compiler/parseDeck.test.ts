@@ -1,11 +1,8 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DeckError } from '../../src/compiler/DeckError';
 import { parseDeck } from '../../src/compiler/parseDeck';
-
-const read = (path: string) =>
-  readFileSync(new URL(`../test-decks/${path}`, import.meta.url), 'utf8');
+import { readTestDeck as read } from '../helpers/testDecks';
 
 function errorOf(path: string): DeckError {
   try {

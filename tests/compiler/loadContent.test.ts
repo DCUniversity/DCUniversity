@@ -1,10 +1,7 @@
 // @vitest-environment node
-import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { loadContent } from '../../src/compiler/loadContent';
-
-const root = (name: string) =>
-  fileURLToPath(new URL(`../test-decks/${name}`, import.meta.url));
+import { testDeckPath as root } from '../helpers/testDecks';
 
 // Rule: if the first and the last item at every level are read correctly,
 // the ones in the middle are too.
