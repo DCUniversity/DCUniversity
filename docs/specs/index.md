@@ -1,0 +1,21 @@
+# Spec router
+Read the spec for the area before working on it. List every new spec here.
+
+## content/: what is written
+- content/content-structure.md: read before changing content folders, image folders or index files.
+- content/slide-format.md: read before writing decks or changing the parser.
+- content/animation-catalog.md: read before using, adding or changing an animation.
+
+## design/: how it looks
+- design/theme.md: read before writing any style, or changing colors, fonts or light/dark.
+- design/slides.md: read before changing how a slide looks.
+- design/homepage.md: read before changing the welcome screen or the homepage.
+
+## site/: how it behaves
+- site/interactions.md: read before changing navigation, controls or theme switching.
+- site/saved-data.md: read before changing what is saved in the browser.
+- site/configuration.md: read before changing src/config.json.
+
+## code/: how it is built
+- code/tech-stack.md: read before writing code, or adding, replacing or questioning a library.
+- code/file-layout.md: read before creating, moving or renaming files or folders.

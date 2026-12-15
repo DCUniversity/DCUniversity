@@ -1,55 +1,16 @@
-# Visual style
+# Slide design
 Status: approved
 
-Based on the sample deck docs/references/python-slides.pdf (light look) and on the GitHub Light and GitHub Dark themes.
-
-Sources used in this spec:
-- **PDF**: measured from the sample PDF.
-- **GitHub**: read from the Shiki theme files github-light and github-dark.
-- **Chosen**: picked by eye and approved.
-
-## Themes
-- Two themes, light and dark. Dark is not an inversion of light: the accent is teal in light and pink in dark.
-- The default is light (defaultTheme in src/config.json).
-- Students can switch themes during a presentation, without leaving the slide. The control belongs to the interactions spec.
+How a slide looks. Colors, light and dark, and the meaning of the sources (PDF, GitHub, Chosen) are in theme.md.
 
 ## Slide size
 A slide is drawn at a fixed 1440×810 (16:9) and scaled as a whole to fit the window. All sizes below are pixels on that slide. (PDF)
 
-Shapes are flat, with no shadows. (PDF)
-
 ## Fonts
-| Font | Used for |
+| Font | Used on slides for |
 |---|---|
 | Open Sans | titles (bold), description, paragraphs, lists, big text, card values, callouts, tables |
 | JetBrains Mono, ligatures on | footer, authors, card names and code names, list indexes, and all code: blocks, large code, inline code, and values and names in animations |
-
-Open Sans comes from the PDF. JetBrains Mono is chosen; it also replaces the Fira Sans used in the PDF.
-
-## Colors
-| Role | Light | Dark | Source (light / dark) |
-|---|---|---|---|
-| Background | #ffffff | #24292e | PDF / GitHub |
-| Accent (titles, inline code, card names) | #00687a | #f97583 | PDF / GitHub |
-| Body text | #545454 | #d1d5da | PDF / GitHub |
-| Big text | #545454 | #e1e4e8 | PDF / GitHub |
-| Footer | #00357a | #79b8ff | PDF / GitHub |
-| Surface (cards, callouts, cells, frames) | #f3f5f6 | #2f363d | Chosen |
-| Lines (tables, cell and frame borders) | #d8dee4 | #444d56 | Chosen / GitHub |
-| Lit code line | #fff5b1 | #3a3f2e | Chosen |
-| Line numbers and list indexes | #aab0b6 | #586069 | Chosen |
-
-### Code colors (GitHub)
-| Token | Light | Dark |
-|---|---|---|
-| Plain text | #24292e | #e1e4e8 |
-| Keyword | #d73a49 | #f97583 |
-| String | #032f62 | #9ecbff |
-| Number and constant | #005cc5 | #79b8ff |
-| Function name | #6f42c1 | #b392f0 |
-| Comment | #6a737d | #6a737d |
-
-Other tokens follow the theme. Only the background, line numbers and lit line are set by this spec.
 
 ## Text sizes
 | Text | Size | Source |
@@ -132,3 +93,20 @@ The name, then two centered columns of cells 220 wide, 6 apart, surface backgrou
 
 ### Call stack
 Frames 520 wide, centered and piled, newest on top, 8 apart, surface background, 4 px line border, corner radius 8. The function name is in the function color. Variables are `name = value` text lines, size 28. The top frame has an accent border. (Chosen)
+
+### End screen
+What the buttons do is in ../site/interactions.md. (Chosen)
+- "Fim" centered near the top: Open Sans bold, size 92, accent color, its line starting about 120 from the top.
+- Below it, two big centered buttons drawn like the cards (243×243, about 101 apart, surface background, 6 px accent line on the bottom edge), top at 300.
+- Restart is on the left, home on the right. Each has its symbol inside (size 96, body text color) and its name under it, "Recomeçar" and "Início" (size 24, accent color).
+- The footer is shown as on every slide.
+
+### Control icons
+(Chosen)
+- One shared bar at the bottom right, holding theme, home, back and forward, in that order. About 40 from the right edge, top at 680.
+- The bar has corner radius 14 and padding 6 top and bottom, 10 at the sides.
+- Each icon is size 36 in a 68×68 area, 10 apart, in the body text color.
+- The bar's background is partly transparent (16% of #545454 in light, 16% of #e1e4e8 in dark) and blurs what is behind it by 10, so the authors on the cover do not show through the icons.
+
+## Open questions
+- Which icon set to use. Simple symbols stand in until then.

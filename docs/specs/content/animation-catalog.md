@@ -10,7 +10,8 @@ The catalog is closed: variable boxes, list diagram, dictionary and call stack. 
 - Things that are added appear, removed ones disappear, changed ones update in place.
 - The code is not run and values are not compared with Python.
 - A value that is not valid Python is an error.
-- The exact look belongs to the visual style spec.
+- The exact look belongs to the design specs (../design/).
+- Tests only verify that the steps are read and rendered correctly.
 
 ## Variable boxes (variables)
 Each line is name=value, split at the first =. Each variable is a box holding its value, labelled with its name. It does not have to look like a physical box. Any number of variables, any value type.

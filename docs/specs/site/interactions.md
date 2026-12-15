@@ -1,0 +1,28 @@
+# Interactions
+Status: approved
+
+## Moving through a deck
+- On computers, a click on the slide goes forward.
+- Right arrow and Space go forward. Left arrow goes back.
+- Back undoes one step. At a slide's first step it goes to the previous slide, fully shown.
+- On phones (a later step), tapping the right part of the screen goes forward and the left part goes back.
+
+## Controls
+- Moving the mouse shows icons at the bottom right: theme, home, back, forward. They fade when the mouse is idle.
+- Esc goes to the homepage.
+- On the cover, the icons appear over the authors, on a partly transparent background (not a solid color).
+
+## End screen
+- Going forward from the last step of the last slide opens an end screen.
+- It has a home button and a restart button, which goes back to the cover. A call to action may be added later.
+- A finished deck reopens on its last slide, with the control icons showing.
+
+## Theme
+- The theme is switched with the theme icon. There is no keyboard shortcut.
+- The theme used is: the student's saved manual choice; otherwise the computer's light or dark setting; otherwise light.
+- A manual choice is saved in the browser.
+
+## Addresses
+- Each slide has its own address, with #: #/python/basic/variables/types/7 (subject, level, group, deck, slide number).
+- Opening a slide's address shows that slide, so a specific slide can be sent to a student.
+- Addresses do not change how saved progress works: it is always the last slide seen, including one opened from a sent link.

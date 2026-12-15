@@ -7,7 +7,7 @@ Each spec needs the user's approval before the next task depends on it.
 1.2 Spec: file layout (done)
 1.3 Spec: animation catalog (done)
 1.4 Spec: visual style (light and dark themes) (done)
-1.5 Spec: interactions (navigation, saved progress, homepage, theme switch: button, keyboard shortcut, whether the choice is remembered)
+1.5 Spec: interactions (navigation, saved progress, homepage, theme switch: button, keyboard shortcut, whether the choice is remembered) (done)
 1.6 Build the website, with tests (install Playwright at this point)
 1.7 Write the first Python decks
 1.8 Publish on free static hosting (host not chosen)

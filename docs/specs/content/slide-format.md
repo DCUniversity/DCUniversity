@@ -65,6 +65,8 @@ n=1
 ```
 ````
 
+Steps are optional: without them, all lines are shown normally. There is no separate code step-through animation. Each step highlights a line; in reveal mode a step shows its line and all earlier ones. A step's variables are shown with the same boxes as the variable boxes animation, and a step without variables is plain line highlighting. Printed output is not shown.
+
 A step that names a line that does not exist is an error.
 The mode setting is required: a steps block without it, or with any value other than highlight or reveal, is an error.
 A steps block must come right after a python block (blank lines between them are allowed). A steps block anywhere else is an error.
@@ -73,7 +75,7 @@ A steps block must come right after a python block (blank lines between them are
 See animation-catalog.md.
 
 ## Images
-Images use standard Markdown and are a kind of body content. Image files live in an images folder inside each subject, and are shared by all its decks; a deck refers to a file by name:
+Images use standard Markdown and are a kind of body content. Image files live in the group's images folder, or in the subject's images folder when shared (see content-structure.md); a deck refers to a file by name. A name found in both folders is an error that names both files:
 ````markdown
 ![Uma caixa com um valor](caixa.svg)
 ````
@@ -88,7 +90,7 @@ Tables are standard Markdown tables, read with the remark-gfm add-on:
 |---------|-----------|---------|
 | +       | soma      | 2 + 3   |
 ````
-(The look of a table belongs to the visual style spec.)
+(The look of a table belongs to ../design/slides.md.)
 
 ## Literal blocks
 Large code, code steps and animations are fenced blocks named large, steps, variables, list, dict and stack. Their content is read exactly as written, never as Markdown. If the content itself contains ```, the block uses a longer fence (````).
@@ -142,7 +144,7 @@ A slide whose only text is meant to be big must use a text block, because the fi
 A text block holds one or more paragraphs, with the usual inline formatting. Anything else inside it, such as a list, code block or image, is an error. An empty text block is an error.
 
 ## Footer
-Every slide, including the cover, shows one site-wide text at the bottom left: "DCU Computational University". It is not written in the code or the decks. It comes from the footer value in the site configuration (src/config.json, see data-structures.md), so it can change in one place.
+Every slide, including the cover, shows one site-wide text at the bottom left: "DCU Computational University". It is not written in the code or the decks. It comes from the footer value in the site configuration (src/config.json, see ../site/configuration.md), so it can change in one place.
 
 ## Cover
 Every deck has a cover, always the first slide, generated from the deck's index entry. It is not written in the deck file, which starts at the first content slide. The cover shows the deck title centered, an optional subtitle, the footer text at the bottom left and the authors at the bottom right.
