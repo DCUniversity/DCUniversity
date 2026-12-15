@@ -8,6 +8,9 @@
 - Vitest for unit tests.
 - Playwright for browser tests (navigation, resume). Not installed until the
   website work starts.
+- Components are tested with @testing-library/react in jsdom (a simulated page
+  inside Node). Chosen over happy-dom and Vitest browser mode. Accepted cost:
+  jsdom does no layout, so sizes and positions are not tested this way.
 
 ## Markdown parser: remark (slides only)
 - Chosen: gives a syntax tree with line and column on every node, which our

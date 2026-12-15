@@ -1,6 +1,7 @@
 # Roadmap
 Index of the big steps. Status lives only here; tasks live only in each step's
-file. Update it when a task is finished or the plan changes.
+file. A task's detailed plan gets its own file. Update it when a task is
+finished or the plan changes.
 
 | Step | Status | File |
 |---|---|---|
