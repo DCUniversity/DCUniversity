@@ -1,0 +1,11 @@
+{ "title": "Matemática", "levels": [
+  { "folder": "basic",
+    "title": "Básico",
+    "groups": [
+      { "folder": "fractions",
+        "title": "Frações",
+        "decks": [
+          { "id": "t3st06",
+            "file": "intro",
+            "title": "Introdução",
+            "authors": "Autores de teste" } ] } ] } ] }

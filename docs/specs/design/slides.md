@@ -6,6 +6,8 @@ How a slide looks. Colors, light and dark, and the meaning of the sources (PDF, 
 ## Slide size
 A slide is drawn at a fixed 1440×810 (16:9) and scaled as a whole to fit the window. All sizes below are pixels on that slide. (PDF)
 
+Scaling is done in CSS only, with no code (Status: draft, decided by the user): `transform: scale(min(100vw / 1440px, 100vh / 810px))`. Dividing a length by a length is a newer CSS feature; browser support is not verified yet and must be checked in a real browser before this is approved. jsdom does no layout, so the browser tests of step 7 check the result.
+
 ## Fonts
 | Font | Used on slides for |
 |---|---|

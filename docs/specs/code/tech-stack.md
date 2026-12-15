@@ -12,6 +12,16 @@
   inside Node). Chosen over happy-dom and Vitest browser mode. Accepted cost:
   jsdom does no layout, so sizes and positions are not tested this way.
 
+## Fonts: bundled through npm
+- Open Sans and JetBrains Mono come from the @fontsource packages
+  (@fontsource/open-sans, @fontsource/jetbrains-mono), so Vite copies the
+  files into the site.
+- Chosen over font files kept by hand in the project (manual updates) and over
+  a Google Fonts link (needs internet, so no offline use later; sends every
+  visitor's address to Google).
+- Accepted cost: two more dependencies and a larger first download, which the
+  browser then caches.
+
 ## Markdown parser: remark (slides only)
 - Chosen: gives a syntax tree with line and column on every node, which our
   precise parser errors need. Phase 2's stack is not decided: it is not tied to

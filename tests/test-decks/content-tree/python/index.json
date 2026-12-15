@@ -1,0 +1,33 @@
+{ "title": "Python", "levels": [
+  { "folder": "basic",
+    "title": "Básico",
+    "groups": [
+      { "folder": "variables",
+        "title": "Variáveis",
+        "decks": [
+          { "id": "t3st01",
+            "file": "types",
+            "title": "Tipos",
+            "subtitle": "Os tipos básicos",
+            "authors": "Autores de teste" },
+          { "id": "t3st03",
+            "file": "names",
+            "title": "Nomes",
+            "authors": "Autores de teste" } ] },
+      { "folder": "loops",
+        "title": "Laços",
+        "decks": [
+          { "id": "t3st04",
+            "file": "for",
+            "title": "For",
+            "authors": "Autores de teste" } ] } ] },
+  { "folder": "advanced",
+    "title": "Avançado",
+    "groups": [
+      { "folder": "classes",
+        "title": "Classes",
+        "decks": [
+          { "id": "t3st05",
+            "file": "basics",
+            "title": "Básico de classes",
+            "authors": "Autores de teste" } ] } ] } ] }
