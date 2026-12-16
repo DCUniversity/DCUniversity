@@ -6,7 +6,9 @@ How a slide looks. Colors, light and dark, and the meaning of the sources (PDF, 
 ## Slide size
 A slide is drawn at a fixed 1440×810 (16:9) and scaled as a whole to fit the window. All sizes below are pixels on that slide. (PDF)
 
-Scaling is done in CSS only, with no code (Status: draft, decided by the user): `transform: scale(min(100vw / 1440px, 100vh / 810px))`. Dividing a length by a length is a newer CSS feature; browser support is not verified yet and must be checked in a real browser before this is approved. jsdom does no layout, so the browser tests of step 7 check the result.
+Scaling is done in CSS only, with no code: `transform: scale(min(100vw / 1440px, 100vh / 810px))`. Dividing a length by a length is a newer CSS feature. Checked in Edge 159 (windows of 1440×810 and 720×500) and approved by the user. jsdom does no layout, so the browser tests of step 7 check the result.
+
+The slide always keeps the 16:9 proportion, at every window size, even when it has to be scaled down a lot (for example a phone in portrait). `@media` rules are used for smaller or bigger screens only where scaling alone is not enough (Status: draft, decided by the user). Phones are designed in a later step.
 
 ## Fonts
 | Font | Used on slides for |
@@ -18,6 +20,7 @@ Scaling is done in CSS only, with no code (Status: draft, decided by the user): 
 | Text | Size | Source |
 |---|---|---|
 | Cover and section title | 92, bold | PDF |
+| Cover subtitle | 40, body color | Chosen |
 | Slide title | 40, bold | PDF |
 | Big text, large code, card values | 40 | PDF (large code: chosen) |
 | Variable name under a box | 30 | PDF |
@@ -31,14 +34,15 @@ Scaling is done in CSS only, with no code (Status: draft, decided by the user): 
 | Item | Position | Source |
 |---|---|---|
 | Left margin | 83 | PDF |
-| Slide title | baseline 120 from the top | PDF |
+| Slide title | baseline 120 from the top (its box starts 76 from the top, line height 48) | PDF, box checked by eye |
 | Description | first baseline 162 | PDF |
 | Lists | start about 267 from the top, text at x=142, items about 56 apart | PDF |
 | Cards | top at 284 | PDF |
-| Footer | bottom left, baseline 735 | PDF |
-| Authors | bottom right, 83 to 90 from the edge | PDF |
+| Footer | bottom left, baseline 735 (its box ends 63 from the bottom) | PDF, box checked by eye |
+| Authors | bottom right, 83 to 90 from the edge (90 from the right edge, box ends 63 from the bottom) | PDF, box checked by eye |
 | Cover title | centered, baseline about 441 | PDF |
-| Section title | left margin, baseline about 441 | PDF |
+| Cover subtitle | centered under the title, its box starts 470 from the top | Chosen |
+| Section title | left margin, baseline about 441 (its box starts 335 from the top, line height 110) | PDF, box checked by eye |
 | Big text and large code | centered around y=400 | PDF |
 
 Code blocks, tables, callouts and animations sit in the body area, below the description, between the left and right margins.
@@ -48,6 +52,7 @@ All chosen.
 
 | Element | Spacing |
 |---|---|
+| Description and paragraphs | one block starting 141 from the top, at the left margin; 20 between the description and the first paragraph, and between paragraphs |
 | Cards | 14 between card and name |
 | Callouts | padding 10 top and bottom, 26 at the sides; 18 between callouts |
 | Tables | cell padding 14 top and bottom, 48 at the sides |

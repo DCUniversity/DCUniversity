@@ -1,0 +1,40 @@
+/* Colors and fonts from docs/specs/design/theme.md. Light is the fallback; dark follows
+   the computer's setting. (The manual theme button comes with the controls, in step 4.) */
+:root {
+  --background: #ffffff;
+  --accent: #00687a;
+  --body: #545454;
+  --big-text: #545454;
+  --footer: #00357a;
+  --surface: #f3f5f6;
+  --line: #d8dee4;
+  --lit-line: #fff5b1;
+  --line-number: #aab0b6;
+
+  --font-text: 'Open Sans', sans-serif;
+  --font-code: 'JetBrains Mono', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #24292e;
+    --accent: #f97583;
+    --body: #d1d5da;
+    --big-text: #e1e4e8;
+    --footer: #79b8ff;
+    --surface: #2f363d;
+    --line: #444d56;
+    --lit-line: #3a3f2e;
+    --line-number: #586069;
+  }
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  background: var(--background);
+  color: var(--body);
+  font-family: var(--font-text);
+}

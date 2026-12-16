@@ -43,13 +43,13 @@
   Markdown never changes their content. Chosen over ::: with a fence inside
   (more lines) and our own marker (parser extension).
 
-## Node type definitions: @types/node (Status: draft)
+## Node type definitions: @types/node
 - Chosen by the user (no alternatives compared, at the user's request): dev
   dependency, with `"node"` added to `types` in `tsconfig.json`. Needed because
   the compiler and the test helpers use Node's built-in modules (`node:fs`,
   `node:url`) and `tsc` checks `src/` and `tests/` together.
 
-## Getting content into the site: our own small Vite plugin (Status: draft)
+## Getting content into the site: our own small Vite plugin
 - Chosen by the user: `src/compiler/contentPlugin.ts`, a small plugin of ours. It
   calls `loadContent` and exposes the result as a virtual module
   (`virtual:content`); it watches `content/` so saving a deck reloads the page.

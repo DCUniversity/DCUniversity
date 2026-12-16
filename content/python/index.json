@@ -1,0 +1,16 @@
+{ "title": "Python", "levels": [
+  { "folder": "basic",
+    "title": "Básico",
+    "groups": [
+      { "folder": "variables",
+        "title": "Variáveis",
+        "decks": [
+          { "id": "q4m8zt",
+            "file": "types",
+            "title": "Tipos de dados",
+            "subtitle": "Texto, números e verdadeiro ou falso",
+            "authors": "DCU" },
+          { "id": "w2n7xe",
+            "file": "names",
+            "title": "Nomes de variáveis",
+            "authors": "DCU" } ] } ] } ] }

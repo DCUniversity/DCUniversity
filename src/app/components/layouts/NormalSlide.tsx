@@ -1,9 +1,24 @@
-// Empty stub: the real code comes after the tests are seen failing.
-export function NormalSlide(_props: {
+import { Footer } from './Footer';
+
+// A normal slide: title, description under it, then paragraphs.
+export function NormalSlide(props: {
   title: string;
   description?: string;
   paragraphs: string[];
   footer: string;
 }) {
-  return null;
+  return (
+    <div className="slide slide-normal">
+      <h1 className="slide-title">{props.title}</h1>
+      <div className="slide-body">
+        {props.description && <p className="slide-description">{props.description}</p>}
+        {props.paragraphs.map((paragraph, index) => (
+          <p className="slide-paragraph" key={index}>
+            {paragraph}
+          </p>
+        ))}
+      </div>
+      <Footer text={props.footer} />
+    </div>
+  );
 }

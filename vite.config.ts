@@ -1,13 +1,16 @@
 import react from '@vitejs/plugin-react';
+import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
+import { contentPlugin } from './src/compiler/contentPlugin.ts';
 
 export default defineConfig({
   // Relative asset paths, so the site works from any folder of a static host.
   base: './',
-  plugins: [react()],
+  plugins: [react(), contentPlugin(fileURLToPath(new URL('./content', import.meta.url)))],
   publicDir: 'src/app/public',
   test: {
     environment: 'jsdom',
+    setupFiles: ['tests/helpers/setupTests.ts'],
     include: ['tests/**/*.test.{ts,tsx}'],
   },
 });

@@ -1,11 +1,16 @@
-// Empty stub: the real code comes after the tests are seen failing.
+// An error in a deck. It says exactly where (file, line, column) and why (reason).
 export class DeckError extends Error {
-  file = '';
-  line = 0;
-  column = 0;
-  reason = '';
+  readonly file: string;
+  readonly line: number;
+  readonly column: number;
+  readonly reason: string;
 
-  constructor(_file: string, _line: number, _column: number, _reason: string) {
-    super('stub: not implemented');
+  constructor(file: string, line: number, column: number, reason: string) {
+    super(`${file}:${line}:${column}: ${reason}`);
+    this.name = 'DeckError';
+    this.file = file;
+    this.line = line;
+    this.column = column;
+    this.reason = reason;
   }
 }

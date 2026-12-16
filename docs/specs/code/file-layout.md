@@ -30,15 +30,22 @@ app must never import from compiler. Steps are drawn by the components and run t
 The compiler runs inside Vite, in both dev mode and build. Slide data goes straight into the site; no generated folder is written. Deck images are copied to dist with the same path (content/python/basic/variables/images/caixa.svg becomes dist/content/python/basic/variables/images/caixa.svg).
 
 ## tests
-A mirror of src, plus three folders:
+A mirror of src, plus four folders:
 ```
 tests/
   compiler/  app/  types/   mirror of src
+  helpers/                  code shared by several tests, never copied
   test-decks/               sample decks for tests: valid ones, broken ones,
                             and a fake content tree with index.json and images
   content-check/            checks every real deck in /content
   e2e/                      Playwright browser tests (from task 1.6)
 ```
+
+## Functions and files
+Related functions can stay together in one file. If a file grows too large, Claude suggests splitting it and the user decides; Claude never splits a file on its own. Each function does one job and stays short.
+
+## Imports in the compiler
+Files in src/compiler/ and vite.config.ts import each other with the file extension (`./parseDeck.ts`), because Vite loads the config, and everything it imports, straight through Node. The tsconfig option allowImportingTsExtensions allows it. src/app/ keeps imports without extension. Chosen by the user over hiding Vite's warning or keeping the old config loader.
 
 ## Naming
 - React components: PascalCase, file name = component name (Callout.tsx).

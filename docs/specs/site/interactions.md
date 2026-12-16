@@ -6,6 +6,7 @@ Status: approved
 - Right arrow and Space go forward. Left arrow goes back.
 - Back undoes one step. At a slide's first step it goes to the previous slide, fully shown.
 - On phones (a later step), tapping the right part of the screen goes forward and the left part goes back.
+- The mouse cursor is the normal arrow everywhere, including over the slide that a click moves forward. It becomes a pointing hand only over a real button (Status: draft).
 
 ## Controls
 - Moving the mouse shows icons at the bottom right: theme, home, back, forward. They fade when the mouse is idle.

@@ -1,6 +1,39 @@
-import type { Plugin } from 'vite';
+import { normalizePath, type Plugin } from 'vite';
+import { loadContent } from './loadContent.ts';
 
-// Empty stub: the real code comes after the tests are seen failing.
-export function contentPlugin(_contentRoot: string): Plugin {
-  return { name: 'dcu-content' };
+const VIRTUAL_ID = 'virtual:content';
+// The \0 prefix is Vite's convention: it tells other plugins to leave this module alone.
+const INTERNAL_ID = '\0virtual:content';
+
+// Gives the site the whole content tree as `import content from 'virtual:content'`.
+// A broken deck throws its DeckError here, so the build fails with file, line, column and reason.
+export function contentPlugin(contentRoot: string): Plugin {
+  return {
+    name: 'dcu-content',
+
+    resolveId(id) {
+      if (id === VIRTUAL_ID) return INTERNAL_ID;
+    },
+
+    load(id) {
+      if (id !== INTERNAL_ID) return;
+      return `export default ${JSON.stringify(loadContent(contentRoot))};`;
+    },
+
+    // Dev server: when a file in content/ changes, rebuild the content and reload the page.
+    configureServer(server) {
+      server.watcher.add(contentRoot);
+      // Windows paths use \ here and / in the watcher: compare them in one form.
+      const root = normalizePath(contentRoot);
+      const reload = (file: string) => {
+        if (!normalizePath(file).startsWith(root)) return;
+        const module = server.moduleGraph.getModuleById(INTERNAL_ID);
+        if (module) server.moduleGraph.invalidateModule(module);
+        server.ws.send({ type: 'full-reload' });
+      };
+      server.watcher.on('add', reload);
+      server.watcher.on('change', reload);
+      server.watcher.on('unlink', reload);
+    },
+  };
 }
