@@ -1,0 +1,37 @@
+/* The dev error screen: plain, readable, in the theme colors. */
+.error-page {
+  box-sizing: border-box;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  font-size: 18px;
+}
+
+.error-page h1 {
+  color: var(--mistake);
+  font-size: 32px;
+}
+
+.error-page dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 24px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.error-page dt {
+  font-weight: 700;
+}
+
+.error-page dd {
+  margin: 0;
+  font-family: var(--font-code);
+  overflow-wrap: anywhere;
+}
+
+.error-page a {
+  color: var(--accent);
+}

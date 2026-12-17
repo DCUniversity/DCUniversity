@@ -1,0 +1,19 @@
+{ "title": "Python", "levels": [
+  { "folder": "basic",
+    "title": "Básico",
+    "groups": [
+      { "folder": "variables",
+        "title": "Variáveis",
+        "decks": [
+          { "id": "m1x001",
+            "file": "good",
+            "title": "Bom",
+            "authors": "Autores de teste" },
+          { "id": "m1x002",
+            "file": "broken",
+            "title": "Quebrado",
+            "authors": "Autores de teste" },
+          { "id": "m1x003",
+            "file": "gone",
+            "title": "Sumiu",
+            "authors": "Autores de teste" } ] } ] } ] }

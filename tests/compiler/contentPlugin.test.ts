@@ -45,6 +45,46 @@ describe('contentPlugin', () => {
     await expect(load('\0virtual:content')).rejects.toThrow(/broken\.md:3:1: Headings of level 2/);
   });
 
+  it('keeps the deck error in the content, and the other decks, when told to (dev server)', async () => {
+    const plugin = contentPlugin(root('content-tree-mixed'), { keepDeckErrors: true });
+    const { load } = plugin as unknown as { load: (id: string) => Promise<string> };
+
+    const source = await load('\0virtual:content');
+    const content = JSON.parse(source.slice('export default '.length).replace(/;\s*$/, ''));
+
+    const decks = content.subjects[0].levels[0].groups[0].decks;
+    expect(decks.map((deck: { error?: unknown }) => deck.error === undefined)).toEqual([
+      true,
+      false,
+      false,
+    ]);
+    expect(decks[1].error.line).toBe(3);
+  });
+
+  it('keeps errors on the dev server and throws on a build, when not told', async () => {
+    const plugin = contentPlugin(root('content-tree-mixed')) as unknown as {
+      configResolved: (config: { command: 'serve' | 'build' }) => void;
+      load: (id: string) => Promise<string>;
+    };
+
+    plugin.configResolved({ command: 'build' });
+    await expect(plugin.load('\0virtual:content')).rejects.toThrow(/broken\.md:3:1/);
+
+    plugin.configResolved({ command: 'serve' });
+    await expect(plugin.load('\0virtual:content')).resolves.toContain('"error"');
+  });
+
+  it('lets an explicit setting win over the command', async () => {
+    const plugin = contentPlugin(root('content-tree-mixed'), { keepDeckErrors: false }) as unknown as {
+      configResolved: (config: { command: 'serve' | 'build' }) => void;
+      load: (id: string) => Promise<string>;
+    };
+
+    plugin.configResolved({ command: 'serve' });
+
+    await expect(plugin.load('\0virtual:content')).rejects.toThrow(/broken\.md/);
+  });
+
   it('starts the highlighter, so a deck with code is colored', async () => {
     const { load } = hooks(root('content-tree-with-code'));
 

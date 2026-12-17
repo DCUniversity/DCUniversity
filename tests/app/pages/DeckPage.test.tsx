@@ -38,6 +38,29 @@ describe('DeckPage', () => {
     expect(screen.getByRole('heading').textContent).toBe('Seção');
   });
 
+  it('shows the error screen instead of the cover when the deck has an error', () => {
+    const broken: DeckEntry = {
+      ...deck,
+      slides: [],
+      error: { file: 'python/basic/variables/types.md', line: 4, column: 2, reason: 'Bad value.' },
+    };
+
+    render(<DeckPage deck={broken} footer="Rodapé" />);
+
+    expect(screen.getByRole('heading').textContent).toBe('This deck has an error');
+    expect(screen.getByText('Bad value.')).toBeTruthy();
+    expect(screen.queryByText('Tipos')).toBeNull();
+  });
+
+  it('does not move on a click while the error screen is shown', () => {
+    const broken: DeckEntry = { ...deck, slides: [], error: { file: 'a.md', reason: 'Why.' } };
+    const { container } = render(<DeckPage deck={broken} footer="Rodapé" />);
+
+    fireEvent.click(container);
+
+    expect(screen.getByRole('heading').textContent).toBe('This deck has an error');
+  });
+
   it('stays on the last slide when clicked again', () => {
     const { container } = render(<DeckPage deck={deck} footer="Rodapé" />);
     const frame = container.querySelector('.slide-frame')!;

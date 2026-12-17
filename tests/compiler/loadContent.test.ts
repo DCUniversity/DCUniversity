@@ -106,6 +106,79 @@ describe('loadDeck with images', () => {
   });
 });
 
+// content-tree-mixed has three decks in one group: good (works), broken (a DeckError at 3:1) and
+// gone (listed in the index, but its file does not exist).
+describe('keeping deck errors (while writing decks)', () => {
+  const mixed = root('content-tree-mixed');
+  const entry = (file: string) => ({ id: 'x', file, title: file, authors: 'DCU' });
+  const decksOf = (content: ReturnType<typeof loadContent>) =>
+    content.subjects[0].levels[0].groups[0].decks;
+
+  it('keeps the error of a broken deck instead of throwing, with no slides', () => {
+    const deck = loadDeck(mixed, 'python/basic/variables', entry('broken'), true);
+
+    expect(deck.slides).toEqual([]);
+    expect(deck.error).toEqual({
+      file: 'python/basic/variables/broken.md',
+      line: 3,
+      column: 1,
+      reason: 'Headings of level 2 and below are not allowed inside a slide. Split the slide.',
+    });
+  });
+
+  it('keeps the error of a missing deck file, with no line or column', () => {
+    const deck = loadDeck(mixed, 'python/basic/variables', entry('gone'), true);
+
+    expect(deck.error).toEqual({
+      file: 'python/basic/variables/gone.md',
+      reason: 'The deck file listed in the index does not exist.',
+    });
+  });
+
+  it('does not add an error to a deck that works', () => {
+    const deck = loadDeck(mixed, 'python/basic/variables', entry('good'), true);
+
+    expect('error' in deck).toBe(false);
+    expect(deck.slides).toHaveLength(1);
+  });
+
+  it('still throws when errors are not kept, which is what fails the build', () => {
+    expect(() => loadDeck(mixed, 'python/basic/variables', entry('broken'))).toThrow(/broken\.md:3:1/);
+    expect(() => loadDeck(mixed, 'python/basic/variables', entry('gone'), false)).toThrow(/gone\.md/);
+  });
+
+  it('loads the other decks of the tree while one is broken', () => {
+    const decks = decksOf(loadContent(mixed, true));
+
+    expect(decks.map((deck) => deck.file)).toEqual(['good', 'broken', 'gone']);
+    expect(decks.map((deck) => deck.error === undefined)).toEqual([true, false, false]);
+    expect(decks[0].slides).toHaveLength(1);
+  });
+
+  it('keeps going through groups, levels and subjects when errors are kept', () => {
+    const content = loadContent(mixed, true);
+    const group = loadGroup(mixed, 'python/basic', content.subjects[0].levels[0].groups[0] as never, true);
+    const level = loadLevel(mixed, 'python', content.subjects[0].levels[0] as never, true);
+    const subject = loadSubject(mixed, 'python', true);
+
+    expect(group.decks[1].error).toBeDefined();
+    expect(level.groups[0].decks[1].error).toBeDefined();
+    expect(subject.levels[0].groups[0].decks[2].error).toBeDefined();
+  });
+
+  it('still throws for a problem that is not inside one deck, such as a bad index', () => {
+    const error = contentErrorFrom(() => loadContent(root('content-tree-no-id'), true));
+
+    expect(error.file).toContain('index.json');
+  });
+
+  it('still fails for a duplicate id, even when errors are kept', () => {
+    const error = contentErrorFrom(() => loadContent(root('content-tree-duplicate-id'), true));
+
+    expect(error.reason).toContain('is used by two decks');
+  });
+});
+
 describe('loadGroup', () => {
   it('loads every deck of the group, in order', () => {
     const basicLevel = first(pythonIndex().levels);

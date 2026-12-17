@@ -6,6 +6,7 @@ import { DeckPage } from './pages/DeckPage';
 import './styles/fonts';
 import './styles/theme.css';
 import './styles/slides.css';
+import './styles/errorPage.css';
 
 // TEMPORARY (thin path, task 1.6): shows deck N of the first group, chosen with ?deck=N
 // (default 1), so layouts can be compared. Removed when the homepage arrives in step 6.
