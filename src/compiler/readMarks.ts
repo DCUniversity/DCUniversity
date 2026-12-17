@@ -19,7 +19,8 @@ function afterEquals(entry: FileLine): { rest: string; column: number } {
 // How many items a list has, in words, for an error.
 function countText(count: number): string {
   if (count === 0) return 'The list has 0 items.';
-  return `The list has ${count} ${count === 1 ? 'item' : 'items'}, from 0 to ${count - 1}.`;
+  if (count === 1) return 'The list has 1 item (index 0, or -1).';
+  return `The list has ${count} items (indexes 0 to ${count - 1}, or -${count} to -1).`;
 }
 
 // One part between brackets of a list mark: an index, or a slice (to is open when it is left out).
@@ -87,10 +88,7 @@ function readPart(
   };
   const number = (): number | undefined => {
     skip();
-    if (rest[pos] === '-') {
-      throw fail('Marks use indexes from 0 on. Negative indexes are not supported.', pos);
-    }
-    const digits = /^\d+/.exec(rest.slice(pos))?.[0];
+    const digits = /^-?\d+/.exec(rest.slice(pos))?.[0];
     if (digits === undefined) return undefined;
     pos += digits.length;
     return Number(digits);
@@ -131,21 +129,31 @@ function resolveMark(
   const outside = () =>
     fail(`The mark ${source} is outside the list. ${countText(current.length)}`, start);
 
+  // A negative number counts from the end, as in Python. Returns the real position, or undefined
+  // when it is before the first item. allowEnd lets a slice bound be exactly the length.
+  const real = (number: number, allowEnd: boolean): number | undefined => {
+    const at = number < 0 ? number + current.length : number;
+    const last = allowEnd ? current.length : current.length - 1;
+    return at < 0 || at > last ? undefined : at;
+  };
+
   for (const [position, part] of parts.entries()) {
     if ('from' in part) {
-      const to = part.to ?? current.length;
-      if (part.from > current.length || to > current.length) throw outside();
-      if (part.from >= to) {
+      const from = real(part.from, true);
+      const to = part.to === undefined ? current.length : real(part.to, true);
+      if (from === undefined || to === undefined) throw outside();
+      if (from >= to) {
         throw fail(
           `The slice ${source} marks no items. Its start must be smaller than its end.`,
           start,
         );
       }
-      return { path, slice: { from: part.from, to } };
+      return { path, slice: { from, to } };
     }
-    if (part.index >= current.length) throw outside();
-    path.push(part.index);
-    const item = current[part.index];
+    const index = real(part.index, false);
+    if (index === undefined) throw outside();
+    path.push(index);
+    const item = current[index];
     if (position < parts.length - 1) {
       if (item.kind !== 'list' && item.kind !== 'tuple') {
         throw fail(

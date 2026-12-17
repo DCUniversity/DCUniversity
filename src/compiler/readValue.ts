@@ -21,7 +21,15 @@ export function toDeckError(
   return new DeckError(file, line, firstColumn + error.offset, error.reason);
 }
 
-const NUMBER = /[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/y;
+// Python number forms: decimal whole and decimal numbers (digits may be separated by single
+// underscores), with an optional exponent, and 0x (hex), 0o (octal) and 0b (binary) whole numbers.
+const DIGITS = '\\d(?:_?\\d)*';
+const NUMBER = new RegExp(
+  '[+-]?(?:0[xX](?:_?[0-9a-fA-F])+|0[oO](?:_?[0-7])+|0[bB](?:_?[01])+|' +
+    `(?:${DIGITS}\\.(?:${DIGITS})?|\\.${DIGITS}|${DIGITS})(?:[eE][+-]?${DIGITS})?)`,
+  'y',
+);
+const OTHER_BASE = /^[+-]?0[xXoObB]/;
 const WORD = /[\p{L}_][\p{L}\p{N}_]*/uy;
 const ESCAPES: Record<string, string> = {
   '\\': '\\',
@@ -88,16 +96,21 @@ export class ValueReader {
     const match = NUMBER.exec(this.text);
     const end = match === null ? start : start + match[0].length;
     const rest = /^[\w.]*/.exec(this.text.slice(end))?.[0] ?? '';
-    const bare = match?.[0].replace(/^[+-]/, '') ?? '';
-    const leadingZero = /^0\d/.test(bare) && !/[.eE]/.test(bare);
+    const source = match?.[0] ?? '';
+    const digits = source.replace(/_/g, '');
+    const otherBase = OTHER_BASE.test(source);
+    const isFloat = !otherBase && /[.eE]/.test(digits);
+    // Python does not allow leading zeros in a decimal whole number: 007 is an error, 0 and 00 are not.
+    const leadingZero = !otherBase && !isFloat && /^[+-]?0+\d/.test(digits) && !/^[+-]?0+$/.test(digits);
     if (match === null || rest !== '' || leadingZero) {
       this.pos = end + rest.length;
       return this.fail(`"${this.source(start)}" is not a valid number.`, start);
     }
     this.pos = end;
-    const source = match[0];
-    if (/[.eE]/.test(source)) return { kind: 'float', source, value: String(Number(source)) };
-    return { kind: 'int', source, value: BigInt(source.replace(/^\+/, '')).toString() };
+    if (isFloat) return { kind: 'float', source, value: String(Number(digits)) };
+    const negative = digits.startsWith('-');
+    const whole = BigInt(digits.replace(/^[+-]/, ''));
+    return { kind: 'int', source, value: (negative ? -whole : whole).toString() };
   }
 
   private readString(start: number, quote: string): PyValue {

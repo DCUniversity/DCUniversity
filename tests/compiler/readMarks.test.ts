@@ -101,11 +101,50 @@ describe('readListMarks', () => {
     expect(empty.reason).toBe('A list index must be a whole number, like [1] or [0:2].');
   });
 
-  it('rejects a negative index, saying indexes start at 0', () => {
-    const error = errorFrom(() => marks('mark=[-1]'));
+  it('reads a negative index as counted from the end, like Python, and stores the real index', () => {
+    expect(marks('mark=[-1]')).toEqual([{ path: [2] }]);
+    expect(marks('mark=[-3]')).toEqual([{ path: [0] }]);
+    expect(marks('mark=[-1]; [0]')).toEqual([{ path: [2] }, { path: [0] }]);
+  });
 
-    expect(error.reason).toBe('Marks use indexes from 0 on. Negative indexes are not supported.');
-    expect(position(error)).toEqual([11, 7]);
+  it('reads negative slice bounds, and stores the real bounds', () => {
+    expect(marks('mark=[-2:]')).toEqual([{ path: [], slice: { from: 1, to: 3 } }]);
+    expect(marks('mark=[:-1]')).toEqual([{ path: [], slice: { from: 0, to: 2 } }]);
+    expect(marks('mark=[-3:-1]')).toEqual([{ path: [], slice: { from: 0, to: 2 } }]);
+    expect(marks('mark=[1:-1]')).toEqual([{ path: [], slice: { from: 1, to: 2 } }]);
+  });
+
+  it('reads negative indexes inside a nested list', () => {
+    expect(marks('mark=[-1][-1]', '[[1, 2], [3, 4]]')).toEqual([{ path: [1, 1] }]);
+    expect(marks('mark=[-1][-2:]', '[[1, 2], [3, 4]]')).toEqual([
+      { path: [1], slice: { from: 0, to: 2 } },
+    ]);
+  });
+
+  it('rejects a negative index that goes before the first item, naming the valid ones', () => {
+    const error = errorFrom(() => marks('mark=[-4]'));
+
+    expect(error.reason).toBe(
+      'The mark [-4] is outside the list. The list has 3 items (indexes 0 to 2, or -3 to -1).',
+    );
+    expect(position(error)).toEqual([11, 6]);
+  });
+
+  it('rejects a negative slice bound that goes before the first item', () => {
+    expect(errorFrom(() => marks('mark=[-5:]')).reason).toContain('The mark [-5:] is outside the list');
+    expect(errorFrom(() => marks('mark=[:-5]')).reason).toContain('The mark [:-5] is outside the list');
+  });
+
+  it('rejects a slice made empty by a negative bound', () => {
+    const error = errorFrom(() => marks('mark=[2:-1]'));
+
+    expect(error.reason).toBe('The slice [2:-1] marks no items. Its start must be smaller than its end.');
+  });
+
+  it('rejects a minus sign with no number after it', () => {
+    expect(errorFrom(() => marks('mark=[-]')).reason).toBe(
+      'A list index must be a whole number, like [1] or [0:2].',
+    );
   });
 
   it('rejects a mark that is never closed', () => {
@@ -115,14 +154,16 @@ describe('readListMarks', () => {
   it('rejects an index outside the list, at its bracket, saying how many items there are', () => {
     const error = errorFrom(() => marks('mark=[0]; [3]'));
 
-    expect(error.reason).toBe('The mark [3] is outside the list. The list has 3 items, from 0 to 2.');
+    expect(error.reason).toBe(
+      'The mark [3] is outside the list. The list has 3 items (indexes 0 to 2, or -3 to -1).',
+    );
     expect(position(error)).toEqual([11, 11]);
   });
 
   it('says "1 item" with the right words for a list of one item', () => {
     const error = errorFrom(() => marks('mark=[1]', '[5]'));
 
-    expect(error.reason).toBe('The mark [1] is outside the list. The list has 1 item, from 0 to 0.');
+    expect(error.reason).toBe('The mark [1] is outside the list. The list has 1 item (index 0, or -1).');
   });
 
   it('rejects any mark on an empty list', () => {
@@ -132,7 +173,9 @@ describe('readListMarks', () => {
   it('rejects a slice that goes past the end', () => {
     const error = errorFrom(() => marks('mark=[0:5]'));
 
-    expect(error.reason).toBe('The mark [0:5] is outside the list. The list has 3 items, from 0 to 2.');
+    expect(error.reason).toBe(
+      'The mark [0:5] is outside the list. The list has 3 items (indexes 0 to 2, or -3 to -1).',
+    );
   });
 
   it('rejects a slice that holds no item', () => {
@@ -152,7 +195,9 @@ describe('readListMarks', () => {
   it('rejects an index outside a nested list', () => {
     const error = errorFrom(() => marks('mark=[0][2]', '[[1, 2], [3]]'));
 
-    expect(error.reason).toBe('The mark [0][2] is outside the list. The list has 2 items, from 0 to 1.');
+    expect(error.reason).toBe(
+      'The mark [0][2] is outside the list. The list has 2 items (indexes 0 to 1, or -2 to -1).',
+    );
   });
 
   it('rejects a slice that is not the last part of the mark', () => {

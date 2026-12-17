@@ -15,7 +15,7 @@ The catalog is closed: variable boxes, list diagram, dictionary and call stack. 
 
 ## Reading values and errors (Status: draft, decided while building step 3f)
 A value is read by our own small reader, so every error can name the exact column. It is never run.
-- Numbers: whole (`42`, `-7`, `+7`) and decimal (`3.14`, `.5`, `5.`, `1e3`). Leading zeros (`007`), underscores (`1_000`) and other bases (`0x1F`) are errors. `1` and `1.0` are different values (so they are two different keys).
+- Numbers, as in Python: whole (`42`, `-7`, `+7`, `1_000`, and `0x1F`, `0o17`, `0b101`) and decimal (`3.14`, `.5`, `5.`, `1e3`, `1_0.5`). Leading zeros on a whole number (`007`) are an error, because Python rejects them too. `1` and `1.0` are different values (so they are two different keys).
 - Text: `'oi'` or `"oi"`. The escapes are `\\`, `\'`, `\"`, `\n`, `\t` and `\r`; any other is an error. No prefixes (`f"..."`) and no triple quotes.
 - `True`, `False`, `None`.
 - Tuple: `()`, `(1, 2)`, `(1,)`. One item needs the comma: `(1)` is an error because Python only groups it.
@@ -23,7 +23,7 @@ A value is read by our own small reader, so every error can name the exact colum
 - A dictionary key cannot be a list or a dictionary (also not a tuple that holds one). A repeated key is an error, in any dictionary.
 - Any other word, an expression (`1 + 2`) or a call (`len(x)`) is an error that says what is allowed.
 - A variable name is a valid Python name (letters including accents, numbers and `_`, not starting with a number). A name used twice in one step (or one frame) is an error. The same rule applies to the variables of code steps.
-- Marks (`mark=`) use indexes from 0 only; negative indexes are an error. A slice `[a:b]` marks from a up to but not including b, either side may be left out (`[:2]`, `[1:]`), and it must hold at least one item and end inside the list. A slice must be the last part of a mark. A `;` must be followed by a mark.
+- Marks (`mark=`) follow Python indexes: negative numbers count from the end (`[-1]` is the last item, `[-2:]` the last two). A slice `[a:b]` marks from a up to but not including b, either side may be left out (`[:2]`, `[1:]`), and it must hold at least one item. Unlike Python, a mark that goes outside the list is an error instead of being trimmed. A slice must be the last part of a mark. A `;` must be followed by a mark.
 - A list step is the list line and at most one `mark=` line, nothing else. Same for a dictionary step. A list holds no dictionary at any depth; a dictionary holds no dictionary as a value, not even inside a list.
 - Errors point at the exact line and column, even inside a value.
 
@@ -43,7 +43,7 @@ b='oi'
 ## List diagram (list)
 A row of cells with their indexes. A step is a line name=[...] with the list name and the full list, optionally followed by a mark= line. A list cannot be named mark.
 
-mark= holds one or more index expressions written as in Python ([1], [0:2] for a slice, [0][1] for a nested list), separated by ; (e.g. mark=[0]; [2]).
+mark= holds one or more index expressions written as in Python ([1], [-1], [0:2] for a slice, [0][1] for a nested list), separated by ; (e.g. mark=[0]; [2]).
 
 Items: numbers, strings, True, False, None, tuples and lists (drawn as cells inside cells). A dictionary or any other value is an error. A mark outside the list is an error.
 

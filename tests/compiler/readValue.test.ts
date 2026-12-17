@@ -37,8 +37,44 @@ describe('readPythonValue: numbers', () => {
     expect(read('  8  ')).toEqual(int('8'));
   });
 
-  it.each(['007', '1_000', '0x1F', '12abc', '1.2.3'])('rejects the number %s', (source) => {
-    expect(failure(source).reason).toContain('is not a valid number');
+  it('reads digits separated by single underscores, as Python does', () => {
+    expect(read('1_000')).toEqual(int('1_000', '1000'));
+    expect(read('-1_0.5_0')).toEqual(scalar('float', '-1_0.5_0', '-10.5'));
+    expect(read('1_0e1_0')).toEqual(scalar('float', '1_0e1_0', '100000000000'));
+  });
+
+  it('reads hexadecimal, octal and binary whole numbers, with their decimal value', () => {
+    expect(read('0x1F')).toEqual(int('0x1F', '31'));
+    expect(read('0XfF')).toEqual(int('0XfF', '255'));
+    expect(read('0o17')).toEqual(int('0o17', '15'));
+    expect(read('0b101')).toEqual(int('0b101', '5'));
+    expect(read('-0x10')).toEqual(int('-0x10', '-16'));
+    expect(read('0x1_F')).toEqual(int('0x1_F', '31'));
+  });
+
+  it('reads a hexadecimal number that holds an e as a whole number, not a float', () => {
+    expect(read('0x1E').kind).toBe('int');
+  });
+
+  it('reads zero in any spelling, and a decimal with leading zeros', () => {
+    expect(read('0')).toEqual(int('0'));
+    expect(read('00')).toEqual(int('00', '0'));
+    expect(read('-0')).toEqual(int('-0', '0'));
+    expect(read('007.5')).toEqual(scalar('float', '007.5', '7.5'));
+  });
+
+  it.each(['007', '-012', '12abc', '1.2.3', '1__000', '1_', '0x', '0b2', '0o8', '_1'])(
+    'rejects the number %s',
+    (source) => {
+      expect(failure(source).reason).toMatch(/is not a valid (number|value)/);
+    },
+  );
+
+  it('says a number with leading zeros is not valid, at the number', () => {
+    const error = failure('[1, 007]');
+
+    expect(error.reason).toBe('"007" is not a valid number.');
+    expect(error.offset).toBe(4);
   });
 });
 
