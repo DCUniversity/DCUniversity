@@ -39,7 +39,8 @@ The website is an engine that reads a Markdown-based slide format and renders an
 - When a comparison rates anything on a scale (low/medium/high, very high, etc.), such as compatibility, performance, size, accuracy, documentation or AI coverage, state what each rating is based on: a measurement, a cited source, or Claude's own impression. Mark unverified ratings as such, and never present an impression as a measured fact. Prefer concrete facts (sizes, supported versions, documented behaviours) over scale ratings.
 - Before writing anything to CLAUDE.md, show the user the exact text to be added and wait for approval.
 - Before writing anything anywhere else (code, specs, content), show the user the plan first and wait for approval.
-- Before every git commit, show the user the full commit message (title and body) and the list of files it includes, and wait for approval. Never commit on your own, and never push.
+- Commits: you may commit and push on your own, one commit at a time (one finished sub-step per commit). Never mix unrelated work in one commit. After committing and pushing, show the user the commit message and its file list in your reply.
+- History: this replaces an earlier rule that every commit message and file list had to be approved before committing, and that pushing was forbidden. The rule changed during task 1.6, at step 3c (building the website).
 - Whenever a question can be answered by picking from choices (yes/no, choosing between stacks or other options, etc.), ask it with the AskUserQuestion tool. Use plain text only for questions that need an elaborate answer.
 - Text written before an AskUserQuestion box may not be visible to the user, so put everything needed to decide inside the box: each option's example, advantages and disadvantages go in its preview.
 
