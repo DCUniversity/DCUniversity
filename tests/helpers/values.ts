@@ -1,7 +1,7 @@
 import type { PyValue } from '../../src/types/slide';
 import { PyValueError } from '../../src/compiler/readValue';
 
-type ScalarKind = 'int' | 'float' | 'str' | 'bool' | 'none';
+type ScalarKind = 'int' | 'float' | 'complex' | 'str' | 'bytes' | 'bool' | 'none';
 
 // The expected value of a scalar. By default its normal form is its source.
 export const scalar = (kind: ScalarKind, source: string, value = source): PyValue => ({
@@ -11,7 +11,7 @@ export const scalar = (kind: ScalarKind, source: string, value = source): PyValu
 });
 export const int = (source: string, value = source) => scalar('int', source, value);
 export const text = (source: string, value: string) => scalar('str', source, value);
-export const items = (kind: 'tuple' | 'list', source: string, list: PyValue[]): PyValue => ({
+export const items = (kind: 'tuple' | 'list' | 'set', source: string, list: PyValue[]): PyValue => ({
   kind,
   source,
   items: list,

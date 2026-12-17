@@ -39,14 +39,17 @@ describe('readVariablesAnimation', () => {
     ]);
   });
 
-  it('accepts a value of any type, even a dictionary', () => {
-    const block = variables("a=[1, 2]\nb={'x': 1}\nc=(1,)\nd=None");
+  it('accepts a value of any type, even a dictionary or a set', () => {
+    const block = variables("a=[1, 2]\nb={'x': 1}\nc=(1,)\nd=None\ne={1, 2}\nf=2j\ng=b'x'");
 
     expect(block.steps[0].variables.map((variable) => variable.value.kind)).toEqual([
       'list',
       'dict',
       'tuple',
       'none',
+      'set',
+      'complex',
+      'bytes',
     ]);
   });
 
@@ -135,10 +138,27 @@ describe('readListAnimation', () => {
   });
 
   it('rejects a dictionary inside the list, even deep inside', () => {
-    expect(errorFrom(() => list('a=[1, {}]')).reason).toBe('A list diagram cannot hold a dictionary.');
-    expect(errorFrom(() => list("a=[[{'x': 1}]]")).reason).toBe(
-      'A list diagram cannot hold a dictionary.',
+    expect(errorFrom(() => list('a=[1, {}]')).reason).toBe(
+      'A list diagram cannot hold a dictionary or a set.',
     );
+    expect(errorFrom(() => list("a=[[{'x': 1}]]")).reason).toBe(
+      'A list diagram cannot hold a dictionary or a set.',
+    );
+  });
+
+  it('rejects a set inside the list, even deep inside', () => {
+    expect(errorFrom(() => list('a=[1, {2}]')).reason).toBe(
+      'A list diagram cannot hold a dictionary or a set.',
+    );
+    expect(errorFrom(() => list('a=[([{2}],)]')).reason).toBe(
+      'A list diagram cannot hold a dictionary or a set.',
+    );
+  });
+
+  it('accepts complex numbers, bytes and joined text as items', () => {
+    const block = list("a=[1j, b'x', 'a' 'b']");
+
+    expect(block.steps[0].items.map((item) => item.kind)).toEqual(['complex', 'bytes', 'str']);
   });
 
   it('rejects a second line that is not mark=, and a third line', () => {
@@ -216,10 +236,19 @@ describe('readDictAnimation', () => {
 
   it('rejects a dictionary inside a value, even inside a list', () => {
     expect(errorFrom(() => dict("a={'x': {}}")).reason).toBe(
-      'A dictionary cannot hold another dictionary.',
+      'A dictionary cannot hold another dictionary or a set.',
     );
     expect(errorFrom(() => dict("a={'x': [{}]}")).reason).toBe(
-      'A dictionary cannot hold another dictionary.',
+      'A dictionary cannot hold another dictionary or a set.',
+    );
+  });
+
+  it('rejects a set as a value, even inside a list', () => {
+    expect(errorFrom(() => dict("a={'x': {1}}")).reason).toBe(
+      'A dictionary cannot hold another dictionary or a set.',
+    );
+    expect(errorFrom(() => dict("a={'x': [{1}]}")).reason).toBe(
+      'A dictionary cannot hold another dictionary or a set.',
     );
   });
 

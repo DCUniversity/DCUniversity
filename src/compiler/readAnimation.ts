@@ -4,7 +4,7 @@ import { DeckError } from './DeckError.ts';
 import { errorAt } from './nodeHelpers.ts';
 import { isMarkLine, readDictMarks, readListMarks } from './readMarks.ts';
 import { readVariableLine, readVariableLines } from './readVariableLine.ts';
-import { containsDict } from './readValue.ts';
+import { containsDict, containsSet } from './readValue.ts';
 import { type FileLine, stepGroups } from './stepLines.ts';
 
 type Kind<K extends Block['kind']> = Extract<Block, { kind: K }>;
@@ -53,8 +53,8 @@ function readListStep(lines: FileLine[], file: string): ListStep {
   if (value.kind !== 'list') {
     throw new DeckError(file, first.line, 1, 'A list step needs a list: name=[...].');
   }
-  if (containsDict(value)) {
-    throw new DeckError(file, first.line, 1, 'A list diagram cannot hold a dictionary.');
+  if (containsDict(value) || containsSet(value)) {
+    throw new DeckError(file, first.line, 1, 'A list diagram cannot hold a dictionary or a set.');
   }
   const marks = mark === undefined ? [] : readListMarks(mark, file, value.items);
   return { name, items: value.items, marks };
@@ -80,8 +80,13 @@ function readDictStep(lines: FileLine[], file: string): DictStep {
   if (value.kind !== 'dict') {
     throw new DeckError(file, first.line, 1, 'A dictionary step needs a dictionary: name={...}.');
   }
-  if (value.entries.some((entry) => containsDict(entry.value))) {
-    throw new DeckError(file, first.line, 1, 'A dictionary cannot hold another dictionary.');
+  if (value.entries.some((entry) => containsDict(entry.value) || containsSet(entry.value))) {
+    throw new DeckError(
+      file,
+      first.line,
+      1,
+      'A dictionary cannot hold another dictionary or a set.',
+    );
   }
   const marks = mark === undefined ? [] : readDictMarks(mark, file, value.entries);
   return { name, entries: value.entries, marks };

@@ -36,8 +36,12 @@ export type StepMode = 'highlight' | 'reveal';
 // A Python value as written in a deck: source is its text, value is its normal form
 // (decoded text for a string, normalized digits for a number, True, False or None).
 export type PyValue =
-  | { kind: 'int' | 'float' | 'str' | 'bool' | 'none'; source: string; value: string }
-  | { kind: 'tuple' | 'list'; source: string; items: PyValue[] }
+  | {
+      kind: 'int' | 'float' | 'complex' | 'str' | 'bytes' | 'bool' | 'none';
+      source: string;
+      value: string;
+    }
+  | { kind: 'tuple' | 'list' | 'set'; source: string; items: PyValue[] }
   | { kind: 'dict'; source: string; entries: { key: PyValue; value: PyValue }[] };
 
 export interface Variable {

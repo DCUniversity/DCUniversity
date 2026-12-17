@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   containsDict,
+  containsSet,
   keyOf,
   PyValueError,
   readPythonValue,
@@ -110,12 +111,126 @@ describe('readPythonValue: text', () => {
   it('rejects an escape it does not know, at the backslash', () => {
     const error = failure(String.raw`'a\qb'`);
 
-    expect(error.reason).toBe('The escape \\q is not supported. Use \\\\, \\\', \\", \\n, \\t or \\r.');
+    expect(error.reason).toBe(
+      'The escape \\q is not supported. Use \\\\, \\\', \\", \\a, \\b, \\f, \\n, \\r, \\t, \\v, \\ooo, \\xhh, \\uhhhh or \\Uhhhhhhhh.',
+    );
     expect(error.offset).toBe(2);
   });
 
-  it('rejects text with a prefix such as f"..."', () => {
-    expect(failure('f"x"').reason).toContain('is not a valid value');
+  it('decodes the other escapes: \\a \\b \\f \\v, octal, \\x, \\u and \\U', () => {
+    expect(decoded(String.raw`'\a\b\f\v'`)).toBe('\x07\x08\x0c\x0b');
+    expect(decoded(String.raw`'\101\0'`)).toBe('A\0');
+    expect(decoded(String.raw`'\x41\u00e9\U0001F600'`)).toBe('Aé😀');
+  });
+
+  it('rejects an escape with too few hexadecimal digits, or a code that does not exist', () => {
+    expect(failure(String.raw`'\x4'`).reason).toBe('The escape \\x needs two hexadecimal digits, like \\x41.');
+    expect(failure(String.raw`'\u12'`).reason).toBe('The escape \\u needs four hexadecimal digits, like \\u00e9.');
+    expect(failure(String.raw`'\U00110000'`).reason).toBe('The escape \\U needs eight hexadecimal digits up to 0010FFFF.');
+  });
+
+  it('rejects \\N{name}, which needs a table of character names', () => {
+    expect(failure(String.raw`'\N{DASH}'`).reason).toBe('The escape \\N{...} is not supported.');
+  });
+
+  it('reads text in triple quotes, which may hold quotes of the same kind', () => {
+    expect(read("'''oi'''")).toEqual(text("'''oi'''", 'oi'));
+    expect(read('"""say "hi" now"""')).toEqual(text('"""say "hi" now"""', 'say "hi" now'));
+    expect(read("'''it's'''").kind).toBe('str');
+    expect(read("''''''")).toEqual(text("''''''", ''));
+  });
+
+  it('rejects text in triple quotes that is never closed, at its start', () => {
+    const error = failure("'''oi''");
+
+    expect(error.reason).toBe("The text starting here is never closed. Close it with a ''' quote.");
+    expect(error.offset).toBe(0);
+  });
+
+  it('reads the prefixes r, u, b, br and rb, in any case', () => {
+    expect(read("u'oi'")).toEqual(text("u'oi'", 'oi'));
+    expect(read("U'oi'").kind).toBe('str');
+    expect(read("r'oi'").kind).toBe('str');
+    expect(read("b'oi'").kind).toBe('bytes');
+    expect(read("BR'oi'").kind).toBe('bytes');
+    expect(read("rB'oi'").kind).toBe('bytes');
+  });
+
+  it('keeps backslashes as they are in raw text, and a quote after a backslash does not close it', () => {
+    expect(decoded(String.raw`r'C:\dir\new'`)).toBe('C:\\dir\\new');
+    expect(decoded(String.raw`r'it\'s'`)).toBe("it\\'s");
+    expect(decoded(String.raw`R"a\nb"`)).toBe('a\\nb');
+  });
+
+  it('reads bytes with escapes, as characters up to 255', () => {
+    expect(decoded(String.raw`b'a\x00\xff'`)).toBe('a\x00\xff');
+    expect(decoded(String.raw`b'\101'`)).toBe('A');
+  });
+
+  it('rejects bytes with a character that is not ASCII, at that character', () => {
+    const error = failure("b'olá'");
+
+    expect(error.reason).toBe('Bytes can only hold ASCII characters.');
+    expect(error.offset).toBe(4);
+  });
+
+  it('rejects a bytes octal escape above 377', () => {
+    expect(failure(String.raw`b'\777'`).reason).toBe('A bytes escape cannot be above \\377 (255).');
+  });
+
+  it('rejects an f-string, saying why', () => {
+    const error = failure('f"x"');
+
+    expect(error.reason).toBe(
+      'An f-string needs to be calculated, and values are never calculated. Write the final text.',
+    );
+    expect(error.offset).toBe(0);
+    expect(failure('rf"x"').reason).toContain('An f-string');
+  });
+
+  it('does not treat other prefix combinations as text', () => {
+    expect(failure("ub'x'").reason).toContain('is not a valid value');
+    expect(failure("bu'x'").reason).toContain('is not a valid value');
+  });
+
+  it('joins pieces of text written one after the other, as Python does', () => {
+    expect(read("'a' 'b'")).toEqual(text("'a' 'b'", 'ab'));
+    expect(read('"a"\t\'b\'  r"\\c"')).toEqual(text('"a"\t\'b\'  r"\\c"', 'ab\\c'));
+    expect(read("b'a' b'b'")).toEqual(scalar('bytes', "b'a' b'b'", 'ab'));
+  });
+
+  it('joins text inside a list as one item, and does not join across a comma', () => {
+    const value = read("['a' 'b', 'c']");
+
+    expect(value.kind === 'list' && value.items.map((item) => (item as { value: string }).value)).toEqual([
+      'ab',
+      'c',
+    ]);
+  });
+
+  it('rejects joining text with bytes, at the second piece', () => {
+    const error = failure("'a' b'b'");
+
+    expect(error.reason).toBe('Text and bytes cannot be joined.');
+    expect(error.offset).toBe(4);
+  });
+});
+
+describe('readPythonValue: complex numbers', () => {
+  it('reads an imaginary number, with its normal form', () => {
+    expect(read('1j')).toEqual(scalar('complex', '1j', '1j'));
+    expect(read('2.50J')).toEqual(scalar('complex', '2.50J', '2.5j'));
+    expect(read('1_0e1j')).toEqual(scalar('complex', '1_0e1j', '100j'));
+    expect(read('-3j')).toEqual(scalar('complex', '-3j', '-3j'));
+    expect(read('007j').kind).toBe('complex');
+  });
+
+  it('rejects the sum 1+2j, because values are never calculated', () => {
+    expect(failure('1+2j').reason).toBe('Unexpected text after the value: +2j.');
+  });
+
+  it('rejects j after a hexadecimal number', () => {
+    expect(failure('0x1j').reason).toContain('is not a valid number');
   });
 });
 
@@ -130,7 +245,7 @@ describe('readPythonValue: True, False and None', () => {
     const error = failure('true');
 
     expect(error.reason).toBe(
-      '"true" is not a valid value. Use a number, text in quotes, True, False, None, a tuple, a list or a dictionary.',
+      '"true" is not a valid value. Use a number, text in quotes, True, False, None, a tuple, a list, a set or a dictionary.',
     );
     expect(error.offset).toBe(0);
   });
@@ -231,14 +346,14 @@ describe('readPythonValue: dictionaries', () => {
     const list = failure('{[1]: 2}');
     const dict = failure('{ {}: 2}');
 
-    expect(list.reason).toBe('A dictionary key cannot be a list or a dictionary.');
+    expect(list.reason).toBe('A dictionary key cannot be a list, a dictionary or a set.');
     expect(list.offset).toBe(1);
     expect(dict.offset).toBe(2);
   });
 
   it('rejects a tuple that holds a list as a key', () => {
     expect(failure('{([1], 2): 3}').reason).toBe(
-      'A dictionary key cannot be a list or a dictionary.',
+      'A dictionary key cannot be a list, a dictionary or a set.',
     );
   });
 
@@ -253,12 +368,55 @@ describe('readPythonValue: dictionaries', () => {
     expect(read('{1: 1, 1.0: 2}').kind).toBe('dict');
   });
 
-  it('rejects a key with no value (a set, which is not supported)', () => {
-    expect(failure('{1, 2}').reason).toBe('Expected ":" after the key.');
+  it('rejects a key with no value after a first key that had one', () => {
+    expect(failure('{1: 2, 3}').reason).toBe('Expected ":" after the key.');
   });
 
   it('rejects a dictionary that is never closed', () => {
     expect(failure("{'a': 1").reason).toBe('The closing } is missing.');
+  });
+});
+
+describe('readPythonValue: sets', () => {
+  it('reads a set, in the order written', () => {
+    expect(read('{1, 2}')).toEqual(items('set', '{1, 2}', [int('1'), int('2')]));
+    expect(read("{'a', (1, 2), None,}").kind).toBe('set');
+  });
+
+  it('reads a set of one item', () => {
+    expect(read('{1}')).toEqual(items('set', '{1}', [int('1')]));
+  });
+
+  it('keeps {} as an empty dictionary, as Python does', () => {
+    expect(read('{}').kind).toBe('dict');
+  });
+
+  it('rejects a repeated item, at the second one', () => {
+    const error = failure('{1, 2, 1}');
+
+    expect(error.reason).toBe('The item 1 appears twice in the set.');
+    expect(error.offset).toBe(7);
+  });
+
+  it('rejects an item that is a list, a dictionary or a set, at the item', () => {
+    const error = failure('{1, [2]}');
+
+    expect(error.reason).toBe('A set item cannot be a list, a dictionary or a set.');
+    expect(error.offset).toBe(4);
+    expect(failure('{{1}}').reason).toBe('A set item cannot be a list, a dictionary or a set.');
+  });
+
+  it('rejects a key: value pair after the first item of a set', () => {
+    expect(failure('{1, 2: 3}').reason).toBe('A set cannot hold key: value pairs.');
+  });
+
+  it('rejects a set that is never closed', () => {
+    expect(failure('{1, 2').reason).toBe('The closing } is missing.');
+  });
+
+  it('is not allowed as a dictionary key or a tuple inside a key', () => {
+    expect(failure('{{1}: 2}').reason).toBe('A dictionary key cannot be a list, a dictionary or a set.');
+    expect(failure('{({1},): 2}').reason).toBe('A dictionary key cannot be a list, a dictionary or a set.');
   });
 });
 
@@ -331,6 +489,29 @@ describe('keyOf', () => {
     expect(keyOf(read('1'))).not.toBe(keyOf(read('1.0')));
     expect(keyOf(read('(1, 2)'))).not.toBe(keyOf(read('(1, 3)')));
     expect(keyOf(read("('a,b',)"))).not.toBe(keyOf(read("('a', 'b')")));
+  });
+});
+
+describe('containsSet', () => {
+  it('is false when there is no set, even with a dictionary', () => {
+    expect(containsSet(read('1'))).toBe(false);
+    expect(containsSet(read("[1, {'a': 1}]"))).toBe(false);
+  });
+
+  it('is true for a set, and for one inside a list, a tuple or a dictionary value', () => {
+    expect(containsSet(read('{1}'))).toBe(true);
+    expect(containsSet(read('[1, {2}]'))).toBe(true);
+    expect(containsSet(read('([{2}],)'))).toBe(true);
+    expect(containsSet(read("{'a': {1}}"))).toBe(true);
+  });
+});
+
+describe('keyOf for the other kinds', () => {
+  it('tells text from bytes, and complex from float', () => {
+    expect(keyOf(read("'a'"))).not.toBe(keyOf(read("b'a'")));
+    expect(keyOf(read('1j'))).not.toBe(keyOf(read('1.0')));
+    expect(keyOf(read("'a' 'b'"))).toBe(keyOf(read("'ab'")));
+    expect(keyOf(read('0x10'))).toBe(keyOf(read('16')));
   });
 });
 
