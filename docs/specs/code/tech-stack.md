@@ -73,7 +73,7 @@
   written for. Page freezes and slowness were reported with the JavaScript
   engine (HCL, Go, TypeScript, not Python). Its smaller download matters
   little to us.
-- Where it runs (Status: draft, chosen by the user at step 3d of task 1.6): at build time, in the compiler. The slide data keeps every code line as colored pieces `{ text, light, dark }`, with one color per theme, so the browser never loads Shiki, its WASM engine or the grammar, and offline use later needs nothing extra for coloring. The user wants the site to work offline later, so static data is preferred where possible.
+- Where it runs (Status: approved, chosen by the user at step 3d of task 1.6): at build time, in the compiler. The slide data keeps every code line as colored pieces `{ text, light, dark }`, with one color per theme, so the browser never loads Shiki, its WASM engine or the grammar, and offline use later needs nothing extra for coloring. The user wants the site to work offline later, so static data is preferred where possible.
 - Chosen over coloring in the browser (the engine would be downloaded in the background, with plain code as the fallback while it loads or when it cannot load) and over keeping ready-made HTML. The in-browser engine stays an option for Phase 2, when the site must color code typed by a student, which does not exist at build time.
 - Accepted costs: one asynchronous step in the compiler (the highlighter is started once before the content is read; parseDeck itself stays synchronous), and more data per deck.
 - Measured at 3d (Node 26, Shiki 4.6.1, Oniguruma engine, github-light and github-dark): the engine starts in about 50 ms, 4 lines took 26 ms, and each piece comes back with both a light and a dark color, matching the GitHub colors in design/theme.md.
@@ -89,7 +89,7 @@
   - Speed: engine startup 167 ms; each sample 2 to 79 ms, the first slowest.
 - Not tested: in a browser, page freezes, and the real theme colors.
 
-## Images: Vite asset imports (Status: draft)
+## Images: Vite asset imports (Status: approved)
 - Chosen by the user at step 3e of task 1.6: the content plugin writes an `import` for each image used by a deck into the virtual content module, and the slide data points to the imported address. Vite then copies the file into `dist/assets` with a content hash in its name, the same way in dev and in the build.
 - Chosen over our own copy and serve (readable addresses, but two code paths to write and test, and no hashing, so a changed image could stay stale in a cache) and over keeping images outside content/ (breaks the agreed structure and the same-name check).
 - Accepted costs: the plugin produces JavaScript with imports instead of plain JSON (one small function, `contentModule`), and image addresses are hashed, not readable. Hashed names suit the offline work later.

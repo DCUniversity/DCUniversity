@@ -8,7 +8,7 @@ A slide is drawn at a fixed 1440×810 (16:9) and scaled as a whole to fit the wi
 
 Scaling is done in CSS only, with no code: `transform: scale(min(100vw / 1440px, 100vh / 810px))`. Dividing a length by a length is a newer CSS feature. Checked in Edge 159 (windows of 1440×810 and 720×500) and approved by the user. jsdom does no layout, so the browser tests of step 7 check the result.
 
-The slide always keeps the 16:9 proportion, at every window size, even when it has to be scaled down a lot (for example a phone in portrait). `@media` rules are used for smaller or bigger screens only where scaling alone is not enough (Status: draft, decided by the user). Phones are designed in a later step.
+The slide always keeps the 16:9 proportion, at every window size, even when it has to be scaled down a lot (for example a phone in portrait). `@media` rules are used for smaller or bigger screens only where scaling alone is not enough (Status: approved, decided by the user). Phones are designed in a later step.
 
 ## Fonts
 | Font | Used on slides for |
@@ -65,9 +65,10 @@ All chosen.
 ## Elements
 
 ### Cards
-- Their top is 284 from the top when they come right after a one-line description: drawn as 110 below the description (Status: draft, approximation of the PDF position). (PDF)
+- Their top is 284 from the top when they come right after a one-line description: drawn as 110 below the description (Status: approved, approximation of the PDF position). (PDF)
 - 243×243, corner radius 8, about 101 apart. (PDF)
 - Surface background with a 6 px accent line on the bottom edge. Values in big text color. (Chosen)
+- The values of a card sit side by side, centered, and continue on the next line when they do not fit the card width (24 px between values, 20 px side padding). (Chosen by the user; Status: approved)
 - Name under the card in the accent color, code name below it in big text color, both centered on the card. A name may be wider than its card.
 
 ### Callouts

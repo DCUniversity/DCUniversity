@@ -17,7 +17,7 @@ The description is always the first paragraph after the title. Anything after it
 
 A body can hold:
 - plain paragraphs: any number, written in standard Markdown and shown as normal body text. They have no steps. (The first paragraph after the title is still the description.)
-- lists, written in standard Markdown: unordered with "- item" and ordered with "1. item". Words can be bold with **word** or italic with *word*. An ordered list is always numbered from 1, whatever number the first item has in the Markdown (Status: draft). A list item may contain one sub-list (two levels at most; a deeper one is an error). A sub-list is drawn like its parent list: under a numbered list the sub-items are numbered, under a bullet list they have bullets, even if written the other way. In the reveal, each sub-item takes its own click, right after its parent.
+- lists, written in standard Markdown: unordered with "- item" and ordered with "1. item". Words can be bold with **word** or italic with *word*. An ordered list is always numbered from 1, whatever number the first item has in the Markdown (Status: approved). A list item may contain one sub-list (two levels at most; a deeper one is an error). A sub-list is drawn like its parent list: under a numbered list the sub-items are numbered, under a bullet list they have bullets, even if written the other way. In the reveal, each sub-item takes its own click, right after its parent.
 - row of cards: each card has values inside, and optionally a name under it and a smaller code name below
 - code lines, large and centered, with the normal Python syntax colors and no line numbers
 - code block with line numbers and Python syntax colors
@@ -32,18 +32,18 @@ Other blocks have no steps; the animations in the catalog have their own (see an
 
 When a slide has several blocks with steps (lists, code with steps, animations), clicks run top to bottom: each block finishes all its steps before the next one starts.
 
-## Inline formatting (Status: draft)
+## Inline formatting (Status: approved)
 Text in paragraphs, list items and table cells allows only bold (**word**), italics (*word*, or _word_) and inline code (`code`). Other inline formatting, such as links, is an error. Decided by the user: italics are allowed, and bold and italic may be combined on the same words (***word***), as in standard Markdown.
 
 ## Other Markdown
 Only what this spec describes is allowed. Any other Markdown, such as quotes (>), horizontal lines (---) and raw HTML, including HTML comments, is an error.
 
-Because tables are read with remark-gfm, its other extras are errors too (Status: draft): task list items ("- [ ] item"), strikethrough (~~word~~), footnotes, and web addresses written bare in the text (they would become links). Because marked blocks are read with remark-directive, two more things are errors (Status: draft): a line that starts with two colons (::name), and a colon followed directly by a letter or number inside text, such as in 12:30, which would be read as a block name. Write 12\:30 (backslash before the colon) or put a space after the colon.
+Because tables are read with remark-gfm, its other extras are errors too (Status: draft): task list items ("- [ ] item"), strikethrough (~~word~~), footnotes, and web addresses written bare in the text (they would become links). Because marked blocks are read with remark-directive, two more things are errors (Status: approved): a line that starts with two colons (::name), and a colon followed directly by a letter or number inside text, such as in 12:30, which would be read as a block name. Write 12\:30 (backslash before the colon) or put a space after the colon.
 
 ## Code blocks
 A normal code block is a fenced block marked python. A block with no language, or with any other name, is an error. The only other fenced block names are the literal blocks (large, steps, variables, list, dict, stack).
 
-Rules found while building step 3d (Status: draft):
+Rules found while building step 3d (Status: approved):
 - A python block, and a large block, take no settings after the name (```python numbers is an error). A python block cannot be empty. A large block holds one to three lines.
 - Code is colored when the content is built (see ../code/tech-stack.md): each piece of a line keeps one color for the light theme and one for the dark theme.
 - A fence written with four spaces of indentation, with no language, is a code block with no language, so it is an error too.
@@ -74,7 +74,7 @@ n=1
 
 Steps are optional: without them, all lines are shown normally. There is no separate code step-through animation. Each step highlights a line; in reveal mode a step shows its line and all earlier ones. A step's variables are shown with the same boxes as the variable boxes animation, and a step without variables is plain line highlighting. Printed output is not shown.
 
-A step that names a line that does not exist is an error. A step that does not start with the line number and a colon is an error, and so is a variable line that is not name=value with both parts (Status: draft). A steps block with no step is an error. Until step 3f, the variable values are kept as written and only checked for being present; when the animations land, the check that a value is valid Python applies to steps too.
+A step that names a line that does not exist is an error. A step that does not start with the line number and a colon is an error, and so is a variable line that is not name=value with both parts (Status: approved). A steps block with no step is an error. Until step 3f, the variable values are kept as written and only checked for being present; when the animations land, the check that a value is valid Python applies to steps too.
 The mode setting is required: a steps block without it, or with any value other than highlight or reveal, is an error.
 A steps block must come right after a python block (blank lines between them are allowed). A steps block anywhere else is an error.
 
@@ -90,7 +90,7 @@ The text in [ ] is required (alt text), and an image without it is an error. An 
 
 Allowed formats: PNG, WebP and SVG; any other file type is an error. The image is centered in the body and scaled to fit the free space, keeping its proportions. There are no size or position settings.
 
-Rules added while building (Status: draft):
+Rules added while building (Status: approved):
 - An image is a paragraph of its own. An image inside text, a list or a table, or two images in one paragraph, is an error ("Put the image in a paragraph of its own").
 - The address is a plain file name. A folder (`/` or `\`) or a web address (`https:`) is an error. The type is checked on the file name, ignoring capital letters.
 - A title after the address (`![alt](file.svg "title")`) is an error.
@@ -116,7 +116,7 @@ Block and setting names are in English, without accents. The content stays in Po
 
 Marked blocks are read with the remark-directive add-on.
 
-Rules for every marked block (Status: draft, decided while building):
+Rules for every marked block (Status: approved, decided while building):
 - A block with no closing marker is an error that names the block. Without this rule it would silently take in the rest of the deck. The closing marker is a line of colons at least as long as the opening one.
 - A setting a block does not have is an error that names the setting and lists the allowed ones. The settings are: type for callout, name and code for card, none for the others.
 - A label written in brackets (:::name[label]) is an error: no block uses it.
@@ -126,7 +126,7 @@ Rules for every marked block (Status: draft, decided while building):
 A row of cards is a cards block with one card block per card. The settings are name (shown under the card) and code (the smaller code name below it); the card content is the values shown inside it. The outer block uses four colons, the cards three.
 Both settings are optional: a card may have a name, a code name, both or neither.
 Each line of a card's content is one value, shown as its own item. The lines are read exactly as written, taken from the file, never as Markdown. A line that begins with ::: closes or opens a block, so it cannot be a value.
-Blank lines inside a card are skipped, and a card needs at least one value (Status: draft). A card outside a cards block is an error. A cards block needs at least one card and has no upper limit; the layout wraps cards that do not fit in one row. A cards block with no card, or with anything other than cards inside, is an error.
+Blank lines inside a card are skipped, and a card needs at least one value (Status: approved). A card outside a cards block is an error. A cards block needs at least one card and has no upper limit; the layout wraps cards that do not fit in one row. A cards block with no card, or with anything other than cards inside, is an error.
 ````markdown
 ::::cards
 :::card{name="Números inteiros" code="int(n)"}

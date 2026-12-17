@@ -38,7 +38,7 @@ content/python/index.json
 "authors" is required and shown on the deck's cover. "subtitle" is optional. Tests must fail when a deck has no authors.
 Tests must fail when an index and the folders or files do not match.
 
-## Errors in the index (Status: draft)
+## Errors in the index (Status: approved)
 A problem in an index file or in the folders (missing file, invalid JSON, missing or duplicate id, no authors, index and folders that do not match) throws a ContentError: it has a file and a reason, no line or column. A problem inside a deck's Markdown stays a DeckError (file, line, column, reason). Chosen by the user over plain errors and over a DeckError with a made-up position.
 
 The checks run when the content is loaded, so they stop `npm run dev` and `npm run build`, and the content test fails too:

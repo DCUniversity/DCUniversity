@@ -5,8 +5,9 @@ Status: approved
 - On computers, a click on the slide goes forward.
 - Right arrow and Space go forward. Left arrow goes back.
 - Back undoes one step. At a slide's first step it goes to the previous slide, fully shown.
+- A click does not go forward when it is part of selecting text, so code can be copied: on mouse down the page remembers whether some text is already selected, and on click it does not advance if text is selected now (drag or double click) or was selected when the mouse went down (the click only clears the selection). (Chosen by the user; Status: approved)
 - On phones (a later step), tapping the right part of the screen goes forward and the left part goes back.
-- The mouse cursor is the normal arrow everywhere, including over the slide that a click moves forward. It becomes a pointing hand only over a real button (Status: draft).
+- The mouse cursor is the normal arrow everywhere, including over the slide that a click moves forward. It becomes a pointing hand only over a real button (Status: approved).
 
 ## Controls
 - Moving the mouse shows icons at the bottom right: theme, home, back, forward. They fade when the mouse is idle.
