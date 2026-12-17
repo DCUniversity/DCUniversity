@@ -1,9 +1,9 @@
-import type { Heading, Root } from 'mdast';
+import type { Heading, Root, RootContent } from 'mdast';
 import type { Block, Deck, Slide } from '../types/slide';
 import { DeckError } from './DeckError.ts';
 import { markdownTree } from './markdownTree.ts';
 import { errorAt, textOf } from './nodeHelpers.ts';
-import { readBlock } from './readBlocks.ts';
+import { readBody } from './readBlocks.ts';
 
 // Rejects an empty deck and anything before the first level 1 heading.
 export function checkDeckStart(tree: Root, file: string): void {
@@ -34,6 +34,16 @@ export function readTitle(heading: Heading, file: string): string {
   return title;
 }
 
+// Cuts the deck into slides: each heading with the nodes that follow it, up to the next heading.
+export function splitSlides(tree: Root): { heading: Heading; nodes: RootContent[] }[] {
+  const slides: { heading: Heading; nodes: RootContent[] }[] = [];
+  for (const node of tree.children) {
+    if (node.type === 'heading') slides.push({ heading: node, nodes: [] });
+    else slides[slides.length - 1]?.nodes.push(node);
+  }
+  return slides;
+}
+
 // No body: a section slide. Otherwise a first paragraph is the description, the rest is the body.
 export function buildSlide(title: string, body: Block[]): Slide {
   if (body.length === 0) return { kind: 'section', title };
@@ -50,17 +60,9 @@ export function parseDeck(markdown: string, file: string): Deck {
   const tree = markdownTree(markdown);
   checkDeckStart(tree, file);
 
-  const slides: Slide[] = [];
-  let current = { title: '', body: [] as Block[] };
-  for (const node of tree.children) {
-    if (node.type === 'heading') {
-      const title = readTitle(node, file);
-      if (current.title !== '') slides.push(buildSlide(current.title, current.body));
-      current = { title, body: [] };
-    } else {
-      current.body.push(readBlock(node, file, markdown));
-    }
-  }
-  slides.push(buildSlide(current.title, current.body));
+  // One slide after another, the title before the body, so the first error of the file comes first.
+  const slides = splitSlides(tree).map(({ heading, nodes }) =>
+    buildSlide(readTitle(heading, file), readBody(nodes, file, markdown)),
+  );
   return { slides };
 }

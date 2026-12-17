@@ -1,8 +1,10 @@
 import type { List, ListItem as MdListItem, RootContent } from 'mdast';
 import type { Block, ListItem } from '../types/slide';
 import { errorAt, notSupportedYet } from './nodeHelpers.ts';
+import { readCodeBlock } from './readCode.ts';
 import { readMarkedBlock } from './readMarkedBlocks.ts';
 import { readRuns } from './readRuns.ts';
+import { readSteps } from './readSteps.ts';
 import { readTable } from './readTable.ts';
 
 // One list item: its text, and its sub-items if it holds a sub-list.
@@ -44,6 +46,8 @@ export function readBlock(node: RootContent, file: string, source: string): Bloc
       return readList(node, file);
     case 'table':
       return readTable(node, file);
+    case 'code':
+      return readCodeBlock(node, file);
     case 'containerDirective':
       return readMarkedBlock(node, file, source);
     case 'leafDirective':
@@ -61,4 +65,23 @@ export function readBlock(node: RootContent, file: string, source: string): Bloc
     default:
       throw notSupportedYet(file, node);
   }
+}
+
+// The body of one slide: every block in order. A steps block is not a block of its own: it is
+// attached to the python block right before it.
+export function readBody(nodes: RootContent[], file: string, source: string): Block[] {
+  const blocks: Block[] = [];
+  nodes.forEach((node, index) => {
+    if (node.type !== 'code' || node.lang !== 'steps') {
+      blocks.push(readBlock(node, file, source));
+      return;
+    }
+    const before = nodes[index - 1];
+    const block = blocks[blocks.length - 1];
+    if (before?.type !== 'code' || before.lang !== 'python' || block?.kind !== 'code' || block.steps) {
+      throw errorAt(file, node, 'A steps block must come right after a python block.');
+    }
+    blocks[blocks.length - 1] = { ...block, steps: readSteps(node, file, block.lines.length) };
+  });
+  return blocks;
 }

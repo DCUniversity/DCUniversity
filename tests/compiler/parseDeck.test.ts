@@ -1,11 +1,21 @@
 // @vitest-environment node
 import type { Heading } from 'mdast';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import type { DeckError } from '../../src/compiler/DeckError';
-import { buildSlide, checkDeckStart, parseDeck, readTitle } from '../../src/compiler/parseDeck';
+import { initHighlighter } from '../../src/compiler/highlightCode';
+import {
+  buildSlide,
+  checkDeckStart,
+  parseDeck,
+  readTitle,
+  splitSlides,
+} from '../../src/compiler/parseDeck';
+import { textOfLines } from '../helpers/code';
 import { readTestDeck as read } from '../helpers/testDecks';
 import { errorFrom, firstNode, position, treeOf } from '../helpers/markdown';
 import { run } from '../helpers/runs';
+
+beforeAll(initHighlighter);
 
 function errorOf(path: string): DeckError {
   return errorFrom(() => parseDeck(read(path), path));
@@ -61,6 +71,29 @@ describe('readTitle', () => {
     const error = errorFrom(() => readTitle(firstNode('#') as Heading, 'a.md'));
 
     expect(error.reason).toBe('A slide must have a title.');
+  });
+});
+
+describe('splitSlides', () => {
+  it('gives each heading the nodes that follow it, up to the next heading', () => {
+    const slides = splitSlides(treeOf('# Um\n\nTexto.\n\n- item\n\n# Dois\n\n# Três\n\nFim.'));
+
+    expect(slides.map((slide) => slide.heading.depth)).toEqual([1, 1, 1]);
+    expect(slides.map((slide) => slide.nodes.map((node) => node.type))).toEqual([
+      ['paragraph', 'list'],
+      [],
+      ['paragraph'],
+    ]);
+  });
+
+  it('keeps the headings in the order of the file', () => {
+    const slides = splitSlides(treeOf('# A\n\n# B\n\n# C'));
+
+    expect(slides.map((slide) => slide.heading.position?.start.line)).toEqual([1, 3, 5]);
+  });
+
+  it('gives no slide for a deck with no heading', () => {
+    expect(splitSlides(treeOf(''))).toEqual([]);
   });
 });
 
@@ -222,6 +255,92 @@ describe('parseDeck', () => {
         ],
       },
     ]);
+  });
+
+  it('reads code with its steps, and large code', () => {
+    const deck = parseDeck(read('valid/code.md'), 'valid/code.md');
+
+    const [code, large] = deck.slides;
+    const codeBody = code.kind === 'normal' ? code.body[0] : undefined;
+    const largeBody = large.kind === 'normal' ? large.body[0] : undefined;
+    expect(deck.slides.map((slide) => slide.title)).toEqual(['Código', 'Grande']);
+    expect(codeBody?.kind === 'code' && textOfLines(codeBody.lines)).toEqual([
+      'total = 0',
+      'for n in [1, 2, 3]:',
+      '    total = total + n',
+    ]);
+    expect(codeBody?.kind === 'code' && codeBody.steps).toEqual({
+      mode: 'highlight',
+      steps: [
+        { line: 1, variables: [{ name: 'total', value: '0' }] },
+        {
+          line: 2,
+          variables: [
+            { name: 'total', value: '0' },
+            { name: 'n', value: '1' },
+          ],
+        },
+      ],
+    });
+    expect(largeBody?.kind === 'large' && textOfLines(largeBody.lines)).toEqual([
+      "legume_top = 'Abóbora'",
+    ]);
+  });
+
+  it('reports the first error of the file, even when a later slide has an error too', () => {
+    const error = errorOf('broken/error-order.md');
+
+    expect(error.reason).toBe('Quotes (>) are not allowed.');
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects a code block with no language', () => {
+    const error = errorOf('broken/code-no-language.md');
+
+    expect(error.reason).toContain('has no language');
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects a code block in another language', () => {
+    const error = errorOf('broken/code-other-language.md');
+
+    expect(error.reason).toBe('A code block must be marked python. "javascript" is not allowed.');
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects a large block with more than three lines', () => {
+    const error = errorOf('broken/large-too-long.md');
+
+    expect(error.reason).toBe('A large block holds one to three lines of code.');
+    expect(position(error)).toEqual([3, 1]);
+  });
+
+  it('rejects a steps block that follows no python block', () => {
+    const error = errorOf('broken/steps-alone.md');
+
+    expect(error.reason).toBe('A steps block must come right after a python block.');
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects a steps block with no mode', () => {
+    const error = errorOf('broken/steps-no-mode.md');
+
+    expect(error.reason).toContain('A steps block needs a mode');
+    expect(position(error)).toEqual([9, 1]);
+  });
+
+  it('rejects a step that names a line the code does not have, at that line', () => {
+    const error = errorOf('broken/steps-bad-line.md');
+
+    expect(error.reason).toBe('There is no code line 5. The code has 2 lines.');
+    expect(position(error)).toEqual([14, 1]);
+  });
+
+  it('rejects a step variable written without =, at that line', () => {
+    const error = errorOf('broken/steps-bad-variable.md');
+
+    expect(error.reason).toContain('A variable must be written name=value');
+    expect(position(error)).toEqual([11, 1]);
   });
 
   it('reads a table after the description', () => {

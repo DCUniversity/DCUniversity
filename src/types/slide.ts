@@ -21,6 +21,24 @@ export interface Card {
 
 export type CalloutType = 'tip' | 'warning' | 'mistake' | 'note';
 
+// A piece of a code line with one color per theme (colored when the content is built).
+export interface Token {
+  text: string;
+  light: string;
+  dark: string;
+}
+
+// A code line is its pieces, in order. A blank line has none.
+export type CodeLine = Token[];
+
+export type StepMode = 'highlight' | 'reveal';
+
+// One step of a code block: the code line to light up or reach, and the variables to show (may be none).
+export interface CodeStep {
+  line: number;
+  variables: { name: string; value: string }[];
+}
+
 // A table cell is its text as runs. A row is its cells.
 export type TableRow = Run[][];
 
@@ -30,7 +48,9 @@ export type Block =
   | { kind: 'table'; header: TableRow; rows: TableRow[] }
   | { kind: 'cards'; cards: Card[] }
   | { kind: 'callout'; type: CalloutType; paragraphs: Run[][] }
-  | { kind: 'text'; paragraphs: Run[][] };
+  | { kind: 'text'; paragraphs: Run[][] }
+  | { kind: 'code'; lines: CodeLine[]; steps?: { mode: StepMode; steps: CodeStep[] } }
+  | { kind: 'large'; lines: CodeLine[] };
 
 export type Slide =
   | { kind: 'section'; title: string }

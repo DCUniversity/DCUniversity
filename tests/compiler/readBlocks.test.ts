@@ -1,8 +1,12 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest';
-import { readBlock, readList, readListItem } from '../../src/compiler/readBlocks';
-import { errorFrom, firstNode, listOf, position } from '../helpers/markdown';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { initHighlighter } from '../../src/compiler/highlightCode';
+import { readBlock, readBody, readList, readListItem } from '../../src/compiler/readBlocks';
+import { textOfLines } from '../helpers/code';
+import { errorFrom, firstNode, listOf, position, treeOf } from '../helpers/markdown';
 import { run } from '../helpers/runs';
+
+beforeAll(initHighlighter);
 
 describe('readListItem', () => {
   it('reads the text of an item', () => {
@@ -167,5 +171,67 @@ describe('readBlock', () => {
     const error = errorFrom(() => blockFrom('[a]: https://example.com'));
 
     expect(error.reason).toBe('This kind of content is not supported yet (definition).');
+  });
+});
+
+describe('readBody', () => {
+  const python = '```python\ntotal = 0\nprint(total)\n```';
+  const steps = '```steps mode=highlight\n1:\ntotal=0\n\n2:\n```';
+  const bodyOf = (markdown: string) => readBody(treeOf(markdown).children, 'a.md', markdown);
+
+  it('reads every block, in order', () => {
+    const body = bodyOf('Um.\n\n- item\n\n' + python);
+
+    expect(body.map((block) => block.kind)).toEqual(['paragraph', 'list', 'code']);
+  });
+
+  it('attaches a steps block to the python block right before it', () => {
+    const body = bodyOf(python + '\n\n' + steps);
+
+    expect(body).toHaveLength(1);
+    const block = body[0];
+    expect(block.kind === 'code' && textOfLines(block.lines)).toEqual(['total = 0', 'print(total)']);
+    expect(block.kind === 'code' && block.steps?.mode).toBe('highlight');
+    expect(block.kind === 'code' && block.steps?.steps.map((step) => step.line)).toEqual([1, 2]);
+  });
+
+  it('keeps the blocks around the python and steps blocks', () => {
+    const body = bodyOf('Antes.\n\n' + python + '\n\n' + steps + '\n\nDepois.');
+
+    expect(body.map((block) => block.kind)).toEqual(['paragraph', 'code', 'paragraph']);
+  });
+
+  it('rejects a steps block that comes first, at the steps block', () => {
+    const error = errorFrom(() => bodyOf(steps));
+
+    expect(error.reason).toBe('A steps block must come right after a python block.');
+    expect(position(error)).toEqual([1, 1]);
+  });
+
+  it('rejects a steps block with something between it and the python block', () => {
+    const error = errorFrom(() => bodyOf(python + '\n\nTexto no meio.\n\n' + steps));
+
+    expect(error.reason).toBe('A steps block must come right after a python block.');
+    expect(position(error)).toEqual([8, 1]);
+  });
+
+  it('rejects a second steps block after the same python block', () => {
+    const error = errorFrom(() => bodyOf(python + '\n\n' + steps + '\n\n' + steps));
+
+    expect(error.reason).toBe('A steps block must come right after a python block.');
+  });
+
+  it('rejects a steps block after a large block', () => {
+    const error = errorFrom(() => bodyOf('```large\nx = 1\n```\n\n' + steps));
+
+    expect(error.reason).toBe('A steps block must come right after a python block.');
+  });
+
+  it('rejects a step that names a line the python block does not have', () => {
+    const error = errorFrom(() =>
+      bodyOf(python + '\n\n```steps mode=reveal\n1:\n\n3:\n```'),
+    );
+
+    expect(error.reason).toBe('There is no code line 3. The code has 2 lines.');
   });
 });

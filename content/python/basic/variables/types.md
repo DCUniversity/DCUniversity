@@ -108,3 +108,33 @@ Cada operador faz uma coisa:
 :::text
 Qual é o tipo de `3.14`?
 :::
+
+# Um pouco de código
+
+Este laço soma os números de uma lista:
+
+```python
+total = 0
+for n in [1, 2, 3]:
+    total = total + n
+print(total)
+```
+
+```steps mode=highlight
+1:
+total=0
+
+2:
+total=0
+n=1
+
+3:
+total=1
+n=1
+```
+
+# Código grande
+
+```large
+legume_top = 'Abóbora'
+```

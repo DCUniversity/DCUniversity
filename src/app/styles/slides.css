@@ -276,6 +276,54 @@
   margin-top: 20px;
 }
 
+/* Code: every piece carries its two colors (--light, --dark) and the theme picks one */
+.token {
+  color: var(--light);
+}
+
+@media (prefers-color-scheme: dark) {
+  .token {
+    color: var(--dark);
+  }
+}
+
+/* Code block: 28px on 40px lines, a 52px number column, 14px padding at the sides of each line */
+.slide-code {
+  font-family: var(--font-code);
+  font-size: 28px;
+  line-height: 40px;
+  white-space: pre;
+}
+
+.slide-code-line {
+  display: flex;
+}
+
+.slide-code-number {
+  flex: none;
+  width: 52px;
+  text-align: right;
+  color: var(--line-number);
+}
+
+.slide-code-text {
+  padding: 0 14px;
+}
+
+/* Large code: one to three lines, 40px, centered around y=400 like big text */
+.slide-large {
+  position: absolute;
+  left: -83px;
+  right: -83px;
+  top: 259px;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: var(--font-code);
+  font-size: 40px;
+  line-height: 52px;
+  white-space: pre;
+}
+
 /* Footer, on every slide */
 .slide-footer {
   position: absolute;

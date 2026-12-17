@@ -43,6 +43,11 @@ Because tables are read with remark-gfm, its other extras are errors too (Status
 ## Code blocks
 A normal code block is a fenced block marked python. A block with no language, or with any other name, is an error. The only other fenced block names are the literal blocks (large, steps, variables, list, dict, stack).
 
+Rules found while building step 3d (Status: draft):
+- A python block, and a large block, take no settings after the name (```python numbers is an error). A python block cannot be empty. A large block holds one to three lines.
+- Code is colored when the content is built (see ../code/tech-stack.md): each piece of a line keeps one color for the light theme and one for the dark theme.
+- A fence written with four spaces of indentation, with no language, is a code block with no language, so it is an error too.
+
 ## Code steps
 A code block is a standard fenced block. Its steps are written right after it in a fenced block named steps, with the mode as a setting. Each step starts with a line holding the code line number followed by a colon. Optionally, the full state of the variables follows, one name=value pair per line. A blank line separates steps, with the same blank line rules as the variables block.
 
@@ -69,7 +74,7 @@ n=1
 
 Steps are optional: without them, all lines are shown normally. There is no separate code step-through animation. Each step highlights a line; in reveal mode a step shows its line and all earlier ones. A step's variables are shown with the same boxes as the variable boxes animation, and a step without variables is plain line highlighting. Printed output is not shown.
 
-A step that names a line that does not exist is an error.
+A step that names a line that does not exist is an error. A step that does not start with the line number and a colon is an error, and so is a variable line that is not name=value with both parts (Status: draft). A steps block with no step is an error. Until step 3f, the variable values are kept as written and only checked for being present; when the animations land, the check that a value is valid Python applies to steps too.
 The mode setting is required: a steps block without it, or with any value other than highlight or reveal, is an error.
 A steps block must come right after a python block (blank lines between them are allowed). A steps block anywhere else is an error.
 

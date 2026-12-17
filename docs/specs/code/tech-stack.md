@@ -73,7 +73,10 @@
   written for. Page freezes and slowness were reported with the JavaScript
   engine (HCL, Go, TypeScript, not Python). Its smaller download matters
   little to us.
-- Accepted costs: larger download, asynchronous loading.
+- Where it runs (Status: draft, chosen by the user at step 3d of task 1.6): at build time, in the compiler. The slide data keeps every code line as colored pieces `{ text, light, dark }`, with one color per theme, so the browser never loads Shiki, its WASM engine or the grammar, and offline use later needs nothing extra for coloring. The user wants the site to work offline later, so static data is preferred where possible.
+- Chosen over coloring in the browser (the engine would be downloaded in the background, with plain code as the fallback while it loads or when it cannot load) and over keeping ready-made HTML. The in-browser engine stays an option for Phase 2, when the site must color code typed by a student, which does not exist at build time.
+- Accepted costs: one asynchronous step in the compiler (the highlighter is started once before the content is read; parseDeck itself stays synchronous), and more data per deck.
+- Measured at 3d (Node 26, Shiki 4.6.1, Oniguruma engine, github-light and github-dark): the engine starts in about 50 ms, 4 lines took 26 ms, and each piece comes back with both a light and a dark color, matching the GitHub colors in design/theme.md.
 - Tested (Shiki 4.6.0, Node, Oniguruma, github-dark theme; 2026-12-02):
   - f-strings: placeholders, format specs (:03d), conversions (!r), nested
     quotes and triple-quoted f-strings are tokenized. Quirk: in {idade + 1} the

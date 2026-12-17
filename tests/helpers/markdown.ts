@@ -1,4 +1,4 @@
-import type { List, Paragraph, Root, RootContent, Table } from 'mdast';
+import type { Code, List, Paragraph, Root, RootContent, Table } from 'mdast';
 import { DeckError } from '../../src/compiler/DeckError';
 import { markdownTree } from '../../src/compiler/markdownTree';
 import type { ContainerDirective } from '../../src/compiler/nodeHelpers';
@@ -12,6 +12,7 @@ export const firstNode = (markdown: string): RootContent => treeOf(markdown).chi
 export const paragraphOf = (markdown: string) => firstNode(markdown) as Paragraph;
 export const listOf = (markdown: string) => firstNode(markdown) as List;
 export const tableOf = (markdown: string) => firstNode(markdown) as Table;
+export const codeOf = (markdown: string) => firstNode(markdown) as Code;
 export const blockOf = (markdown: string) => firstNode(markdown) as ContainerDirective;
 
 // Runs the function and returns the DeckError it throws. Fails if it throws anything else or nothing.

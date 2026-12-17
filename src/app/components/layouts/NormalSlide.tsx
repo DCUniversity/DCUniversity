@@ -2,6 +2,8 @@ import type { Block, Run } from '../../../types/slide';
 import { BigText } from '../blocks/BigText';
 import { Callout } from '../blocks/Callout';
 import { Cards } from '../blocks/Cards';
+import { CodeBlock } from '../blocks/CodeBlock';
+import { LargeCode } from '../blocks/LargeCode';
 import { List } from '../blocks/List';
 import { Runs } from '../blocks/Runs';
 import { Table } from '../blocks/Table';
@@ -26,6 +28,10 @@ function BodyBlock({ block }: { block: Block }) {
       return <Callout type={block.type} paragraphs={block.paragraphs} />;
     case 'text':
       return <BigText paragraphs={block.paragraphs} />;
+    case 'code':
+      return <CodeBlock lines={block.lines} />;
+    case 'large':
+      return <LargeCode lines={block.lines} />;
   }
 }
 

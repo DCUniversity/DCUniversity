@@ -1,4 +1,5 @@
 import { normalizePath, type Plugin } from 'vite';
+import { initHighlighter } from './highlightCode.ts';
 import { loadContent } from './loadContent.ts';
 
 const VIRTUAL_ID = 'virtual:content';
@@ -15,8 +16,9 @@ export function contentPlugin(contentRoot: string): Plugin {
       if (id === VIRTUAL_ID) return INTERNAL_ID;
     },
 
-    load(id) {
+    async load(id) {
       if (id !== INTERNAL_ID) return;
+      await initHighlighter(); // the code in the decks is colored while they are read
       return `export default ${JSON.stringify(loadContent(contentRoot))};`;
     },
 

@@ -91,6 +91,25 @@ describe('NormalSlide', () => {
     expect(body.querySelector('ul li')?.textContent).toBe('Item um');
   });
 
+  it('draws a code block and large code in the body, in order', () => {
+    const { container } = render(
+      <NormalSlide
+        title="Título"
+        body={[
+          { kind: 'code', lines: [[{ text: 'x = 1', light: '#000000', dark: '#ffffff' }]] },
+          { kind: 'large', lines: [[{ text: 'y = 2', light: '#000000', dark: '#ffffff' }]] },
+        ]}
+        footer="Rodapé"
+      />,
+    );
+
+    const body = container.querySelector('.slide-body')!;
+    expect([...body.children].map((element) => element.className)).toEqual([
+      'slide-code',
+      'slide-large',
+    ]);
+  });
+
   it('draws a table, cards, a callout and big text in the body, in order', () => {
     const { container } = render(
       <NormalSlide

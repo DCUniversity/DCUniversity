@@ -1,11 +1,15 @@
 // @vitest-environment node
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { checkRootFolders, checkSubjectFolders } from '../../src/compiler/checkFolders';
+import { initHighlighter } from '../../src/compiler/highlightCode';
 import { loadContent, readJson } from '../../src/compiler/loadContent';
 import type { SubjectIndex } from '../../src/types/content';
 
 const contentRoot = fileURLToPath(new URL('../../content', import.meta.url));
+
+// The decks can have code, which is colored by the highlighter.
+beforeAll(initHighlighter);
 
 const allDecks = () =>
   loadContent(contentRoot).subjects.flatMap((subject) =>
