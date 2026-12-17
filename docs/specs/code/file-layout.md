@@ -21,10 +21,11 @@ src/
       layouts/         cover, section title, normal slide
       blocks/          cards, callout, table, code block, big text...
       animations/      the animation catalog
+    navigation/        where the student is in a deck (slide and step), moving forward and back (Status: draft)
     progress/          saved progress
     styles/            theme
 ```
-app must never import from compiler. Steps are drawn by the components and run top to bottom by the slide layout; there is no separate steps logic.
+app must never import from compiler. Steps are drawn by the components and run top to bottom by the slide layout. (Status: draft) The one thing kept apart is counting them: the deck page must know how many steps a slide has to move forward and back and to save progress, so navigation/ holds that count and the moves, as plain functions with no drawing.
 
 ## Build
 The compiler runs inside Vite, in both dev mode and build. Slide data goes straight into the site; no generated folder is written. Deck images are copied to dist with the same path (content/python/basic/variables/images/caixa.svg becomes dist/content/python/basic/variables/images/caixa.svg).

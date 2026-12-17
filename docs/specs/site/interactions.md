@@ -5,6 +5,9 @@ Status: approved
 - On computers, a click on the slide goes forward.
 - Right arrow and Space go forward. Left arrow goes back.
 - Back undoes one step. At a slide's first step it goes to the previous slide, fully shown.
+- Steps (Status: draft, chosen by the user): a slide with steps opens with no step shown yet (title and description only; no list item, no lit or revealed code line, no animation step). Each click shows the next step. After the last step, the next click goes to the next slide. A slide with N steps takes N clicks to finish. Going back from the first step (nothing shown yet) goes to the previous slide, fully shown.
+- Counting steps (Status: draft): the number of steps of a slide is the sum over its blocks, top to bottom: every item and sub-item of a list is one step; a code block with steps, and each animation, has as many steps as it has. A slide with no steps is shown whole when it opens, and one click leaves it.
+- The cover is position 0 and has no steps. Going back from the first slide returns to the cover. Back on the cover, and forward on the end screen, do nothing.
 - A click does not go forward when it is part of selecting text, so code can be copied: on mouse down the page remembers whether some text is already selected, and on click it does not advance if text is selected now (drag or double click) or was selected when the mouse went down (the click only clears the selection). (Chosen by the user; Status: approved)
 - On phones (a later step), tapping the right part of the screen goes forward and the left part goes back.
 - The mouse cursor is the normal arrow everywhere, including over the slide that a click moves forward. It becomes a pointing hand only over a real button (Status: approved).
