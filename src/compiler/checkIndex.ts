@@ -15,6 +15,33 @@ export function checkDeckFields(deck: Partial<DeckIndex>, indexFile: string): vo
   if (isBlank(deck.authors)) {
     throw new ContentError(indexFile, `The deck "${name}" has no authors. Every deck needs "authors".`);
   }
+  checkSummary(deck.summary, name, indexFile);
+}
+
+// The most sentences that fit in the recap list of the end screen (docs/specs/design/slides.md).
+const MAX_SUMMARY_ITEMS = 6;
+
+// The summary is the recap list of the end screen: one to six sentences.
+function checkSummary(summary: unknown, name: string, indexFile: string): void {
+  if (!Array.isArray(summary) || summary.length === 0) {
+    throw new ContentError(
+      indexFile,
+      `The deck "${name}" has no summary. Every deck needs "summary", a list of short sentences saying what it covers.`,
+    );
+  }
+  const bad = summary.findIndex((item) => typeof item !== 'string' || item.trim() === '');
+  if (bad !== -1) {
+    throw new ContentError(
+      indexFile,
+      `The deck "${name}" has an empty summary item, or one that is not text (item ${bad + 1}). Every item must be a sentence.`,
+    );
+  }
+  if (summary.length > MAX_SUMMARY_ITEMS) {
+    throw new ContentError(
+      indexFile,
+      `The deck "${name}" has ${summary.length} summary items, but at most ${MAX_SUMMARY_ITEMS} fit on the end screen.`,
+    );
+  }
 }
 
 // Checks every deck of a subject's index.

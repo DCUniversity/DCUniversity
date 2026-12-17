@@ -75,7 +75,7 @@ describe('loadDeck', () => {
 // images-tree has image files in python/images (the subject) and python/basic/variables/images (the group).
 describe('loadDeck with images', () => {
   const imagesTree = root('images-tree');
-  const entry = (file: string) => ({ id: 'x', file, title: file, authors: 'DCU' });
+  const entry = (file: string) => ({ id: 'x', file, title: file, authors: 'DCU', summary: ['Algo'] });
   const loadImages = (file: string) => loadDeck(imagesTree, 'python/basic/variables', entry(file));
 
   it('points each image at its file, from the group folder or from the subject folder', () => {
@@ -110,7 +110,7 @@ describe('loadDeck with images', () => {
 // gone (listed in the index, but its file does not exist).
 describe('keeping deck errors (while writing decks)', () => {
   const mixed = root('content-tree-mixed');
-  const entry = (file: string) => ({ id: 'x', file, title: file, authors: 'DCU' });
+  const entry = (file: string) => ({ id: 'x', file, title: file, authors: 'DCU', summary: ['Algo'] });
   const decksOf = (content: ReturnType<typeof loadContent>) =>
     content.subjects[0].levels[0].groups[0].decks;
 

@@ -10,7 +10,62 @@ import type { Content, DeckEntry, DeckIndex, Subject, SubjectIndex } from '../..
 import { contentErrorFrom } from '../helpers/contentErrors';
 import { testDeckPath as root } from '../helpers/testDecks';
 
-const goodDeck: DeckIndex = { id: 'k7f3qa', file: 'types', title: 'Tipos', authors: 'DCU' };
+const goodDeck: DeckIndex = {
+  id: 'k7f3qa',
+  file: 'types',
+  title: 'Tipos',
+  authors: 'DCU',
+  summary: ['Texto e números'],
+};
+
+describe('checkDeckFields summary', () => {
+  const check = (summary: unknown) =>
+    contentErrorFrom(() =>
+      checkDeckFields({ ...goodDeck, summary } as Partial<DeckIndex>, 'python/index.json'),
+    );
+
+  it('accepts one to six sentences', () => {
+    for (const count of [1, 6]) {
+      const summary = Array.from({ length: count }, (_, index) => `Ponto ${index + 1}`);
+      expect(() =>
+        checkDeckFields({ ...goodDeck, summary }, 'python/index.json'),
+      ).not.toThrow();
+    }
+  });
+
+  it('rejects a deck with no summary, naming the index file and the deck', () => {
+    const { summary: _summary, ...noSummary } = goodDeck;
+
+    const error = contentErrorFrom(() => checkDeckFields(noSummary, 'python/index.json'));
+
+    expect(error.file).toBe('python/index.json');
+    expect(error.reason).toBe(
+      'The deck "types" has no summary. Every deck needs "summary", a list of short sentences saying what it covers.',
+    );
+  });
+
+  it('rejects an empty list and a summary that is not a list', () => {
+    expect(check([]).reason).toContain('has no summary');
+    expect(check('Texto').reason).toContain('has no summary');
+    expect(check(null).reason).toContain('has no summary');
+  });
+
+  it('rejects an item that is blank or not text, naming its place', () => {
+    expect(check(['Bom', '   ']).reason).toBe(
+      'The deck "types" has an empty summary item, or one that is not text (item 2). Every item must be a sentence.',
+    );
+    expect(check([3]).reason).toContain('(item 1)');
+    expect(check(['a', 'b', null]).reason).toContain('(item 3)');
+  });
+
+  it('rejects more than six items, which would not fit the end screen', () => {
+    const seven = Array.from({ length: 7 }, (_, index) => `Ponto ${index + 1}`);
+
+    expect(check(seven).reason).toBe(
+      'The deck "types" has 7 summary items, but at most 6 fit on the end screen.',
+    );
+  });
+});
 
 describe('checkDeckFields', () => {
   it('accepts a deck with an id and authors', () => {
@@ -97,6 +152,7 @@ describe('checkUniqueIds', () => {
     file,
     title: file,
     authors: 'DCU',
+    summary: ['Algo'],
     slides: [],
   });
   const subject = (folder: string, decks: DeckEntry[]): Subject => ({

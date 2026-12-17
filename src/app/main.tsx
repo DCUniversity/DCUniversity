@@ -14,9 +14,11 @@ import './styles/errorPage.css';
 const decks = content.subjects[0].levels[0].groups[0].decks;
 const number = Number(new URLSearchParams(window.location.search).get('deck') ?? 1);
 const deck = decks[number - 1] ?? decks[0];
+const nextDeck = decks[decks.indexOf(deck) + 1];
+const next = nextDeck && { title: nextDeck.title, href: `?deck=${decks.indexOf(nextDeck) + 1}` };
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <DeckPage deck={deck} footer={config.footer} />
+    <DeckPage deck={deck} footer={config.footer} next={next} />
   </StrictMode>,
 );

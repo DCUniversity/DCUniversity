@@ -5,6 +5,7 @@
   inset: 0;
   overflow: hidden;
   background: var(--background);
+  user-select: none; /* only code can be selected (interactions.md) */
 }
 
 .slide-stage {
@@ -292,6 +293,7 @@
 
 /* Code block: 28px on 40px lines, a 52px number column, 14px padding at the sides of each line */
 .slide-code {
+  user-select: text;
   font-family: var(--font-code);
   font-size: 28px;
   line-height: 40px;
@@ -319,6 +321,7 @@
 }
 
 .slide-code-number {
+  user-select: none; /* copying code must not copy its line numbers */
   flex: none;
   width: 52px;
   text-align: right;
@@ -331,6 +334,7 @@
 
 /* Large code: one to three lines, 40px, centered around y=400 like big text */
 .slide-large {
+  user-select: text;
   position: absolute;
   left: -83px;
   right: -83px;
@@ -354,32 +358,93 @@
   object-fit: contain;
 }
 
-/* End screen (a first plain look, to be checked by eye): two buttons centered on the slide */
-.slide-end .end-actions {
+/* End screen (docs/specs/design/slides.md): the title and recap on the left, the buttons on the right */
+.end-title {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 460px;
-  display: flex;
-  justify-content: center;
-  gap: 32px;
+  left: 83px;
+  top: 100px;
+  margin: 0;
+  font-size: 80px;
+  line-height: 96px;
+  font-weight: 700;
+  color: var(--accent);
 }
 
-/* The deck title sits higher than on the cover, to leave room for the buttons */
-.slide-end-title {
-  top: 250px;
+.end-intro {
+  position: absolute;
+  left: 83px;
+  top: 206px;
+  margin: 0;
+  font-size: 36px;
+  line-height: 48px;
+}
+
+.end-summary {
+  position: absolute;
+  left: 83px;
+  top: 290px;
+  width: 760px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  font-size: 34px;
+  line-height: 44px;
+}
+
+.end-summary li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--body);
+}
+
+.end-summary svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.slide-end .end-actions {
+  position: absolute;
+  left: 960px;
+  top: 290px;
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .end-button {
+  box-sizing: border-box;
   font-family: var(--font-text);
-  font-size: 32px;
-  padding: 16px 40px;
-  color: var(--background);
-  background: var(--accent);
-  border: 0;
+  font-size: 30px;
+  line-height: 38px;
+  text-align: center;
+  padding: 16px 24px;
   border-radius: 12px;
   text-decoration: none;
-  cursor: pointer;
+  cursor: pointer; /* a pointing hand only over a real button (interactions.md) */
+}
+
+.end-button-filled {
+  color: var(--background);
+  background: var(--accent);
+  border: 2px solid var(--accent);
+}
+
+.end-button-outline {
+  color: var(--accent);
+  background: transparent;
+  border: 2px solid var(--accent);
+}
+
+.end-button-text {
+  color: var(--accent);
+  background: transparent;
+  border: 2px solid transparent;
+  text-decoration: underline;
 }
 
 /* Footer, on every slide */

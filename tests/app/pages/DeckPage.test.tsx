@@ -12,6 +12,7 @@ const deck: DeckEntry = {
   title: 'Tipos',
   subtitle: 'Os tipos básicos',
   authors: 'Autores',
+  summary: ['Primeiro ponto', 'Segundo ponto'],
   slides: [
     {
       kind: 'normal',
@@ -103,6 +104,34 @@ describe('DeckPage', () => {
 
     fireEvent.click(frame);
     expect(screen.getByRole('button', { name: 'Recomeçar' })).toBeTruthy();
+  });
+
+  it('shows the deck title and summary on the end screen', () => {
+    const { frame, container } = setup();
+    for (let click = 0; click < clicksToEnd; click += 1) fireEvent.click(frame);
+
+    expect(title()).toBe('Tipos');
+    expect([...container.querySelectorAll('.end-summary li')].map((li) => li.textContent)).toEqual([
+      'Primeiro ponto',
+      'Segundo ponto',
+    ]);
+  });
+
+  it('links the end screen to the next deck when one is given', () => {
+    const view = render(
+      <DeckPage
+        deck={deck}
+        footer="Rodapé"
+        storage={fakeStorage()}
+        next={{ title: 'Nomes', href: './?deck=2' }}
+      />,
+    );
+    const frame = view.container.querySelector('.slide-frame')!;
+    for (let click = 0; click < clicksToEnd; click += 1) fireEvent.click(frame);
+
+    expect(screen.getByRole('link', { name: 'Próximo: Nomes' }).getAttribute('href')).toBe(
+      './?deck=2',
+    );
   });
 
   it('restarts on the cover from the end screen, and the restart click does not also move on', () => {

@@ -7,6 +7,7 @@ export interface DeckIndex {
   title: string;
   subtitle?: string;
   authors: string;
+  summary: string[]; // what the deck covers: the list on the end screen, 1 to 6 sentences
 }
 
 export interface GroupIndex {
@@ -43,6 +44,7 @@ export interface DeckEntry {
   title: string;
   subtitle?: string;
   authors: string;
+  summary: string[];
   slides: Slide[];
   // Only while writing decks (dev server): the deck could not be read, and slides is empty.
   error?: DeckProblem;

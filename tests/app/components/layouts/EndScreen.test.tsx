@@ -2,22 +2,82 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { EndScreen } from '../../../../src/app/components/layouts/EndScreen';
 
+const base = {
+  title: 'Tipos de dados',
+  summary: ['Todo valor tem um tipo', 'Como descobrir o tipo'],
+  onRestart: () => {},
+  footer: 'Rodapé',
+};
+
 describe('EndScreen', () => {
   it('shows the deck title as its heading', () => {
-    render(<EndScreen title="Tipos de dados" onRestart={() => {}} footer="Rodapé" />);
+    render(<EndScreen {...base} />);
 
     expect(screen.getByRole('heading').textContent).toBe('Tipos de dados');
   });
 
-  it('has a home link and a restart button', () => {
-    render(<EndScreen title="Tipos" onRestart={() => {}} footer="Rodapé" />);
+  it('introduces the recap and lists each sentence of the summary, in order', () => {
+    const { container } = render(<EndScreen {...base} />);
+
+    expect(screen.getByText('Você viu o que fica deste tópico:')).toBeTruthy();
+    const items = [...container.querySelectorAll('.end-summary li')];
+    expect(items.map((item) => item.textContent)).toEqual([
+      'Todo valor tem um tipo',
+      'Como descobrir o tipo',
+    ]);
+  });
+
+  it('puts a check mark on every sentence, hidden from screen readers', () => {
+    const { container } = render(<EndScreen {...base} />);
+
+    const marks = container.querySelectorAll('.end-summary li svg[aria-hidden="true"]');
+    expect(marks).toHaveLength(2);
+  });
+
+  it('has no progress bar', () => {
+    const { container } = render(<EndScreen {...base} />);
+
+    expect(container.querySelector('[role="progressbar"]')).toBeNull();
+    expect(screen.queryByText(/Slides vistos/)).toBeNull();
+  });
+
+  it('has a link to the next deck, named with its title', () => {
+    render(<EndScreen {...base} next={{ title: 'Nomes de variáveis', href: './?deck=2' }} />);
+
+    const link = screen.getByRole('link', { name: 'Próximo: Nomes de variáveis' });
+    expect(link.getAttribute('href')).toBe('./?deck=2');
+  });
+
+  it('leaves out the next deck link when there is no next deck', () => {
+    render(<EndScreen {...base} />);
+
+    expect(screen.queryByRole('link', { name: /Próximo/ })).toBeNull();
+  });
+
+  it('has a reserved exercises button that does nothing yet', () => {
+    const onSlideClick = vi.fn();
+    render(
+      <div onClick={onSlideClick}>
+        <EndScreen {...base} />
+      </div>,
+    );
+
+    const button = screen.getByRole('button', { name: 'Baixar exercícios' });
+    fireEvent.click(button);
+
+    expect(button.getAttribute('type')).toBe('button');
+    expect(onSlideClick).not.toHaveBeenCalled();
+  });
+
+  it('has a home link and a restart button, home to ./ by default', () => {
+    render(<EndScreen {...base} />);
 
     expect(screen.getByRole('link', { name: 'Voltar ao início' }).getAttribute('href')).toBe('./');
     expect(screen.getByRole('button', { name: 'Recomeçar' })).toBeTruthy();
   });
 
   it('links home to the given address', () => {
-    render(<EndScreen title="Tipos" onRestart={() => {}} homeHref="/inicio" footer="Rodapé" />);
+    render(<EndScreen {...base} homeHref="/inicio" />);
 
     expect(screen.getByRole('link', { name: 'Voltar ao início' }).getAttribute('href')).toBe(
       '/inicio',
@@ -26,7 +86,7 @@ describe('EndScreen', () => {
 
   it('calls onRestart when the restart button is clicked', () => {
     const onRestart = vi.fn();
-    render(<EndScreen title="Tipos" onRestart={onRestart} footer="Rodapé" />);
+    render(<EndScreen {...base} onRestart={onRestart} />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Recomeçar' }));
 
@@ -37,18 +97,19 @@ describe('EndScreen', () => {
     const onSlideClick = vi.fn();
     render(
       <div onClick={onSlideClick}>
-        <EndScreen title="Tipos" onRestart={() => {}} footer="Rodapé" />
+        <EndScreen {...base} next={{ title: 'Outro', href: './' }} />
       </div>,
     );
 
     fireEvent.click(screen.getByRole('button', { name: 'Recomeçar' }));
     fireEvent.click(screen.getByRole('link', { name: 'Voltar ao início' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Próximo: Outro' }));
 
     expect(onSlideClick).not.toHaveBeenCalled();
   });
 
   it('shows the footer', () => {
-    render(<EndScreen title="Tipos" onRestart={() => {}} footer="Rodapé" />);
+    render(<EndScreen {...base} />);
 
     expect(screen.getByText('Rodapé')).toBeTruthy();
   });

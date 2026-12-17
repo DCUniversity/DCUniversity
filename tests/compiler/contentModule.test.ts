@@ -9,6 +9,7 @@ const deck = (body: Block[]): DeckEntry => ({
   file: 'types',
   title: 'Tipos',
   authors: 'DCU',
+  summary: ['Algo'],
   slides: [{ kind: 'normal', title: 'Um', body }],
 });
 

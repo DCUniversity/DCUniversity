@@ -99,7 +99,7 @@ describe('checkRootFolders', () => {
 });
 
 describe('checkSubjectFolders', () => {
-  const deck = (file: string) => ({ id: file, file, title: file, authors: 'DCU' });
+  const deck = (file: string) => ({ id: file, file, title: file, authors: 'DCU', summary: ['Algo'] });
   const group = (folder: string, decks: string[]): GroupIndex => ({
     folder,
     title: folder,

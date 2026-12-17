@@ -37,7 +37,7 @@ content/python/index.json
 "folder" is the folder name of the level or group. "file" is the deck's file name without .md.
 "authors" is required and shown on the deck's cover. "subtitle" is optional. Tests must fail when a deck has no authors.
 
-"summary" (Status: draft, chosen by the user) is a list of short sentences, written by hand, saying what the deck covers. It is the check-marked list on the end screen (see ../design/slides.md). It is required: a deck with no summary, an empty list, or an item that is not text or is blank is an error that names the index file and the deck. Example: `"summary": ["Texto, números e verdadeiro ou falso", "Como descobrir o tipo de um valor"]`. (How many items at most, so the list fits the screen, is to be decided when the end screen is built.)
+"summary" (Status: draft, chosen by the user) is a list of short sentences, written by hand, saying what the deck covers. It is the check-marked list on the end screen (see ../design/slides.md). It is required: a deck with no summary, an empty list, or an item that is not text or is blank is an error that names the index file and the deck. Example: `"summary": ["Texto, números e verdadeiro ou falso", "Como descobrir o tipo de um valor"]`. At most 6 items (Status: draft, set by me from the room on the end screen: 66 px per line between the top of the list and the footer); more is an error.
 Tests must fail when an index and the folders or files do not match.
 
 ## Errors in the index (Status: approved)

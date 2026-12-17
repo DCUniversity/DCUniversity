@@ -8,4 +8,5 @@
           { "id": "t3st30",
             "file": "types",
             "title": "Tipos",
-            "authors": "Autores de teste" } ] } ] } ] }
+            "authors": "Autores de teste",
+            "summary": ["Resumo de teste"] } ] } ] } ] }

@@ -35,10 +35,12 @@ export function DeckPage({
   deck,
   footer,
   storage = browserStorage(),
+  next,
 }: {
   deck: DeckEntry;
   footer: string;
   storage?: Store | null;
+  next?: { title: string; href: string }; // the next deck, for the end screen
 }) {
   const store = storage ?? noStorage;
   const slides = deck.slides;
@@ -83,7 +85,15 @@ export function DeckPage({
 
   return (
     <SlideFrame onClick={onClick} onMouseDown={onMouseDown}>
-      {isEnd(position, slides) && <EndScreen title={deck.title} footer={footer} onRestart={() => setPosition(COVER)} />}
+      {isEnd(position, slides) && (
+        <EndScreen
+          title={deck.title}
+          summary={deck.summary}
+          next={next}
+          footer={footer}
+          onRestart={() => setPosition(COVER)}
+        />
+      )}
       {!isEnd(position, slides) && slide === undefined && (
         <CoverSlide
           title={deck.title}

@@ -8,4 +8,5 @@
           { "id": "t3st70",
             "file": "code",
             "title": "Código",
-            "authors": "Autores de teste" } ] } ] } ] }
+            "authors": "Autores de teste",
+            "summary": ["Resumo de teste"] } ] } ] } ] }

@@ -106,9 +106,9 @@ Frames 520 wide, centered and piled, newest on top, 8 apart, surface background,
 ### End screen
 What the buttons do is in ../site/interactions.md. (Status: draft, replaces the earlier "Fim" with two card buttons; chosen by the user from six ideas)
 - Left column, from x=83: the deck title (Open Sans bold, size 80, accent color, top 100), under it the line "Você viu o que fica deste tópico:" (size 36), then a list of what the deck covered, each line with an accent check mark (size 34, 22 apart, starting at top 290).
-- Under the list, a progress bar 760 wide: "Slides vistos" on the left and "18 de 18" on the right (size 24), then a 14 px bar with the line color behind and the accent filling the share seen. Top 560.
-- Right column, 400 wide from x=960, top 290, three buttons 20 apart: "Próximo: <next deck's title>" (filled accent, white text), "Recomeçar" (accent outline), "Voltar ao início" (text only, underlined). All size 30, corner radius 12. Pointing hand only over them.
-- The button to download exercises is planned but not designed (see ../../roadmap/1-slides-site.md, Later). When the next deck does not exist (last deck of the group), the first button is left out.
+- There is no progress bar on this screen (chosen by the user).
+- Right column, 400 wide from x=960, top 290, four buttons 20 apart: "Próximo: <next deck's title>" (filled accent, white text), "Baixar exercícios" (accent outline), "Recomeçar" (accent outline), "Voltar ao início" (text only, underlined). All size 30, corner radius 12. Pointing hand only over them.
+- "Baixar exercícios" is only a reserved place for now: it is a real button that does nothing (the exercises are not designed, see ../../roadmap/1-slides-site.md, Later). When the next deck does not exist (last deck of the group), the first button is left out.
 - The footer is shown as on every slide.
 
 ### Control icons
