@@ -12,6 +12,9 @@ Each spec needs the user's approval before the next task depends on it.
 1.7 Write the first Python decks
 1.8 Publish on free static hosting (host not chosen)
 
+## Later (asked by the user, not planned yet)
+- A button on the end screen of a deck to download exercises. It was not in the original plan and is wanted already in this phase. Nothing about it is decided (what the exercises are, their format, who writes them, where the files live, how the button looks). To be discussed with the user after phase 1 is finished; until then it is not built and not designed.
+
 ## Done when
 - The site is published and a student can open a deck, click through it and
   return to the last slide seen.

@@ -20,7 +20,7 @@ Status: approved
 
 ## End screen
 - Going forward from the last step of the last slide opens an end screen.
-- It has a home button and a restart button, which goes back to the cover. A call to action may be added later.
+- It has a home button and a restart button, which goes back to the cover, and a button to the next deck. Its layout is in ../design/slides.md (Status: draft, chosen by the user). A button to download exercises will be added later (see ../../roadmap/1-slides-site.md).
 - A finished deck reopens on its last slide, with the control icons showing.
 
 ## Theme
