@@ -1,6 +1,9 @@
 import type { Nodes, RootContent } from 'mdast';
 import { DeckError } from './DeckError.ts';
 
+// A marked block (:::name ... :::). The type exists because markdownTree.ts loads remark-directive.
+export type ContainerDirective = Extract<RootContent, { type: 'containerDirective' }>;
+
 // A DeckError placed at the start of a node (line 1, column 1 if it has no position).
 export function errorAt(file: string, node: RootContent, reason: string): DeckError {
   const start = node.position?.start;

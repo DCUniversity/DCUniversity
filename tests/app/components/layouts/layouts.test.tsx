@@ -90,6 +90,29 @@ describe('NormalSlide', () => {
     expect([...body.children].map((element) => element.tagName)).toEqual(['P', 'UL']);
     expect(body.querySelector('ul li')?.textContent).toBe('Item um');
   });
+
+  it('draws a table, cards, a callout and big text in the body, in order', () => {
+    const { container } = render(
+      <NormalSlide
+        title="Título"
+        body={[
+          { kind: 'table', header: [[run('A')]], rows: [[[run('1')]]] },
+          { kind: 'cards', cards: [{ values: ['1'] }] },
+          { kind: 'callout', type: 'tip', paragraphs: [[run('Dica.')]] },
+          { kind: 'text', paragraphs: [[run('Grande.')]] },
+        ]}
+        footer="Rodapé"
+      />,
+    );
+
+    const body = container.querySelector('.slide-body')!;
+    expect([...body.children].map((element) => element.className)).toEqual([
+      'slide-table',
+      'slide-cards',
+      'slide-callout slide-callout-tip',
+      'slide-bigtext',
+    ]);
+  });
 });
 
 describe('SlideFrame', () => {

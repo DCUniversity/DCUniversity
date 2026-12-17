@@ -1,0 +1,7 @@
+# Aviso
+
+Descrição.
+
+:::banner
+Texto.
+:::

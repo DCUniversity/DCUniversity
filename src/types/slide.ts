@@ -12,9 +12,25 @@ export interface ListItem {
   children: ListItem[];
 }
 
+// One card of a cards block: its values (each one line, shown as written), and its optional names.
+export interface Card {
+  values: string[];
+  name?: string;
+  code?: string;
+}
+
+export type CalloutType = 'tip' | 'warning' | 'mistake' | 'note';
+
+// A table cell is its text as runs. A row is its cells.
+export type TableRow = Run[][];
+
 export type Block =
   | { kind: 'paragraph'; runs: Run[] }
-  | { kind: 'list'; ordered: boolean; items: ListItem[] };
+  | { kind: 'list'; ordered: boolean; items: ListItem[] }
+  | { kind: 'table'; header: TableRow; rows: TableRow[] }
+  | { kind: 'cards'; cards: Card[] }
+  | { kind: 'callout'; type: CalloutType; paragraphs: Run[][] }
+  | { kind: 'text'; paragraphs: Run[][] };
 
 export type Slide =
   | { kind: 'section'; title: string }

@@ -65,6 +65,7 @@ All chosen.
 ## Elements
 
 ### Cards
+- Their top is 284 from the top when they come right after a one-line description: drawn as 110 below the description (Status: draft, approximation of the PDF position). (PDF)
 - 243×243, corner radius 8, about 101 apart. (PDF)
 - Surface background with a 6 px accent line on the bottom edge. Values in big text color. (Chosen)
 - Name under the card in the accent color, code name below it in big text color, both centered on the card. A name may be wider than its card.

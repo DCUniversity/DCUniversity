@@ -178,6 +178,182 @@ describe('parseDeck', () => {
     ]);
   });
 
+  it('reads cards, a callout and big text, each as the body of its slide', () => {
+    const deck = parseDeck(read('valid/blocks.md'), 'valid/blocks.md');
+
+    expect(deck.slides).toEqual([
+      {
+        kind: 'normal',
+        title: 'Cartões',
+        description: [run('Descrição dos cartões.')],
+        body: [
+          {
+            kind: 'cards',
+            cards: [
+              { values: ['1', '2'], name: 'Inteiros', code: 'int(n)' },
+              { values: ['*texto*'] },
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'normal',
+        title: 'Aviso',
+        description: [run('Descrição.')],
+        body: [
+          {
+            kind: 'callout',
+            type: 'mistake',
+            paragraphs: [
+              [run('Primeiro '), run('parágrafo', { bold: true }), run('.')],
+              [run('Segundo parágrafo.')],
+            ],
+          },
+        ],
+      },
+      {
+        kind: 'normal',
+        title: 'Pergunta',
+        body: [
+          {
+            kind: 'text',
+            paragraphs: [[run('Qual resultado de '), run('print(x)', { code: true }), run('?')]],
+          },
+        ],
+      },
+    ]);
+  });
+
+  it('reads a table after the description', () => {
+    const deck = parseDeck(read('valid/tables.md'), 'valid/tables.md');
+
+    expect(deck.slides).toEqual([
+      {
+        kind: 'normal',
+        title: 'Operadores',
+        description: [run('Veja a tabela.')],
+        body: [
+          {
+            kind: 'table',
+            header: [[run('Símbolo')], [run('O que faz')], [run('Exemplo')]],
+            rows: [
+              [[run('+', { code: true })], [run('soma')], [run('2 + 3')]],
+              [[run('*', { code: true })], [run('multiplica', { bold: true })], [run('2 * 3')]],
+            ],
+          },
+        ],
+      },
+    ]);
+  });
+
+  it('rejects a link inside a table cell, at the link', () => {
+    const error = errorOf('broken/table-link.md');
+
+    expect(error.reason).toBe(
+      'Links are not allowed. Only bold, italics and inline code can be used.',
+    );
+    expect(position(error)).toEqual([7, 3]);
+  });
+
+  it('rejects a callout with a type that is not in the list', () => {
+    const error = errorOf('broken/callout-bad-type.md');
+
+    expect(error.reason).toBe(
+      '"danger" is not a callout type. Use tip, warning, mistake or note.',
+    );
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects a list inside a callout, at the list', () => {
+    const error = errorOf('broken/callout-list.md');
+
+    expect(error.reason).toBe('A "callout" block can hold only paragraphs.');
+    expect(position(error)).toEqual([6, 1]);
+  });
+
+  it('rejects an empty callout', () => {
+    const error = errorOf('broken/callout-empty.md');
+
+    expect(error.reason).toBe('A "callout" block cannot be empty.');
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects a block that is never closed, instead of swallowing the rest of the deck', () => {
+    const error = errorOf('broken/block-unclosed.md');
+
+    expect(error.reason).toBe(
+      'The "callout" block is never closed. Close it with ::: on its own line.',
+    );
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects a block name that is not in the catalog', () => {
+    const error = errorOf('broken/block-unknown.md');
+
+    expect(error.reason).toBe(
+      'The block "banner" is not in the catalog. The blocks are: cards, callout, text.',
+    );
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects a card outside a cards block', () => {
+    const error = errorOf('broken/card-outside-cards.md');
+
+    expect(error.reason).toBe('A card must be inside a cards block.');
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects a cards block with no card', () => {
+    const error = errorOf('broken/cards-empty.md');
+
+    expect(error.reason).toBe('A cards block needs at least one card.');
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects text inside a cards block, at the text', () => {
+    const error = errorOf('broken/cards-bad-child.md');
+
+    expect(error.reason).toBe('A cards block can hold only card blocks.');
+    expect(position(error)).toEqual([6, 1]);
+  });
+
+  it('rejects a card with no value, at the card', () => {
+    const error = errorOf('broken/card-no-values.md');
+
+    expect(error.reason).toBe('A card needs at least one value.');
+    expect(position(error)).toEqual([6, 1]);
+  });
+
+  it('rejects a setting that the block does not have', () => {
+    const error = errorOf('broken/setting-unknown.md');
+
+    expect(error.reason).toBe(
+      'The setting "size" is not allowed in a "text" block. This block has no settings.',
+    );
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects a line that starts with two colons', () => {
+    const error = errorOf('broken/leaf-directive.md');
+
+    expect(error.reason).toContain('A line starting with :: is not allowed.');
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects a colon followed by a name inside text, such as a time', () => {
+    const error = errorOf('broken/text-directive.md');
+
+    expect(error.reason).toContain('A colon followed by a letter or number');
+    expect(position(error)).toEqual([3, 6]);
+  });
+
+  it('rejects a task list', () => {
+    const error = errorOf('broken/task-list.md');
+
+    expect(error.reason).toBe('A task list item ([ ] or [x]) is not allowed.');
+    expect(position(error)).toEqual([5, 1]);
+  });
+
   it('rejects a slide with an empty title, naming the position', () => {
     const error = errorOf('broken/empty-title.md');
 

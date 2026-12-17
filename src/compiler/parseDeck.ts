@@ -1,8 +1,7 @@
 import type { Heading, Root } from 'mdast';
-import remarkParse from 'remark-parse';
-import { unified } from 'unified';
 import type { Block, Deck, Slide } from '../types/slide';
 import { DeckError } from './DeckError.ts';
+import { markdownTree } from './markdownTree.ts';
 import { errorAt, textOf } from './nodeHelpers.ts';
 import { readBlock } from './readBlocks.ts';
 
@@ -48,7 +47,7 @@ export function buildSlide(title: string, body: Block[]): Slide {
 // Reads the Markdown of one deck and returns its slides.
 // Every break of a rule throws a DeckError that says where and why.
 export function parseDeck(markdown: string, file: string): Deck {
-  const tree = unified().use(remarkParse).parse(markdown);
+  const tree = markdownTree(markdown);
   checkDeckStart(tree, file);
 
   const slides: Slide[] = [];
@@ -59,7 +58,7 @@ export function parseDeck(markdown: string, file: string): Deck {
       if (current.title !== '') slides.push(buildSlide(current.title, current.body));
       current = { title, body: [] };
     } else {
-      current.body.push(readBlock(node, file));
+      current.body.push(readBlock(node, file, markdown));
     }
   }
   slides.push(buildSlide(current.title, current.body));

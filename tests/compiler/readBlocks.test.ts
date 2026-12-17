@@ -1,66 +1,8 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { readBlock, readList, readListItem, readRuns } from '../../src/compiler/readBlocks';
-import { errorFrom, firstNode, listOf, paragraphOf, position } from '../helpers/markdown';
+import { readBlock, readList, readListItem } from '../../src/compiler/readBlocks';
+import { errorFrom, firstNode, listOf, position } from '../helpers/markdown';
 import { run } from '../helpers/runs';
-
-describe('readRuns', () => {
-  const runsOf = (markdown: string) => readRuns(paragraphOf(markdown).children, 'a.md');
-
-  it('reads plain text', () => {
-    expect(runsOf('Olá mundo')).toEqual([run('Olá mundo')]);
-  });
-
-  it('reads bold', () => {
-    expect(runsOf('**negrito**')).toEqual([run('negrito', { bold: true })]);
-  });
-
-  it('reads italics written with * or with _', () => {
-    expect(runsOf('*itálico*')).toEqual([run('itálico', { italic: true })]);
-    expect(runsOf('_itálico_')).toEqual([run('itálico', { italic: true })]);
-  });
-
-  it('reads inline code', () => {
-    expect(runsOf('`x = 1`')).toEqual([run('x = 1', { code: true })]);
-  });
-
-  it('reads bold and italic on the same words', () => {
-    expect(runsOf('***os dois***')).toEqual([run('os dois', { bold: true, italic: true })]);
-  });
-
-  it('keeps the formatting of nested words', () => {
-    expect(runsOf('**muito *importante***')).toEqual([
-      run('muito ', { bold: true }),
-      run('importante', { bold: true, italic: true }),
-    ]);
-  });
-
-  it('reads code inside bold', () => {
-    expect(runsOf('**`x`**')).toEqual([run('x', { bold: true, code: true })]);
-  });
-
-  it('rejects a link, at the link', () => {
-    const error = errorFrom(() => runsOf('Veja [o site](https://example.com) já'));
-
-    expect(error.reason).toBe(
-      'Links are not allowed. Only bold, italics and inline code can be used.',
-    );
-    expect(position(error)).toEqual([1, 6]);
-  });
-
-  it('rejects inline HTML, at the tag', () => {
-    const error = errorFrom(() => runsOf('Texto <b>x</b>'));
-
-    expect(error.reason).toBe('Raw HTML is not allowed.');
-    expect(position(error)).toEqual([1, 7]);
-  });
-
-  it('rejects other inline content the reader does not support yet', () => {
-    const error = errorFrom(() => runsOf('um  \ndois'));
-
-    expect(error.reason).toBe('This kind of content is not supported yet (break).');
-  });
-});
 
 describe('readListItem', () => {
   it('reads the text of an item', () => {
@@ -113,6 +55,15 @@ describe('readListItem', () => {
     expect(error.reason).toBe('A list item must have text.');
     expect(position(error)).toEqual([1, 1]);
   });
+
+  it('rejects a task list item, whether checked or not', () => {
+    const open = errorFrom(() => readListItem(listOf('- [ ] fazer').children[0], 'a.md', 1));
+    const done = errorFrom(() => readListItem(listOf('- [x] feito').children[0], 'a.md', 1));
+
+    expect(open.reason).toBe('A task list item ([ ] or [x]) is not allowed.');
+    expect(done.reason).toBe('A task list item ([ ] or [x]) is not allowed.');
+    expect(position(open)).toEqual([1, 1]);
+  });
 });
 
 describe('readList', () => {
@@ -162,39 +113,58 @@ describe('readList', () => {
 });
 
 describe('readBlock', () => {
+  const blockFrom = (markdown: string) => readBlock(firstNode(markdown), 'a.md', markdown);
+
   it('reads a paragraph', () => {
-    expect(readBlock(firstNode('Texto **forte**'), 'a.md')).toEqual({
+    expect(blockFrom('Texto **forte**')).toEqual({
       kind: 'paragraph',
       runs: [run('Texto '), run('forte', { bold: true })],
     });
   });
 
   it('reads a list', () => {
-    const block = readBlock(firstNode('- Um'), 'a.md');
+    expect(blockFrom('- Um').kind).toBe('list');
+  });
 
-    expect(block.kind).toBe('list');
+  it('reads a table', () => {
+    expect(blockFrom('| A |\n|---|\n| 1 |').kind).toBe('table');
+  });
+
+  it('reads a marked block, giving it the source text', () => {
+    const block = blockFrom('::::cards\n:::card\n*1*\n:::\n::::');
+
+    expect(block).toEqual({ kind: 'cards', cards: [{ values: ['*1*'] }] });
   });
 
   it('rejects a quote', () => {
-    const error = errorFrom(() => readBlock(firstNode('> Citação'), 'a.md'));
+    const error = errorFrom(() => blockFrom('> Citação'));
 
     expect(error.reason).toBe('Quotes (>) are not allowed.');
   });
 
   it('rejects a horizontal line', () => {
-    const error = errorFrom(() => readBlock(firstNode('---'), 'a.md'));
+    const error = errorFrom(() => blockFrom('---'));
 
     expect(error.reason).toBe('Horizontal lines (---) are not allowed.');
   });
 
   it('rejects raw HTML, including a comment', () => {
-    const error = errorFrom(() => readBlock(firstNode('<!-- x -->'), 'a.md'));
+    const error = errorFrom(() => blockFrom('<!-- x -->'));
 
     expect(error.reason).toBe('Raw HTML, including comments, is not allowed.');
   });
 
+  it('rejects a line that starts with two colons', () => {
+    const error = errorFrom(() => blockFrom('::aviso'));
+
+    expect(error.reason).toBe(
+      'A line starting with :: is not allowed. Marked blocks open and close with three colons (:::).',
+    );
+    expect(position(error)).toEqual([1, 1]);
+  });
+
   it('rejects content the reader does not support', () => {
-    const error = errorFrom(() => readBlock(firstNode('[a]: https://example.com'), 'a.md'));
+    const error = errorFrom(() => blockFrom('[a]: https://example.com'));
 
     expect(error.reason).toBe('This kind of content is not supported yet (definition).');
   });

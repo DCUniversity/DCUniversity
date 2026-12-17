@@ -38,6 +38,8 @@ Text in paragraphs, list items and table cells allows only bold (**word**), ital
 ## Other Markdown
 Only what this spec describes is allowed. Any other Markdown, such as quotes (>), horizontal lines (---) and raw HTML, including HTML comments, is an error.
 
+Because tables are read with remark-gfm, its other extras are errors too (Status: draft): task list items ("- [ ] item"), strikethrough (~~word~~), footnotes, and web addresses written bare in the text (they would become links). Because marked blocks are read with remark-directive, two more things are errors (Status: draft): a line that starts with two colons (::name), and a colon followed directly by a letter or number inside text, such as in 12:30, which would be read as a block name. Write 12\:30 (backslash before the colon) or put a space after the colon.
+
 ## Code blocks
 A normal code block is a fenced block marked python. A block with no language, or with any other name, is an error. The only other fenced block names are the literal blocks (large, steps, variables, list, dict, stack).
 
@@ -101,11 +103,17 @@ Block and setting names are in English, without accents. The content stays in Po
 
 Marked blocks are read with the remark-directive add-on.
 
+Rules for every marked block (Status: draft, decided while building):
+- A block with no closing marker is an error that names the block. Without this rule it would silently take in the rest of the deck. The closing marker is a line of colons at least as long as the opening one.
+- A setting a block does not have is an error that names the setting and lists the allowed ones. The settings are: type for callout, name and code for card, none for the others.
+- A label written in brackets (:::name[label]) is an error: no block uses it.
+- A setting written with no value ({name}) counts as not written.
+
 ## Cards
 A row of cards is a cards block with one card block per card. The settings are name (shown under the card) and code (the smaller code name below it); the card content is the values shown inside it. The outer block uses four colons, the cards three.
 Both settings are optional: a card may have a name, a code name, both or neither.
 Each line of a card's content is one value, shown as its own item. The lines are read exactly as written, taken from the file, never as Markdown. A line that begins with ::: closes or opens a block, so it cannot be a value.
-A cards block needs at least one card and has no upper limit; the layout wraps cards that do not fit in one row. A cards block with no card, or with anything other than cards inside, is an error.
+Blank lines inside a card are skipped, and a card needs at least one value (Status: draft). A card outside a cards block is an error. A cards block needs at least one card and has no upper limit; the layout wraps cards that do not fit in one row. A cards block with no card, or with anything other than cards inside, is an error.
 ````markdown
 ::::cards
 :::card{name="Números inteiros" code="int(n)"}

@@ -99,12 +99,8 @@
   color: var(--body);
 }
 
-.slide-description + .slide-paragraph,
-.slide-paragraph + .slide-paragraph,
-.slide-description + .slide-list,
-.slide-paragraph + .slide-list,
-.slide-list + .slide-paragraph,
-.slide-list + .slide-list {
+/* 20 between any two blocks of the body */
+.slide-body > * + * {
   margin-top: 20px;
 }
 
@@ -139,6 +135,145 @@
 
 .slide-list .slide-list {
   padding-left: 40px;
+}
+
+/* Tables: centered, no outer border, a 2px line under each row, header in the accent color */
+.slide-table {
+  margin-left: auto;
+  margin-right: auto;
+  border-collapse: collapse;
+  font-size: 24px;
+  line-height: 33px;
+  color: var(--body);
+}
+
+.slide-table th,
+.slide-table td {
+  padding: 14px 48px;
+  text-align: left;
+  border-bottom: 2px solid var(--line);
+}
+
+.slide-table th {
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* Callouts: an 8px bar in the type color, surface background */
+.slide-callout {
+  --callout: var(--tip);
+  padding: 10px 26px;
+  border-left: 8px solid var(--callout);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 24px;
+  line-height: 33px;
+  color: var(--body);
+}
+
+.slide-callout-tip {
+  --callout: var(--tip);
+}
+
+.slide-callout-warning {
+  --callout: var(--warning);
+}
+
+.slide-callout-mistake {
+  --callout: var(--mistake);
+}
+
+.slide-callout-note {
+  --callout: var(--note);
+}
+
+.slide-callout + .slide-callout {
+  margin-top: 18px;
+}
+
+.slide-callout-label,
+.slide-callout-text {
+  margin: 0;
+}
+
+.slide-callout-label {
+  font-weight: 700;
+  color: var(--callout);
+}
+
+/* Cards: 243x243, about 101 apart, a 6px accent line at the bottom, name and code name under them */
+.slide-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px 101px;
+}
+
+.slide-description + .slide-cards {
+  margin-top: 110px;
+}
+
+.slide-card-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 243px;
+}
+
+.slide-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 243px;
+  height: 243px;
+  border-bottom: 6px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 40px;
+  line-height: 52px;
+  color: var(--big-text);
+}
+
+.slide-card-name,
+.slide-card-code {
+  font-family: var(--font-code);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.slide-card-name {
+  margin-top: 14px;
+  font-size: 24px;
+  color: var(--accent);
+}
+
+.slide-card-code {
+  font-size: 20px;
+  color: var(--big-text);
+}
+
+/* Big text: centered around y=400 of the slide (259 after the body's top edge) */
+.slide-bigtext {
+  position: absolute;
+  left: -83px;
+  right: -83px;
+  top: 259px;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 40px;
+  line-height: 52px;
+  color: var(--big-text);
+}
+
+.slide-bigtext p {
+  margin: 0;
+}
+
+.slide-bigtext p + p {
+  margin-top: 20px;
 }
 
 /* Footer, on every slide */

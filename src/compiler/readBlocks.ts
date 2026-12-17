@@ -1,45 +1,16 @@
-import type { List, ListItem as MdListItem, PhrasingContent, RootContent } from 'mdast';
-import type { Block, ListItem, Run } from '../types/slide';
+import type { List, ListItem as MdListItem, RootContent } from 'mdast';
+import type { Block, ListItem } from '../types/slide';
 import { errorAt, notSupportedYet } from './nodeHelpers.ts';
-
-type Formatting = Omit<Run, 'text'>;
-const PLAIN: Formatting = { bold: false, italic: false, code: false };
-
-// The text of a paragraph or list item as runs, each with its bold, italic and code flags.
-// Links, HTML and any other inline content are errors.
-export function readRuns(
-  nodes: PhrasingContent[],
-  file: string,
-  formatting: Formatting = PLAIN,
-): Run[] {
-  return nodes.flatMap((node): Run[] => {
-    switch (node.type) {
-      case 'text':
-        return [{ text: node.value, ...formatting }];
-      case 'inlineCode':
-        return [{ text: node.value, ...formatting, code: true }];
-      case 'strong':
-        return readRuns(node.children, file, { ...formatting, bold: true });
-      case 'emphasis':
-        return readRuns(node.children, file, { ...formatting, italic: true });
-      case 'link':
-      case 'linkReference':
-        throw errorAt(
-          file,
-          node,
-          'Links are not allowed. Only bold, italics and inline code can be used.',
-        );
-      case 'html':
-        throw errorAt(file, node, 'Raw HTML is not allowed.');
-      default:
-        throw notSupportedYet(file, node);
-    }
-  });
-}
+import { readMarkedBlock } from './readMarkedBlocks.ts';
+import { readRuns } from './readRuns.ts';
+import { readTable } from './readTable.ts';
 
 // One list item: its text, and its sub-items if it holds a sub-list.
 // depth is the level of the list that holds the item (1 or 2).
 export function readListItem(item: MdListItem, file: string, depth: number): ListItem {
+  if (item.checked !== null && item.checked !== undefined) {
+    throw errorAt(file, item, 'A task list item ([ ] or [x]) is not allowed.');
+  }
   const [text, subList, ...extra] = item.children;
   if (text === undefined || text.type !== 'paragraph') {
     throw errorAt(file, text ?? item, 'A list item must have text.');
@@ -63,13 +34,24 @@ export function readList(
   return { kind: 'list', ordered: list.ordered ?? false, items };
 }
 
-// One block of a slide body: a paragraph or a list. Anything else is an error.
-export function readBlock(node: RootContent, file: string): Block {
+// One block of a slide body: a paragraph, a list, a table or a marked block. Anything else is an error.
+// source is the whole text of the deck, which the card blocks read exactly as written.
+export function readBlock(node: RootContent, file: string, source: string): Block {
   switch (node.type) {
     case 'paragraph':
       return { kind: 'paragraph', runs: readRuns(node.children, file) };
     case 'list':
       return readList(node, file);
+    case 'table':
+      return readTable(node, file);
+    case 'containerDirective':
+      return readMarkedBlock(node, file, source);
+    case 'leafDirective':
+      throw errorAt(
+        file,
+        node,
+        'A line starting with :: is not allowed. Marked blocks open and close with three colons (:::).',
+      );
     case 'blockquote':
       throw errorAt(file, node, 'Quotes (>) are not allowed.');
     case 'thematicBreak':

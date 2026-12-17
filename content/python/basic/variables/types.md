@@ -51,3 +51,60 @@ Podemos juntar dois textos com o sinal de mais.
 Números inteiros e números com vírgula são tipos diferentes.
 
 Contas com números funcionam como na matemática.
+
+# Os tipos em cartões
+
+Cada cartão mostra valores de um mesmo tipo.
+
+::::cards
+:::card{name="Números inteiros" code="int(n)"}
+1
+2
+3
+4
+:::
+:::card{name="Texto" code="str(s)"}
+"olá"
+"abc"
+:::
+:::card{name="Verdadeiro ou falso" code="bool(b)"}
+True
+False
+:::
+::::
+
+# Avisos
+
+Quatro tipos de aviso:
+
+:::callout{type="tip"}
+Use `type()` para descobrir o tipo de um valor.
+:::
+
+:::callout{type="warning"}
+Misturar tipos sem cuidado causa erros.
+:::
+
+:::callout{type="mistake"}
+Escrever `"3"` com aspas cria um **texto**, não um número.
+:::
+
+:::callout{type="note"}
+Os nomes dos tipos em Python começam com letra minúscula.
+:::
+
+# Operadores
+
+Cada operador faz uma coisa:
+
+| Símbolo | O que faz | Exemplo |
+|---------|-----------|---------|
+| `+`     | soma      | `2 + 3` |
+| `-`     | subtrai   | `5 - 1` |
+| `*`     | multiplica | `4 * 2` |
+
+# Qual é o tipo?
+
+:::text
+Qual é o tipo de `3.14`?
+:::

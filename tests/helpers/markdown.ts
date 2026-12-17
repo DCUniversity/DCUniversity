@@ -1,16 +1,18 @@
-import type { List, Paragraph, Root, RootContent } from 'mdast';
-import remarkParse from 'remark-parse';
-import { unified } from 'unified';
+import type { List, Paragraph, Root, RootContent, Table } from 'mdast';
 import { DeckError } from '../../src/compiler/DeckError';
+import { markdownTree } from '../../src/compiler/markdownTree';
+import type { ContainerDirective } from '../../src/compiler/nodeHelpers';
 
-// The Markdown syntax tree of a text.
-export const treeOf = (markdown: string): Root => unified().use(remarkParse).parse(markdown);
+// The Markdown syntax tree of a text, read exactly as the compiler reads it.
+export const treeOf = (markdown: string): Root => markdownTree(markdown);
 
 // The first node of a text.
 export const firstNode = (markdown: string): RootContent => treeOf(markdown).children[0];
 
 export const paragraphOf = (markdown: string) => firstNode(markdown) as Paragraph;
 export const listOf = (markdown: string) => firstNode(markdown) as List;
+export const tableOf = (markdown: string) => firstNode(markdown) as Table;
+export const blockOf = (markdown: string) => firstNode(markdown) as ContainerDirective;
 
 // Runs the function and returns the DeckError it throws. Fails if it throws anything else or nothing.
 export function errorFrom(run: () => unknown): DeckError {

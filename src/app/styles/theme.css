@@ -10,6 +10,10 @@
   --line: #d8dee4;
   --lit-line: #fff5b1;
   --line-number: #aab0b6;
+  --tip: #00687a;
+  --warning: #9a6700;
+  --mistake: #cf222e;
+  --note: #00357a;
 
   --font-text: 'Open Sans', sans-serif;
   --font-code: 'JetBrains Mono', monospace;
@@ -26,6 +30,10 @@
     --line: #444d56;
     --lit-line: #3a3f2e;
     --line-number: #586069;
+    --tip: #85e89d;
+    --warning: #ffab70;
+    --mistake: #f97583;
+    --note: #79b8ff;
   }
 }
 
