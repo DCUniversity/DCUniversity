@@ -1,3 +1,3 @@
 # Título
 
-- item de lista
+[a]: https://example.com

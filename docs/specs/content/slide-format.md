@@ -17,7 +17,7 @@ The description is always the first paragraph after the title. Anything after it
 
 A body can hold:
 - plain paragraphs: any number, written in standard Markdown and shown as normal body text. They have no steps. (The first paragraph after the title is still the description.)
-- lists, written in standard Markdown: unordered with "- item" and ordered with "1. item". Words can be bold with **word**. A list item may contain one sub-list (two levels at most; a deeper one is an error). In the reveal, each sub-item takes its own click, right after its parent.
+- lists, written in standard Markdown: unordered with "- item" and ordered with "1. item". Words can be bold with **word** or italic with *word*. An ordered list is always numbered from 1, whatever number the first item has in the Markdown (Status: draft). A list item may contain one sub-list (two levels at most; a deeper one is an error). A sub-list is drawn like its parent list: under a numbered list the sub-items are numbered, under a bullet list they have bullets, even if written the other way. In the reveal, each sub-item takes its own click, right after its parent.
 - row of cards: each card has values inside, and optionally a name under it and a smaller code name below
 - code lines, large and centered, with the normal Python syntax colors and no line numbers
 - code block with line numbers and Python syntax colors
@@ -32,8 +32,8 @@ Other blocks have no steps; the animations in the catalog have their own (see an
 
 When a slide has several blocks with steps (lists, code with steps, animations), clicks run top to bottom: each block finishes all its steps before the next one starts.
 
-## Inline formatting
-Text in paragraphs, list items and table cells allows only bold (**word**) and inline code (`code`). Other inline formatting, such as italics and links, is an error.
+## Inline formatting (Status: draft)
+Text in paragraphs, list items and table cells allows only bold (**word**), italics (*word*, or _word_) and inline code (`code`). Other inline formatting, such as links, is an error. Decided by the user: italics are allowed, and bold and italic may be combined on the same words (***word***), as in standard Markdown.
 
 ## Other Markdown
 Only what this spec describes is allowed. Any other Markdown, such as quotes (>), horizontal lines (---) and raw HTML, including HTML comments, is an error.
@@ -96,7 +96,7 @@ Tables are standard Markdown tables, read with the remark-gfm add-on:
 Large code, code steps and animations are fenced blocks named large, steps, variables, list, dict and stack. Their content is read exactly as written, never as Markdown. If the content itself contains ```, the block uses a longer fence (````).
 
 ## Marked blocks
-Everything in a slide body that is not standard Markdown uses one style: a marked block with an opening and a closing marker (:::name ... :::), and settings in braces when needed. This covers cards, callouts, big centered text and the highlighted question line. A block name that is not in the catalog is an error. Lists, bold, code blocks and images stay standard Markdown.
+Everything in a slide body that is not standard Markdown uses one style: a marked block with an opening and a closing marker (:::name ... :::), and settings in braces when needed. This covers cards, callouts, big centered text and the highlighted question line. A block name that is not in the catalog is an error. Lists, bold, italics, code blocks and images stay standard Markdown.
 Block and setting names are in English, without accents. The content stays in Portuguese.
 
 Marked blocks are read with the remark-directive add-on.

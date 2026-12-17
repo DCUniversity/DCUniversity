@@ -4,6 +4,9 @@ import { CoverSlide } from '../../../../src/app/components/layouts/CoverSlide';
 import { NormalSlide } from '../../../../src/app/components/layouts/NormalSlide';
 import { SectionSlide } from '../../../../src/app/components/layouts/SectionSlide';
 import { SlideFrame } from '../../../../src/app/components/layouts/SlideFrame';
+import { run } from '../../../helpers/runs';
+
+const paragraph = (text: string) => ({ kind: 'paragraph' as const, runs: [run(text)] });
 
 describe('CoverSlide', () => {
   it('shows the title, subtitle, authors and footer', () => {
@@ -39,8 +42,8 @@ describe('NormalSlide', () => {
     const { container } = render(
       <NormalSlide
         title="Título"
-        description="Descrição."
-        paragraphs={['Primeiro.', 'Segundo.']}
+        description={[run('Descrição.')]}
+        body={[paragraph('Primeiro.'), paragraph('Segundo.')]}
         footer="Rodapé"
       />,
     );
@@ -54,10 +57,38 @@ describe('NormalSlide', () => {
   });
 
   it('works with a title only', () => {
-    const { container } = render(<NormalSlide title="Título" paragraphs={[]} footer="Rodapé" />);
+    const { container } = render(<NormalSlide title="Título" body={[]} footer="Rodapé" />);
 
     expect(screen.getByRole('heading').textContent).toBe('Título');
     expect(container.querySelector('.slide-description')).toBeNull();
+  });
+
+  it('draws formatted text in the description', () => {
+    const { container } = render(
+      <NormalSlide
+        title="Título"
+        description={[run('Um '), run('forte', { bold: true })]}
+        body={[]}
+        footer="Rodapé"
+      />,
+    );
+
+    expect(container.querySelector('.slide-description strong')?.textContent).toBe('forte');
+  });
+
+  it('draws a list in the body, after the paragraphs before it', () => {
+    const list = {
+      kind: 'list' as const,
+      ordered: false,
+      items: [{ runs: [run('Item um')], children: [] }],
+    };
+    const { container } = render(
+      <NormalSlide title="Título" body={[paragraph('Antes.'), list]} footer="Rodapé" />,
+    );
+
+    const body = container.querySelector('.slide-body')!;
+    expect([...body.children].map((element) => element.tagName)).toEqual(['P', 'UL']);
+    expect(body.querySelector('ul li')?.textContent).toBe('Item um');
   });
 });
 

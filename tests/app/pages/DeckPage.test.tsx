@@ -10,7 +10,12 @@ const deck: DeckEntry = {
   subtitle: 'Os tipos básicos',
   authors: 'Autores',
   slides: [
-    { kind: 'normal', title: 'Primeiro', description: 'Descrição.', paragraphs: [] },
+    {
+      kind: 'normal',
+      title: 'Primeiro',
+      description: [{ text: 'Descrição.', bold: false, italic: false, code: false }],
+      body: [],
+    },
     { kind: 'section', title: 'Seção' },
   ],
 };

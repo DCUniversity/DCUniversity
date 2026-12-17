@@ -27,7 +27,7 @@ export function DeckPage({ deck, footer }: { deck: DeckEntry; footer: string }) 
         <NormalSlide
           title={slide.title}
           description={slide.description}
-          paragraphs={slide.paragraphs}
+          body={slide.body}
           footer={footer}
         />
       )}

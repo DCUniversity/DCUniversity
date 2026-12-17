@@ -100,8 +100,45 @@
 }
 
 .slide-description + .slide-paragraph,
-.slide-paragraph + .slide-paragraph {
+.slide-paragraph + .slide-paragraph,
+.slide-description + .slide-list,
+.slide-paragraph + .slide-list,
+.slide-list + .slide-paragraph,
+.slide-list + .slide-list {
   margin-top: 20px;
+}
+
+/* Inline formatting */
+.slide strong {
+  font-weight: 700;
+}
+
+.slide em {
+  font-style: italic;
+}
+
+.slide code {
+  font-family: var(--font-code);
+  font-size: 0.9em;
+  color: var(--accent);
+}
+
+/* Lists: text at x=142 (59 after the body's left edge), items 56 apart (33 line + 23) */
+.slide-list {
+  margin: 0;
+  padding-left: 59px;
+  font-size: 24px;
+  line-height: 33px;
+  color: var(--body);
+}
+
+.slide-list li + li,
+.slide-list li > .slide-list {
+  margin-top: 23px;
+}
+
+.slide-list .slide-list {
+  padding-left: 40px;
 }
 
 /* Footer, on every slide */

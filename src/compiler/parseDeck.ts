@@ -1,21 +1,10 @@
-import type { Heading, Nodes, Root, RootContent } from 'mdast';
+import type { Heading, Root } from 'mdast';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
-import type { Deck, Slide } from '../types/slide';
+import type { Block, Deck, Slide } from '../types/slide';
 import { DeckError } from './DeckError.ts';
-
-// A DeckError placed at the start of a node (line 1, column 1 if it has no position).
-export function errorAt(file: string, node: RootContent, reason: string): DeckError {
-  const start = node.position?.start;
-  return new DeckError(file, start?.line ?? 1, start?.column ?? 1, reason);
-}
-
-// Plain text of a node: the text of everything inside it, without formatting marks.
-export function textOf(node: Nodes): string {
-  if ('value' in node) return node.value;
-  if ('children' in node) return (node.children as Nodes[]).map(textOf).join('');
-  return '';
-}
+import { errorAt, textOf } from './nodeHelpers.ts';
+import { readBlock } from './readBlocks.ts';
 
 // Rejects an empty deck and anything before the first level 1 heading.
 export function checkDeckStart(tree: Root, file: string): void {
@@ -46,11 +35,14 @@ export function readTitle(heading: Heading, file: string): string {
   return title;
 }
 
-// No paragraph: a section slide. Otherwise the first paragraph is the description.
-export function buildSlide(title: string, paragraphs: string[]): Slide {
-  if (paragraphs.length === 0) return { kind: 'section', title };
-  const [description, ...rest] = paragraphs;
-  return { kind: 'normal', title, description, paragraphs: rest };
+// No body: a section slide. Otherwise a first paragraph is the description, the rest is the body.
+export function buildSlide(title: string, body: Block[]): Slide {
+  if (body.length === 0) return { kind: 'section', title };
+  const [first, ...rest] = body;
+  if (first.kind === 'paragraph') {
+    return { kind: 'normal', title, description: first.runs, body: rest };
+  }
+  return { kind: 'normal', title, body };
 }
 
 // Reads the Markdown of one deck and returns its slides.
@@ -60,18 +52,16 @@ export function parseDeck(markdown: string, file: string): Deck {
   checkDeckStart(tree, file);
 
   const slides: Slide[] = [];
-  let current = { title: '', paragraphs: [] as string[] };
+  let current = { title: '', body: [] as Block[] };
   for (const node of tree.children) {
     if (node.type === 'heading') {
       const title = readTitle(node, file);
-      if (current.title !== '') slides.push(buildSlide(current.title, current.paragraphs));
-      current = { title, paragraphs: [] };
-    } else if (node.type === 'paragraph') {
-      current.paragraphs.push(textOf(node).trim());
+      if (current.title !== '') slides.push(buildSlide(current.title, current.body));
+      current = { title, body: [] };
     } else {
-      throw errorAt(file, node, `This kind of content is not supported yet (${node.type}).`);
+      current.body.push(readBlock(node, file));
     }
   }
-  slides.push(buildSlide(current.title, current.paragraphs));
+  slides.push(buildSlide(current.title, current.body));
   return { slides };
 }

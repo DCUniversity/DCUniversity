@@ -18,6 +18,28 @@ Quando a resposta é clara, o resto do programa fica muito mais fácil de entend
 
 # Os tipos básicos
 
+# Tipos em uma lista
+
+Os tipos que vamos ver primeiro são:
+
+- **Texto**, como `"olá"`
+- **Números**
+  - inteiros, como `3`
+  - com vírgula, como `2.5`
+- Verdadeiro ou falso
+
+Cada tipo tem *regras próprias*, e ***nenhuma delas muda sozinha***.
+
+# Tipos em ordem
+
+Para descobrir o tipo de um valor, siga os passos:
+
+1. Olhe o valor
+   1. se tem aspas, é um texto
+   2. se é só número, veja se tem vírgula
+2. Pergunte: *que operações fazem sentido?*
+3. Confira com `type()`
+
 # Texto
 
 Um texto é uma sequência de caracteres entre aspas.
