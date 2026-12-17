@@ -43,6 +43,58 @@ describe('List', () => {
     expect(container.querySelector('ul')).toBeNull();
   });
 
+  describe('revealing step by step', () => {
+    const hiddenTexts = (container: HTMLElement) =>
+      [...container.querySelectorAll('li.slide-step-hidden')].map((element) => element.firstChild?.textContent);
+
+    it('hides nothing when no step count is given', () => {
+      const { container } = render(<List ordered={false} items={[item('Um'), item('Dois')]} />);
+
+      expect(container.querySelector('.slide-step-hidden')).toBeNull();
+    });
+
+    it('hides every item before the first step', () => {
+      const { container } = render(
+        <List ordered={false} items={[item('Um'), item('Dois')]} shown={0} />,
+      );
+
+      expect(hiddenTexts(container)).toEqual(['Um', 'Dois']);
+    });
+
+    it('shows one more item with each step, keeping the place of the hidden ones', () => {
+      const { container } = render(
+        <List ordered={false} items={[item('Um'), item('Dois'), item('Três')]} shown={1} />,
+      );
+
+      expect(hiddenTexts(container)).toEqual(['Dois', 'Três']);
+      expect(container.querySelectorAll('li')).toHaveLength(3);
+    });
+
+    it('shows everything once all steps are done', () => {
+      const { container } = render(
+        <List ordered={false} items={[item('Um'), item('Dois')]} shown={2} />,
+      );
+
+      expect(container.querySelector('.slide-step-hidden')).toBeNull();
+    });
+
+    it('gives each sub-item its own step, right after its parent', () => {
+      const items = [item('Pai', [item('A'), item('B')]), item('Outro')];
+
+      const { container } = render(<List ordered={false} items={items} shown={2} />);
+
+      expect(hiddenTexts(container)).toEqual(['B', 'Outro']);
+    });
+
+    it('hides the sub-items together with a hidden parent', () => {
+      const items = [item('Pai', [item('A')])];
+
+      const { container } = render(<List ordered={true} items={items} shown={0} />);
+
+      expect(container.querySelectorAll('li.slide-step-hidden')).toHaveLength(2);
+    });
+  });
+
   it('draws formatted text inside an item', () => {
     const bold: Run = { text: 'forte', bold: true, italic: false, code: false };
     const { container } = render(

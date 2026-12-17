@@ -148,6 +148,74 @@ describe('NormalSlide', () => {
   });
 });
 
+describe('NormalSlide steps', () => {
+  const listBlock = {
+    kind: 'list' as const,
+    ordered: false,
+    items: [
+      { runs: [run('Um')], children: [] },
+      { runs: [run('Dois')], children: [] },
+    ],
+  };
+  const codeBlock = {
+    kind: 'code' as const,
+    lines: [[], []],
+    steps: {
+      mode: 'reveal' as const,
+      steps: [
+        { line: 1, variables: [] },
+        { line: 2, variables: [] },
+      ],
+    },
+  };
+  const hiddenItems = (container: HTMLElement) => container.querySelectorAll('li.slide-step-hidden').length;
+  const hiddenLines = (container: HTMLElement) =>
+    container.querySelectorAll('.slide-code-line.slide-step-hidden').length;
+
+  it('shows everything when no step is given', () => {
+    const { container } = render(
+      <NormalSlide title="T" body={[listBlock, codeBlock]} footer="R" />,
+    );
+
+    expect(hiddenItems(container)).toBe(0);
+    expect(hiddenLines(container)).toBe(0);
+  });
+
+  it('shows nothing of the steps before the first one, but the paragraphs always', () => {
+    const { container } = render(
+      <NormalSlide title="T" body={[paragraph('Sempre'), listBlock, codeBlock]} step={0} footer="R" />,
+    );
+
+    expect(screen.getByText('Sempre')).toBeTruthy();
+    expect(hiddenItems(container)).toBe(2);
+    expect(hiddenLines(container)).toBe(2);
+  });
+
+  it('runs the blocks top to bottom: the list finishes before the code starts', () => {
+    const middle = render(
+      <NormalSlide title="T" body={[listBlock, codeBlock]} step={1} footer="R" />,
+    );
+    expect(hiddenItems(middle.container)).toBe(1);
+    expect(hiddenLines(middle.container)).toBe(2);
+    middle.unmount();
+
+    const later = render(
+      <NormalSlide title="T" body={[listBlock, codeBlock]} step={3} footer="R" />,
+    );
+    expect(hiddenItems(later.container)).toBe(0);
+    expect(hiddenLines(later.container)).toBe(1);
+  });
+
+  it('shows all the steps of every block at the last step', () => {
+    const { container } = render(
+      <NormalSlide title="T" body={[listBlock, codeBlock]} step={4} footer="R" />,
+    );
+
+    expect(hiddenItems(container)).toBe(0);
+    expect(hiddenLines(container)).toBe(0);
+  });
+});
+
 describe('SlideFrame', () => {
   // The scaling itself is CSS (see design/slides.md); jsdom does no layout,
   // so it is checked in the browser tests of step 7.

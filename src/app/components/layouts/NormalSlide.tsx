@@ -8,10 +8,12 @@ import { LargeCode } from '../blocks/LargeCode';
 import { List } from '../blocks/List';
 import { Runs } from '../blocks/Runs';
 import { Table } from '../blocks/Table';
+import { blockSteps } from '../../navigation/position';
 import { Footer } from './Footer';
 
-// One block of the body, drawn by its kind.
-function BodyBlock({ block }: { block: Block }) {
+// One block of the body, drawn by its kind. `step` is how many of the block's own steps are done
+// (undefined: all of them, the block is shown whole).
+function BodyBlock({ block, step }: { block: Block; step?: number }) {
   switch (block.kind) {
     case 'paragraph':
       return (
@@ -20,7 +22,7 @@ function BodyBlock({ block }: { block: Block }) {
         </p>
       );
     case 'list':
-      return <List ordered={block.ordered} items={block.items} />;
+      return <List ordered={block.ordered} items={block.items} shown={step} />;
     case 'table':
       return <Table header={block.header} rows={block.rows} />;
     case 'cards':
@@ -30,7 +32,7 @@ function BodyBlock({ block }: { block: Block }) {
     case 'text':
       return <BigText paragraphs={block.paragraphs} />;
     case 'code':
-      return <CodeBlock lines={block.lines} />;
+      return <CodeBlock lines={block.lines} steps={block.steps} step={step} />;
     case 'large':
       return <LargeCode lines={block.lines} />;
     case 'image':
@@ -43,13 +45,24 @@ function BodyBlock({ block }: { block: Block }) {
   }
 }
 
-// A normal slide: title, description under it, then the body (its blocks, in order).
+// A normal slide: title, description under it, then the body (its blocks, in order). `step` is how
+// many steps of the slide are done; the blocks use them top to bottom, each finishing before the
+// next starts. Without `step`, the whole slide is shown.
 export function NormalSlide(props: {
   title: string;
   description?: Run[];
   body: Block[];
   footer: string;
+  step?: number;
 }) {
+  let used = 0;
+  const stepFor = (block: Block): number | undefined => {
+    if (props.step === undefined) return undefined;
+    const own = blockSteps(block);
+    const done = Math.min(Math.max(props.step - used, 0), own);
+    used += own;
+    return done;
+  };
   return (
     <div className="slide slide-normal">
       <h1 className="slide-title">{props.title}</h1>
@@ -60,7 +73,7 @@ export function NormalSlide(props: {
           </p>
         )}
         {props.body.map((block, index) => (
-          <BodyBlock key={index} block={block} />
+          <BodyBlock key={index} block={block} step={stepFor(block)} />
         ))}
       </div>
       <Footer text={props.footer} />

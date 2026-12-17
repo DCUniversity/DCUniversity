@@ -302,6 +302,17 @@
   display: flex;
 }
 
+/* The line of the current step (docs/specs/design/slides.md: lit line color, corner radius 6) */
+.slide-code-line-lit {
+  background: var(--lit-line);
+  border-radius: 6px;
+}
+
+/* Something not revealed yet: it keeps its place, so nothing jumps when it appears */
+.slide-step-hidden {
+  visibility: hidden;
+}
+
 .slide-code-number {
   flex: none;
   width: 52px;
@@ -336,6 +347,29 @@
   max-width: 100%;
   max-height: 480px;
   object-fit: contain;
+}
+
+/* End screen (a first plain look, to be checked by eye): two buttons centered on the slide */
+.slide-end .end-actions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 340px;
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+}
+
+.end-button {
+  font-family: var(--font-text);
+  font-size: 32px;
+  padding: 16px 40px;
+  color: var(--background);
+  background: var(--accent);
+  border: 0;
+  border-radius: 12px;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 /* Footer, on every slide */
