@@ -138,3 +138,9 @@ n=1
 ```large
 legume_top = 'Abóbora'
 ```
+
+# Uma variável é uma caixa
+
+Imagem de uma caixa com um nome e um valor.
+
+![Uma caixa chamada nome que guarda o texto Ana](caixa.svg)

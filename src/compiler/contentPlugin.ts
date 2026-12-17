@@ -1,4 +1,5 @@
 import { normalizePath, type Plugin } from 'vite';
+import { contentModule } from './contentModule.ts';
 import { initHighlighter } from './highlightCode.ts';
 import { loadContent } from './loadContent.ts';
 
@@ -19,7 +20,7 @@ export function contentPlugin(contentRoot: string): Plugin {
     async load(id) {
       if (id !== INTERNAL_ID) return;
       await initHighlighter(); // the code in the decks is colored while they are read
-      return `export default ${JSON.stringify(loadContent(contentRoot))};`;
+      return contentModule(loadContent(contentRoot));
     },
 
     // Dev server: when a file in content/ changes, rebuild the content and reload the page.

@@ -55,6 +55,15 @@ describe('readRuns', () => {
     expect(position(error)).toEqual([1, 7]);
   });
 
+  it('rejects an image inside text, at the image', () => {
+    const error = errorFrom(() => runsOf('Veja ![caixa](caixa.svg) aqui'));
+
+    expect(error.reason).toBe(
+      'Images are not allowed inside text, lists or tables. Put the image in a paragraph of its own.',
+    );
+    expect(position(error)).toEqual([1, 6]);
+  });
+
   it('rejects a colon followed by a name, which starts a marked block name', () => {
     const error = errorFrom(() => runsOf('Às 12:30 vamos'));
 

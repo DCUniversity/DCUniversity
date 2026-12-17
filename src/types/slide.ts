@@ -50,7 +50,8 @@ export type Block =
   | { kind: 'callout'; type: CalloutType; paragraphs: Run[][] }
   | { kind: 'text'; paragraphs: Run[][] }
   | { kind: 'code'; lines: CodeLine[]; steps?: { mode: StepMode; steps: CodeStep[] } }
-  | { kind: 'large'; lines: CodeLine[] };
+  | { kind: 'large'; lines: CodeLine[] }
+  | { kind: 'image'; alt: string; src: string };
 
 export type Slide =
   | { kind: 'section'; title: string }

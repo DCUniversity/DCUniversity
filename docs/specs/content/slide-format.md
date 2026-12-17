@@ -90,6 +90,14 @@ The text in [ ] is required (alt text), and an image without it is an error. An 
 
 Allowed formats: PNG, WebP and SVG; any other file type is an error. The image is centered in the body and scaled to fit the free space, keeping its proportions. There are no size or position settings.
 
+Rules added while building (Status: draft):
+- An image is a paragraph of its own. An image inside text, a list or a table, or two images in one paragraph, is an error ("Put the image in a paragraph of its own").
+- The address is a plain file name. A folder (`/` or `\`) or a web address (`https:`) is an error. The type is checked on the file name, ignoring capital letters.
+- A title after the address (`![alt](file.svg "title")`) is an error.
+- Checks run in this order: address, type, description, title, then the files. Every error points at the image.
+- Small files may be placed inside the page code by the build tool, and larger ones are copied with a hashed name. This is the tool's choice and does not change how a deck is written.
+- The free-space scaling is approximated in CSS (largest height 480 px); an exact fit is not done.
+
 ## Tables
 Tables are standard Markdown tables, read with the remark-gfm add-on:
 ````markdown

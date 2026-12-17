@@ -91,6 +91,20 @@ describe('NormalSlide', () => {
     expect(body.querySelector('ul li')?.textContent).toBe('Item um');
   });
 
+  it('draws an image in the body', () => {
+    const { container } = render(
+      <NormalSlide
+        title="Título"
+        body={[{ kind: 'image', alt: 'Uma caixa', src: '/assets/caixa.svg' }]}
+        footer="Rodapé"
+      />,
+    );
+
+    expect(container.querySelector('.slide-body > img.slide-image')?.getAttribute('alt')).toBe(
+      'Uma caixa',
+    );
+  });
+
   it('draws a code block and large code in the body, in order', () => {
     const { container } = render(
       <NormalSlide

@@ -134,6 +134,36 @@ describe('readBlock', () => {
     expect(blockFrom('| A |\n|---|\n| 1 |').kind).toBe('table');
   });
 
+  it('reads a paragraph that holds only an image as an image block', () => {
+    const find = () => [{ path: '/x/caixa.svg', label: 'x/caixa.svg' }];
+    const markdown = '![Uma caixa](caixa.svg)';
+
+    expect(readBlock(firstNode(markdown), 'a.md', markdown, find)).toEqual({
+      kind: 'image',
+      alt: 'Uma caixa',
+      src: '/x/caixa.svg',
+    });
+  });
+
+  it('rejects an image that shares its paragraph with text, at the image', () => {
+    const error = errorFrom(() => blockFrom('Texto ![caixa](caixa.svg)'));
+
+    expect(error.reason).toContain('Images are not allowed inside text');
+    expect(position(error)).toEqual([1, 7]);
+  });
+
+  it('rejects an image inside a list item', () => {
+    const error = errorFrom(() => blockFrom('- ![caixa](caixa.svg)'));
+
+    expect(error.reason).toContain('Images are not allowed inside text');
+  });
+
+  it('rejects a paragraph of two images', () => {
+    const error = errorFrom(() => blockFrom('![a](a.svg)![b](b.svg)'));
+
+    expect(error.reason).toContain('Images are not allowed inside text');
+  });
+
   it('reads a marked block, giving it the source text', () => {
     const block = blockFrom('::::cards\n:::card\n*1*\n:::\n::::');
 

@@ -1,6 +1,7 @@
 import type { Heading, Root, RootContent } from 'mdast';
 import type { Block, Deck, Slide } from '../types/slide';
 import { DeckError } from './DeckError.ts';
+import { type ImageFinder, noImages } from './findImage.ts';
 import { markdownTree } from './markdownTree.ts';
 import { errorAt, textOf } from './nodeHelpers.ts';
 import { readBody } from './readBlocks.ts';
@@ -56,13 +57,13 @@ export function buildSlide(title: string, body: Block[]): Slide {
 
 // Reads the Markdown of one deck and returns its slides.
 // Every break of a rule throws a DeckError that says where and why.
-export function parseDeck(markdown: string, file: string): Deck {
+export function parseDeck(markdown: string, file: string, find: ImageFinder = noImages): Deck {
   const tree = markdownTree(markdown);
   checkDeckStart(tree, file);
 
   // One slide after another, the title before the body, so the first error of the file comes first.
   const slides = splitSlides(tree).map(({ heading, nodes }) =>
-    buildSlide(readTitle(heading, file), readBody(nodes, file, markdown)),
+    buildSlide(readTitle(heading, file), readBody(nodes, file, markdown, find)),
   );
   return { slides };
 }

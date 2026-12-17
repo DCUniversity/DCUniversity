@@ -14,6 +14,7 @@ import type {
 import { checkRootFolders, checkSubjectFolders } from './checkFolders.ts';
 import { checkSubjectIndex, checkUniqueIds } from './checkIndex.ts';
 import { ContentError } from './ContentError.ts';
+import { imageFinder } from './findImage.ts';
 import { parseDeck } from './parseDeck.ts';
 
 // Reads and parses a JSON file. A missing or invalid file fails with a ContentError, naming the path.
@@ -34,7 +35,8 @@ export function loadDeck(contentRoot: string, groupPath: string, entry: DeckInde
   if (!existsSync(path)) {
     throw new ContentError(relativePath, 'The deck file listed in the index does not exist.');
   }
-  const deck = parseDeck(readFileSync(path, 'utf8'), relativePath);
+  const find = imageFinder(contentRoot, groupPath);
+  const deck = parseDeck(readFileSync(path, 'utf8'), relativePath, find);
   return { ...entry, slides: deck.slides };
 }
 

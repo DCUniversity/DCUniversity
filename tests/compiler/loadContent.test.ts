@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   loadContent,
@@ -10,6 +11,7 @@ import {
 } from '../../src/compiler/loadContent';
 import type { SubjectIndex } from '../../src/types/content';
 import { contentErrorFrom } from '../helpers/contentErrors';
+import { errorFrom, position } from '../helpers/markdown';
 import { testDeckPath as root } from '../helpers/testDecks';
 
 const first = <T,>(items: T[]) => items[0];
@@ -67,6 +69,40 @@ describe('loadDeck', () => {
 
     expect(error.file).toBe('python/basic/variables/missing.md');
     expect(error.reason).toBe('The deck file listed in the index does not exist.');
+  });
+});
+
+// images-tree has image files in python/images (the subject) and python/basic/variables/images (the group).
+describe('loadDeck with images', () => {
+  const imagesTree = root('images-tree');
+  const entry = (file: string) => ({ id: 'x', file, title: file, authors: 'DCU' });
+  const loadImages = (file: string) => loadDeck(imagesTree, 'python/basic/variables', entry(file));
+
+  it('points each image at its file, from the group folder or from the subject folder', () => {
+    const deck = loadImages('pics');
+
+    const slide = deck.slides[0];
+    const body = slide.kind === 'normal' ? slide.body : [];
+    expect(body.map((block) => block.kind === 'image' && block.src)).toEqual([
+      join(imagesTree, 'python/basic/variables/images/group.svg'),
+      join(imagesTree, 'python/images/subject.svg'),
+    ]);
+  });
+
+  it('rejects a name that exists in both images folders, naming both files, at the image', () => {
+    const error = errorFrom(() => loadImages('twice'));
+
+    expect(error.reason).toBe(
+      'The image "both.svg" exists in two places: python/basic/variables/images/both.svg and python/images/both.svg. Use different names.',
+    );
+    expect(error.file).toBe('python/basic/variables/twice.md');
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects an image that exists only in the images folder of another group', () => {
+    const error = errorFrom(() => loadImages('missing'));
+
+    expect(error.reason).toContain('The image file "other.svg" does not exist');
   });
 });
 

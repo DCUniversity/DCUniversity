@@ -3,6 +3,7 @@ import { BigText } from '../blocks/BigText';
 import { Callout } from '../blocks/Callout';
 import { Cards } from '../blocks/Cards';
 import { CodeBlock } from '../blocks/CodeBlock';
+import { ImageBlock } from '../blocks/ImageBlock';
 import { LargeCode } from '../blocks/LargeCode';
 import { List } from '../blocks/List';
 import { Runs } from '../blocks/Runs';
@@ -32,6 +33,8 @@ function BodyBlock({ block }: { block: Block }) {
       return <CodeBlock lines={block.lines} />;
     case 'large':
       return <LargeCode lines={block.lines} />;
+    case 'image':
+      return <ImageBlock alt={block.alt} src={block.src} />;
   }
 }
 

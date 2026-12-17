@@ -1,7 +1,9 @@
 import type { List, ListItem as MdListItem, RootContent } from 'mdast';
 import type { Block, ListItem } from '../types/slide';
 import { errorAt, notSupportedYet } from './nodeHelpers.ts';
+import { type ImageFinder, noImages } from './findImage.ts';
 import { readCodeBlock } from './readCode.ts';
+import { readImage } from './readImage.ts';
 import { readMarkedBlock } from './readMarkedBlocks.ts';
 import { readRuns } from './readRuns.ts';
 import { readSteps } from './readSteps.ts';
@@ -38,10 +40,18 @@ export function readList(
 
 // One block of a slide body: a paragraph, a list, a table or a marked block. Anything else is an error.
 // source is the whole text of the deck, which the card blocks read exactly as written.
-export function readBlock(node: RootContent, file: string, source: string): Block {
+export function readBlock(
+  node: RootContent,
+  file: string,
+  source: string,
+  find: ImageFinder = noImages,
+): Block {
   switch (node.type) {
-    case 'paragraph':
+    case 'paragraph': {
+      const only = node.children.length === 1 ? node.children[0] : undefined;
+      if (only?.type === 'image') return readImage(only, file, find);
       return { kind: 'paragraph', runs: readRuns(node.children, file) };
+    }
     case 'list':
       return readList(node, file);
     case 'table':
@@ -69,11 +79,16 @@ export function readBlock(node: RootContent, file: string, source: string): Bloc
 
 // The body of one slide: every block in order. A steps block is not a block of its own: it is
 // attached to the python block right before it.
-export function readBody(nodes: RootContent[], file: string, source: string): Block[] {
+export function readBody(
+  nodes: RootContent[],
+  file: string,
+  source: string,
+  find: ImageFinder = noImages,
+): Block[] {
   const blocks: Block[] = [];
   nodes.forEach((node, index) => {
     if (node.type !== 'code' || node.lang !== 'steps') {
-      blocks.push(readBlock(node, file, source));
+      blocks.push(readBlock(node, file, source, find));
       return;
     }
     const before = nodes[index - 1];

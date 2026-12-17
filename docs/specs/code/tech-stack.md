@@ -89,6 +89,11 @@
   - Speed: engine startup 167 ms; each sample 2 to 79 ms, the first slowest.
 - Not tested: in a browser, page freezes, and the real theme colors.
 
+## Images: Vite asset imports (Status: draft)
+- Chosen by the user at step 3e of task 1.6: the content plugin writes an `import` for each image used by a deck into the virtual content module, and the slide data points to the imported address. Vite then copies the file into `dist/assets` with a content hash in its name, the same way in dev and in the build.
+- Chosen over our own copy and serve (readable addresses, but two code paths to write and test, and no hashing, so a changed image could stay stale in a cache) and over keeping images outside content/ (breaks the agreed structure and the same-name check).
+- Accepted costs: the plugin produces JavaScript with imports instead of plain JSON (one small function, `contentModule`), and image addresses are hashed, not readable. Hashed names suit the offline work later.
+
 ## Animation: Motion
 - Chosen: React fit, layout animations, SVG line drawing and morphing.
 - GSAP discarded: more manual work in React (judgment), proprietary license.

@@ -365,6 +365,63 @@ describe('parseDeck', () => {
     ]);
   });
 
+  it('reads an image that the finder knows', () => {
+    const find = () => [{ path: '/fake/caixa.svg', label: 'fake/caixa.svg' }];
+
+    const deck = parseDeck(read('valid/image.md'), 'valid/image.md', find);
+
+    expect(deck.slides).toEqual([
+      {
+        kind: 'normal',
+        title: 'Imagem',
+        description: [run('Descrição.')],
+        body: [{ kind: 'image', alt: 'Uma caixa', src: '/fake/caixa.svg' }],
+      },
+    ]);
+  });
+
+  it('rejects an image file that does not exist, at the image', () => {
+    const error = errorOf('broken/image-missing.md');
+
+    expect(error.reason).toContain('The image file "nada.svg" does not exist');
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects an image with no description', () => {
+    const error = errorOf('broken/image-no-alt.md');
+
+    expect(error.reason).toContain('An image needs a description');
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects an image given as a web address', () => {
+    const error = errorOf('broken/image-address.md');
+
+    expect(error.reason).toContain('An image is written by its file name only');
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects an image of a type that is not allowed', () => {
+    const error = errorOf('broken/image-type.md');
+
+    expect(error.reason).toBe('The image type of "foto.gif" is not allowed. Use PNG, WebP or SVG.');
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects an image with a title', () => {
+    const error = errorOf('broken/image-title.md');
+
+    expect(error.reason).toBe('An image has no title text. Remove "um título".');
+    expect(position(error)).toEqual([5, 1]);
+  });
+
+  it('rejects an image inside the description text, at the image', () => {
+    const error = errorOf('broken/image-in-text.md');
+
+    expect(error.reason).toContain('Images are not allowed inside text');
+    expect(position(error)).toEqual([3, 6]);
+  });
+
   it('rejects a link inside a table cell, at the link', () => {
     const error = errorOf('broken/table-link.md');
 

@@ -29,6 +29,13 @@ export function readRuns(
           node,
           'Links are not allowed. Only bold, italics and inline code can be used.',
         );
+      case 'image':
+      case 'imageReference':
+        throw errorAt(
+          file,
+          node,
+          'Images are not allowed inside text, lists or tables. Put the image in a paragraph of its own.',
+        );
       case 'html':
         throw errorAt(file, node, 'Raw HTML is not allowed.');
       case 'textDirective':

@@ -1,0 +1,5 @@
+# Imagem
+
+Descrição.
+
+![](caixa.svg)

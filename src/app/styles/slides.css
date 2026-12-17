@@ -324,6 +324,17 @@
   white-space: pre;
 }
 
+/* Image: centered, as large as the free space allows, proportions kept.
+   The 480px height is an estimate of the free space below the title and description. */
+.slide-image {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+}
+
 /* Footer, on every slide */
 .slide-footer {
   position: absolute;
