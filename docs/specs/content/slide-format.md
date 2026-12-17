@@ -38,7 +38,7 @@ Text in paragraphs, list items and table cells allows only bold (**word**), ital
 ## Other Markdown
 Only what this spec describes is allowed. Any other Markdown, such as quotes (>), horizontal lines (---) and raw HTML, including HTML comments, is an error.
 
-Because tables are read with remark-gfm, its other extras are errors too (Status: draft): task list items ("- [ ] item"), strikethrough (~~word~~), footnotes, and web addresses written bare in the text (they would become links). Because marked blocks are read with remark-directive, two more things are errors (Status: approved): a line that starts with two colons (::name), and a colon followed directly by a letter or number inside text, such as in 12:30, which would be read as a block name. Write 12\:30 (backslash before the colon) or put a space after the colon.
+Because tables are read with remark-gfm, its other extras are errors too (Status: approved): task list items ("- [ ] item"), strikethrough (~~word~~), footnotes, and web addresses written bare in the text (they would become links). Because marked blocks are read with remark-directive, two more things are errors (Status: approved): a line that starts with two colons (::name), and a colon followed directly by a letter or number inside text, such as in 12:30, which would be read as a block name. Write 12\:30 (backslash before the colon) or put a space after the colon.
 
 ## Code blocks
 A normal code block is a fenced block marked python. A block with no language, or with any other name, is an error. The only other fenced block names are the literal blocks (large, steps, variables, list, dict, stack).
