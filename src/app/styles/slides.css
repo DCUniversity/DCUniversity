@@ -313,6 +313,11 @@
   visibility: hidden;
 }
 
+/* Wraps a whole block that waits for its turn, without changing the layout around it */
+.slide-step-wrap {
+  display: contents;
+}
+
 .slide-code-number {
   flex: none;
   width: 52px;
@@ -354,10 +359,15 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 340px;
+  top: 460px;
   display: flex;
   justify-content: center;
   gap: 32px;
+}
+
+/* The deck title sits higher than on the cover, to leave room for the buttons */
+.slide-end-title {
+  top: 250px;
 }
 
 .end-button {

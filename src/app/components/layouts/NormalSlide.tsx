@@ -63,6 +63,21 @@ export function NormalSlide(props: {
     used += own;
     return done;
   };
+  // A block with no steps that comes after stepped blocks appears with their last step, so text
+  // never shows before the list or code above it.
+  const drawBlock = (block: Block, index: number) => {
+    const before = used;
+    const step = stepFor(block);
+    const waiting = props.step !== undefined && blockSteps(block) === 0 && props.step < before;
+    const drawn = <BodyBlock key={index} block={block} step={step} />;
+    return waiting ? (
+      <div key={index} className="slide-step-hidden slide-step-wrap">
+        {drawn}
+      </div>
+    ) : (
+      drawn
+    );
+  };
   return (
     <div className="slide slide-normal">
       <h1 className="slide-title">{props.title}</h1>
@@ -72,9 +87,7 @@ export function NormalSlide(props: {
             <Runs runs={props.description} />
           </p>
         )}
-        {props.body.map((block, index) => (
-          <BodyBlock key={index} block={block} step={stepFor(block)} />
-        ))}
+        {props.body.map(drawBlock)}
       </div>
       <Footer text={props.footer} />
     </div>

@@ -83,7 +83,7 @@ export function DeckPage({
 
   return (
     <SlideFrame onClick={onClick} onMouseDown={onMouseDown}>
-      {isEnd(position, slides) && <EndScreen footer={footer} onRestart={() => setPosition(COVER)} />}
+      {isEnd(position, slides) && <EndScreen title={deck.title} footer={footer} onRestart={() => setPosition(COVER)} />}
       {!isEnd(position, slides) && slide === undefined && (
         <CoverSlide
           title={deck.title}

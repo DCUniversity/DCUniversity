@@ -206,6 +206,28 @@ describe('NormalSlide steps', () => {
     expect(hiddenLines(later.container)).toBe(1);
   });
 
+  it('keeps a block with no steps that comes after stepped blocks hidden until their last step', () => {
+    const body = [listBlock, paragraph('Depois da lista')];
+    const hiddenAfter = (container: HTMLElement) =>
+      container.querySelectorAll('.slide-step-hidden:not(li)').length;
+
+    const early = render(<NormalSlide title="T" body={body} step={1} footer="R" />);
+    expect(hiddenAfter(early.container)).toBe(1);
+    early.unmount();
+
+    const last = render(<NormalSlide title="T" body={body} step={2} footer="R" />);
+    expect(hiddenAfter(last.container)).toBe(0);
+    expect(screen.getByText('Depois da lista')).toBeTruthy();
+  });
+
+  it('shows a block with no steps that comes before the stepped blocks from the start', () => {
+    const { container } = render(
+      <NormalSlide title="T" body={[paragraph('Antes'), listBlock]} step={0} footer="R" />,
+    );
+
+    expect(container.querySelectorAll('.slide-step-hidden:not(li)')).toHaveLength(0);
+  });
+
   it('shows all the steps of every block at the last step', () => {
     const { container } = render(
       <NormalSlide title="T" body={[listBlock, codeBlock]} step={4} footer="R" />,
