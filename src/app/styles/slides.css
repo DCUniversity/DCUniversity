@@ -364,8 +364,8 @@
   left: 83px;
   top: 100px;
   margin: 0;
-  font-size: 80px;
-  line-height: 96px;
+  font-size: 60px;
+  line-height: 72px;
   font-weight: 700;
   color: var(--accent);
 }
@@ -373,31 +373,31 @@
 .end-intro {
   position: absolute;
   left: 83px;
-  top: 206px;
+  top: 192px;
   margin: 0;
-  font-size: 36px;
-  line-height: 48px;
+  font-size: 30px;
+  line-height: 40px;
 }
 
 .end-summary {
   position: absolute;
   left: 83px;
-  top: 290px;
+  top: 270px;
   width: 760px;
   margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  font-size: 34px;
-  line-height: 44px;
+  gap: 18px;
+  font-size: 29px;
+  line-height: 38px;
 }
 
 .end-summary li {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
   color: var(--body);
 }
 
@@ -409,7 +409,7 @@
 .slide-end .end-actions {
   position: absolute;
   left: 960px;
-  top: 290px;
+  top: 270px;
   width: 400px;
   display: flex;
   flex-direction: column;
@@ -426,6 +426,16 @@
   border-radius: 12px;
   text-decoration: none;
   cursor: pointer; /* a pointing hand only over a real button (interactions.md) */
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease,
+    filter 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.end-button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .end-button-filled {
@@ -434,10 +444,23 @@
   border: 2px solid var(--accent);
 }
 
+/* Hover: a small lift and a soft shadow; filled gets a little darker, the others a light tint */
+.end-button-filled:hover {
+  filter: brightness(0.88);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
 .end-button-outline {
   color: var(--accent);
   background: transparent;
   border: 2px solid var(--accent);
+}
+
+.end-button-outline:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
 .end-button-text {
@@ -445,6 +468,16 @@
   background: transparent;
   border: 2px solid transparent;
   text-decoration: underline;
+}
+
+.end-button-text:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  transform: translateY(-2px);
+}
+
+.end-button:active {
+  transform: translateY(0);
+  box-shadow: none;
 }
 
 /* Footer, on every slide */

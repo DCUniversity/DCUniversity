@@ -105,9 +105,9 @@ Frames 520 wide, centered and piled, newest on top, 8 apart, surface background,
 
 ### End screen
 What the buttons do is in ../site/interactions.md. (Status: draft, replaces the earlier "Fim" with two card buttons; chosen by the user from six ideas)
-- Left column, from x=83: the deck title (Open Sans bold, size 80, accent color, top 100), under it the line "Você viu o que fica deste tópico:" (size 36), then a list of what the deck covered, each line with an accent check mark (size 34, 22 apart, starting at top 290).
+- Left column, from x=83: the deck title (Open Sans bold, size 60 on a 72 line, accent color, top 100; bigger than a slide title (40) and smaller than the first try (80), as asked by the user), under it the line "Você viu o que fica deste tópico:" (size 30, top 192), then a list of what the deck covered, each line with an accent check mark (size 29 on a 38 line, check 28, 18 apart, starting at top 270; between normal text (24) and the first try (34)).
 - There is no progress bar on this screen (chosen by the user).
-- Right column, 400 wide from x=960, top 290, four buttons 20 apart: "Próximo: <next deck's title>" (filled accent, white text), "Baixar exercícios" (accent outline), "Recomeçar" (accent outline), "Voltar ao início" (text only, underlined). All size 30, corner radius 12. Pointing hand only over them.
+- Right column, 400 wide from x=960, top 270, four buttons 20 apart: "Próximo: <next deck's title>" (filled accent, white text), "Baixar exercícios" (accent outline), "Recomeçar" (accent outline), "Voltar ao início" (text only, underlined). All size 30, corner radius 12. Pointing hand only over them. On hover (Status: draft, asked by the user): the button lifts 2 px with a soft shadow in the accent color, the filled one gets a little darker and the outlined and text ones get a light accent tint; the change fades in over 0.15 s. A keyboard focus shows a 3 px accent ring.
 - "Baixar exercícios" is only a reserved place for now: it is a real button that does nothing (the exercises are not designed, see ../../roadmap/1-slides-site.md, Later). When the next deck does not exist (last deck of the group), the first button is left out.
 - The footer is shown as on every slide.
 
