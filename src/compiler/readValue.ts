@@ -232,20 +232,3 @@ export function keyOf(value: PyValue): string {
   };
   return JSON.stringify(plain(value));
 }
-
-// True when the value is, or holds anywhere inside it (also inside a dictionary), a set.
-export function containsSet(value: PyValue): boolean {
-  if (value.kind === 'set') return true;
-  if ('items' in value) return value.items.some(containsSet);
-  if ('entries' in value) {
-    return value.entries.some((entry) => containsSet(entry.key) || containsSet(entry.value));
-  }
-  return false;
-}
-
-// True when the value is, or holds anywhere inside it, a dictionary.
-export function containsDict(value: PyValue): boolean {
-  if (value.kind === 'dict') return true;
-  if ('items' in value) return value.items.some(containsDict);
-  return false;
-}

@@ -137,21 +137,17 @@ describe('readListAnimation', () => {
     expect(tuple.reason).toBe('A list step needs a list: name=[...].');
   });
 
-  it('rejects a dictionary inside the list, even deep inside', () => {
-    expect(errorFrom(() => list('a=[1, {}]')).reason).toBe(
-      'A list diagram cannot hold a dictionary or a set.',
-    );
-    expect(errorFrom(() => list("a=[[{'x': 1}]]")).reason).toBe(
-      'A list diagram cannot hold a dictionary or a set.',
-    );
+  it('accepts dictionaries and sets as items, also deep inside', () => {
+    const block = list("a=[{'x': 1}, {2}, [{}], ([{3}],)]");
+
+    expect(block.steps[0].items.map((item) => item.kind)).toEqual(['dict', 'set', 'list', 'tuple']);
   });
 
-  it('rejects a set inside the list, even deep inside', () => {
-    expect(errorFrom(() => list('a=[1, {2}]')).reason).toBe(
-      'A list diagram cannot hold a dictionary or a set.',
-    );
-    expect(errorFrom(() => list('a=[([{2}],)]')).reason).toBe(
-      'A list diagram cannot hold a dictionary or a set.',
+  it('rejects a mark that goes inside a dictionary item, which has no indexes', () => {
+    const error = errorFrom(() => list("a=[{'x': 1}]\nmark=[0][0]"));
+
+    expect(error.reason).toBe(
+      "The item {'x': 1} is not a list or a tuple, so nothing inside it can be marked.",
     );
   });
 
@@ -234,22 +230,15 @@ describe('readDictAnimation', () => {
     expect(error.reason).toBe('A dictionary step needs a dictionary: name={...}.');
   });
 
-  it('rejects a dictionary inside a value, even inside a list', () => {
-    expect(errorFrom(() => dict("a={'x': {}}")).reason).toBe(
-      'A dictionary cannot hold another dictionary or a set.',
-    );
-    expect(errorFrom(() => dict("a={'x': [{}]}")).reason).toBe(
-      'A dictionary cannot hold another dictionary or a set.',
-    );
-  });
+  it('accepts a dictionary, a set or an f-string as a value, also inside a list', () => {
+    const block = dict("a={'x': {'y': 1}, 'z': [{2}, {}], 'w': {3}, 'f': f'{n}'}");
 
-  it('rejects a set as a value, even inside a list', () => {
-    expect(errorFrom(() => dict("a={'x': {1}}")).reason).toBe(
-      'A dictionary cannot hold another dictionary or a set.',
-    );
-    expect(errorFrom(() => dict("a={'x': [{1}]}")).reason).toBe(
-      'A dictionary cannot hold another dictionary or a set.',
-    );
+    expect(block.steps[0].entries.map((entry) => entry.value.kind)).toEqual([
+      'dict',
+      'list',
+      'set',
+      'str',
+    ]);
   });
 
   it('rejects a repeated key, at the second key', () => {

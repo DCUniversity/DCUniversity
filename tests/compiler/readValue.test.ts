@@ -1,8 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import {
-  containsDict,
-  containsSet,
   keyOf,
   PyValueError,
   readPythonValue,
@@ -178,14 +176,21 @@ describe('readPythonValue: text', () => {
     expect(failure(String.raw`b'\777'`).reason).toBe('A bytes escape cannot be above \\377 (255).');
   });
 
-  it('rejects an f-string, saying why', () => {
-    const error = failure('f"x"');
+  it('reads an f-string as text kept as written: the placeholders are not calculated', () => {
+    expect(read('f"Olá {nome}"')).toEqual(text('f"Olá {nome}"', 'Olá {nome}'));
+    expect(read("F'{a:>5} {{b}}'").kind).toBe('str');
+    expect(decoded('f"a\\n{x}"')).toBe('a\n{x}');
+  });
 
-    expect(error.reason).toBe(
-      'An f-string needs to be calculated, and values are never calculated. Write the final text.',
-    );
-    expect(error.offset).toBe(0);
-    expect(failure('rf"x"').reason).toContain('An f-string');
+  it('reads raw f-strings and joins them with other text', () => {
+    expect(decoded(String.raw`rf"\d{n}"`)).toBe('\\d{n}');
+    expect(decoded(String.raw`fr"\d{n}"`)).toBe('\\d{n}');
+    expect(decoded("f'a{x}' 'b'")).toBe('a{x}b');
+  });
+
+  it('does not read bytes f-strings, which Python does not have', () => {
+    expect(failure("bf'x'").reason).toContain('is not a valid value');
+    expect(failure("fb'x'").reason).toContain('is not a valid value');
   });
 
   it('does not treat other prefix combinations as text', () => {
@@ -492,38 +497,11 @@ describe('keyOf', () => {
   });
 });
 
-describe('containsSet', () => {
-  it('is false when there is no set, even with a dictionary', () => {
-    expect(containsSet(read('1'))).toBe(false);
-    expect(containsSet(read("[1, {'a': 1}]"))).toBe(false);
-  });
-
-  it('is true for a set, and for one inside a list, a tuple or a dictionary value', () => {
-    expect(containsSet(read('{1}'))).toBe(true);
-    expect(containsSet(read('[1, {2}]'))).toBe(true);
-    expect(containsSet(read('([{2}],)'))).toBe(true);
-    expect(containsSet(read("{'a': {1}}"))).toBe(true);
-  });
-});
-
 describe('keyOf for the other kinds', () => {
   it('tells text from bytes, and complex from float', () => {
     expect(keyOf(read("'a'"))).not.toBe(keyOf(read("b'a'")));
     expect(keyOf(read('1j'))).not.toBe(keyOf(read('1.0')));
     expect(keyOf(read("'a' 'b'"))).toBe(keyOf(read("'ab'")));
     expect(keyOf(read('0x10'))).toBe(keyOf(read('16')));
-  });
-});
-
-describe('containsDict', () => {
-  it('is false for scalars, lists and tuples without dictionaries', () => {
-    expect(containsDict(read('1'))).toBe(false);
-    expect(containsDict(read('[1, (2, [3])]'))).toBe(false);
-  });
-
-  it('is true for a dictionary, and for one inside a list or a tuple', () => {
-    expect(containsDict(read('{}'))).toBe(true);
-    expect(containsDict(read('[1, {}]'))).toBe(true);
-    expect(containsDict(read('([{}],)'))).toBe(true);
   });
 });

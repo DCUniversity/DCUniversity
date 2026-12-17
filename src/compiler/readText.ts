@@ -60,19 +60,13 @@ function readEscape(text: string, at: number, bytes: boolean): { text: string; l
 
 // One piece of text starting at the position, with its prefix, in single or triple quotes.
 // Returns what it holds (escapes decoded unless it is raw), whether it is bytes, and where it ends.
-// An f-string is an error: it has to be calculated, and values never are.
+// An f-string is kept as written: nothing is run, so its {placeholders} are not calculated.
 export function readTextLiteral(
   text: string,
   at: number,
 ): { value: string; bytes: boolean; end: number } {
   const prefix = stringPrefix(text, at) ?? '';
   const lower = prefix.toLowerCase();
-  if (lower.includes('f')) {
-    throw new PyValueError(
-      at,
-      'An f-string needs to be calculated, and values are never calculated. Write the final text.',
-    );
-  }
   const raw = lower.includes('r');
   const bytes = lower.includes('b');
   const quotePos = at + prefix.length;
