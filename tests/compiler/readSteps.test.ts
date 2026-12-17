@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { readStep, readSteps, readStepsMode } from '../../src/compiler/readSteps';
 import { codeOf, errorFrom, position } from '../helpers/markdown';
+import { int, text } from '../helpers/values';
 
 const steps = (meta: string, content = '1:') => '```steps' + (meta ? ' ' + meta : '') + '\n' + content + '\n```';
 const at = (...texts: string[]) => texts.map((text, index) => ({ text, line: index + 10 }));
@@ -50,14 +51,29 @@ describe('readStep', () => {
     expect(readStep(at('2:', 'total=0', 'n=1'), 'a.md', 3)).toEqual({
       line: 2,
       variables: [
-        { name: 'total', value: '0' },
-        { name: 'n', value: '1' },
+        { name: 'total', value: int('0') },
+        { name: 'n', value: int('1') },
       ],
     });
   });
 
   it('splits a variable at the first =, so the value may hold more', () => {
-    expect(readStep(at('1:', 's="a=b"'), 'a.md', 1).variables).toEqual([{ name: 's', value: '"a=b"' }]);
+    expect(readStep(at('1:', 's="a=b"'), 'a.md', 1).variables).toEqual([
+      { name: 's', value: text('"a=b"', 'a=b') },
+    ]);
+  });
+
+  it('rejects a variable value that is not valid Python, at its column', () => {
+    const error = errorFrom(() => readStep(at('1:', 'x=oi'), 'a.md', 3));
+
+    expect(error.reason).toContain('"oi" is not a valid value');
+    expect(position(error)).toEqual([11, 3]);
+  });
+
+  it('rejects a variable used twice in a step', () => {
+    const error = errorFrom(() => readStep(at('1:', 'x=1', 'x=2'), 'a.md', 3));
+
+    expect(error.reason).toBe('The variable "x" appears twice in this step.');
   });
 
   it('accepts the last line of the code', () => {
@@ -117,7 +133,7 @@ describe('readSteps', () => {
 
     expect(block.mode).toBe('highlight');
     expect(block.steps.map((step) => step.line)).toEqual([1, 2, 3]);
-    expect(block.steps[0].variables).toEqual([{ name: 'total', value: '0' }]);
+    expect(block.steps[0].variables).toEqual([{ name: 'total', value: int('0') }]);
     expect(block.steps[1].variables).toHaveLength(2);
     expect(block.steps[2].variables).toEqual([]);
   });
@@ -132,7 +148,7 @@ describe('readSteps', () => {
     const block = stepsOf('mode=reveal', '1:\r\nx=1\r\n\r\n2:');
 
     expect(block.steps.map((step) => step.line)).toEqual([1, 2]);
-    expect(block.steps[0].variables).toEqual([{ name: 'x', value: '1' }]);
+    expect(block.steps[0].variables).toEqual([{ name: 'x', value: int('1') }]);
   });
 
   it('rejects a block with no step', () => {

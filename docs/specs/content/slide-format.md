@@ -74,7 +74,7 @@ n=1
 
 Steps are optional: without them, all lines are shown normally. There is no separate code step-through animation. Each step highlights a line; in reveal mode a step shows its line and all earlier ones. A step's variables are shown with the same boxes as the variable boxes animation, and a step without variables is plain line highlighting. Printed output is not shown.
 
-A step that names a line that does not exist is an error. A step that does not start with the line number and a colon is an error, and so is a variable line that is not name=value with both parts (Status: approved). A steps block with no step is an error. Until step 3f, the variable values are kept as written and only checked for being present; when the animations land, the check that a value is valid Python applies to steps too.
+A step that names a line that does not exist is an error. A step that does not start with the line number and a colon is an error, and so is a variable line that is not name=value with both parts (Status: approved). A steps block with no step is an error. The variable values of a step follow the same rules as the animations: each must be a valid Python value, and a name cannot be used twice in one step (see animation-catalog.md).
 The mode setting is required: a steps block without it, or with any value other than highlight or reveal, is an error.
 A steps block must come right after a python block (blank lines between them are allowed). A steps block anywhere else is an error.
 

@@ -2,9 +2,8 @@ import type { Code } from 'mdast';
 import type { CodeStep, StepMode } from '../types/slide';
 import { DeckError } from './DeckError.ts';
 import { errorAt } from './nodeHelpers.ts';
-
-// A text line of a block and the line of the file it is on.
-type FileLine = { text: string; line: number };
+import { readVariableLines } from './readVariableLine.ts';
+import { type FileLine, stepGroups } from './stepLines.ts';
 
 // The mode written after "steps" (steps mode=highlight): highlight or reveal. Required.
 export function readStepsMode(node: Code, file: string): StepMode {
@@ -33,22 +32,6 @@ export function readStepsMode(node: Code, file: string): StepMode {
   return mode;
 }
 
-// One variable line, name=value, split at the first =.
-function readVariable(entry: FileLine, file: string): { name: string; value: string } {
-  const at = entry.text.indexOf('=');
-  const name = entry.text.slice(0, at).trim();
-  const value = entry.text.slice(at + 1).trim();
-  if (at < 0 || name === '' || value === '') {
-    throw new DeckError(
-      file,
-      entry.line,
-      1,
-      'A variable must be written name=value, with both a name and a value.',
-    );
-  }
-  return { name, value };
-}
-
 // One step: its first line is the code line number and a colon, the next lines are name=value.
 // lineCount is how many lines the code has.
 export function readStep(lines: FileLine[], file: string, lineCount: number): CodeStep {
@@ -72,7 +55,7 @@ export function readStep(lines: FileLine[], file: string, lineCount: number): Co
       `There is no code line ${line}. The code has ${lineCount} ${noun}.`,
     );
   }
-  return { line, variables: rest.map((entry) => readVariable(entry, file)) };
+  return { line, variables: readVariableLines(rest, file) };
 }
 
 // A steps block: the mode, and the steps. A blank line separates steps; several count as one,
@@ -83,19 +66,6 @@ export function readSteps(
   lineCount: number,
 ): { mode: StepMode; steps: CodeStep[] } {
   const mode = readStepsMode(node, file);
-  const firstLine = (node.position?.start.line ?? 1) + 1;
-  const groups: FileLine[][] = [];
-  let current: FileLine[] = [];
-  node.value.split(/\r?\n/).forEach((text, index) => {
-    if (text.trim() !== '') {
-      current.push({ text, line: firstLine + index });
-    } else if (current.length > 0) {
-      groups.push(current);
-      current = [];
-    }
-  });
-  if (current.length > 0) groups.push(current);
-
-  if (groups.length === 0) throw errorAt(file, node, 'A steps block needs at least one step.');
+  const groups = stepGroups(node, file, 'steps');
   return { mode, steps: groups.map((group) => readStep(group, file, lineCount)) };
 }

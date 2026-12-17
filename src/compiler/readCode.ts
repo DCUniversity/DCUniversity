@@ -2,8 +2,9 @@ import type { Code } from 'mdast';
 import type { Block } from '../types/slide';
 import { highlightPython } from './highlightCode.ts';
 import { errorAt } from './nodeHelpers.ts';
+import { readAnimation } from './readAnimation.ts';
 
-// Animation blocks are fenced blocks too; they are read in step 3f.
+// Animation blocks are fenced blocks too; readAnimation reads them.
 const ANIMATIONS = ['variables', 'list', 'dict', 'stack'];
 
 // A python block: its lines as colored pieces. No settings, and not empty.
@@ -33,7 +34,7 @@ export function readCodeBlock(node: Code, file: string): Block {
     throw errorAt(file, node, 'A steps block must come right after a python block.');
   }
   if (lang !== null && lang !== undefined && ANIMATIONS.includes(lang)) {
-    throw errorAt(file, node, `The "${lang}" block is not supported yet.`);
+    return readAnimation(node, file);
   }
   if (lang === null || lang === undefined) {
     throw errorAt(

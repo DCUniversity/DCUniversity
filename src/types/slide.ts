@@ -33,10 +33,50 @@ export type CodeLine = Token[];
 
 export type StepMode = 'highlight' | 'reveal';
 
+// A Python value as written in a deck: source is its text, value is its normal form
+// (decoded text for a string, normalized digits for a number, True, False or None).
+export type PyValue =
+  | { kind: 'int' | 'float' | 'str' | 'bool' | 'none'; source: string; value: string }
+  | { kind: 'tuple' | 'list'; source: string; items: PyValue[] }
+  | { kind: 'dict'; source: string; entries: { key: PyValue; value: PyValue }[] };
+
+export interface Variable {
+  name: string;
+  value: PyValue;
+}
+
 // One step of a code block: the code line to light up or reach, and the variables to show (may be none).
 export interface CodeStep {
   line: number;
-  variables: { name: string; value: string }[];
+  variables: Variable[];
+}
+
+// A marked part of a list diagram: path is the indexes to follow into nested lists, and slice
+// (from, up to but not including to) is the last part when a range is marked instead of one item.
+export interface ListMark {
+  path: number[];
+  slice?: { from: number; to: number };
+}
+
+export interface VariablesStep {
+  variables: Variable[];
+}
+export interface ListStep {
+  name: string;
+  items: PyValue[];
+  marks: ListMark[];
+}
+export interface DictStep {
+  name: string;
+  entries: { key: PyValue; value: PyValue }[];
+  marks: PyValue[];
+}
+export interface StackFrame {
+  name: string;
+  variables: Variable[];
+}
+export interface StackStep {
+  frames: StackFrame[];
 }
 
 // A table cell is its text as runs. A row is its cells.
@@ -51,7 +91,11 @@ export type Block =
   | { kind: 'text'; paragraphs: Run[][] }
   | { kind: 'code'; lines: CodeLine[]; steps?: { mode: StepMode; steps: CodeStep[] } }
   | { kind: 'large'; lines: CodeLine[] }
-  | { kind: 'image'; alt: string; src: string };
+  | { kind: 'image'; alt: string; src: string }
+  | { kind: 'variables'; steps: VariablesStep[] }
+  | { kind: 'listDiagram'; steps: ListStep[] }
+  | { kind: 'dict'; steps: DictStep[] }
+  | { kind: 'stack'; steps: StackStep[] };
 
 export type Slide =
   | { kind: 'section'; title: string }

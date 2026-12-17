@@ -35,6 +35,11 @@ function BodyBlock({ block }: { block: Block }) {
       return <LargeCode lines={block.lines} />;
     case 'image':
       return <ImageBlock alt={block.alt} src={block.src} />;
+    case 'variables':
+    case 'listDiagram':
+    case 'dict':
+    case 'stack':
+      return null; // animations are read and checked (step 3f) but drawn in step 5
   }
 }
 

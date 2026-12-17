@@ -14,6 +14,7 @@ import { textOfLines } from '../helpers/code';
 import { readTestDeck as read } from '../helpers/testDecks';
 import { errorFrom, firstNode, position, treeOf } from '../helpers/markdown';
 import { run } from '../helpers/runs';
+import { int } from '../helpers/values';
 
 beforeAll(initHighlighter);
 
@@ -272,12 +273,12 @@ describe('parseDeck', () => {
     expect(codeBody?.kind === 'code' && codeBody.steps).toEqual({
       mode: 'highlight',
       steps: [
-        { line: 1, variables: [{ name: 'total', value: '0' }] },
+        { line: 1, variables: [{ name: 'total', value: int('0') }] },
         {
           line: 2,
           variables: [
-            { name: 'total', value: '0' },
-            { name: 'n', value: '1' },
+            { name: 'total', value: int('0') },
+            { name: 'n', value: int('1') },
           ],
         },
       ],
@@ -285,6 +286,34 @@ describe('parseDeck', () => {
     expect(largeBody?.kind === 'large' && textOfLines(largeBody.lines)).toEqual([
       "legume_top = 'Abóbora'",
     ]);
+  });
+
+  it('reads the four animation blocks, one per slide', () => {
+    const deck = parseDeck(read('valid/animations.md'), 'valid/animations.md');
+
+    const kinds = deck.slides.map((slide) => (slide.kind === 'normal' ? slide.body[0].kind : ''));
+    expect(kinds).toEqual(['variables', 'listDiagram', 'dict', 'stack']);
+  });
+
+  it('rejects an animation value that is not valid Python, at its column', () => {
+    const error = errorOf('broken/animation-value.md');
+
+    expect(error.reason).toContain('"true" is not a valid value');
+    expect(position(error)).toEqual([8, 3]);
+  });
+
+  it('rejects a mark outside the list, at the mark', () => {
+    const error = errorOf('broken/animation-mark.md');
+
+    expect(error.reason).toContain('The mark [5] is outside the list');
+    expect(position(error)).toEqual([7, 6]);
+  });
+
+  it('rejects a stack variable that is not indented by two spaces', () => {
+    const error = errorOf('broken/animation-stack.md');
+
+    expect(error.reason).toBe('A variable inside a frame is indented by exactly two spaces.');
+    expect(position(error)).toEqual([7, 1]);
   });
 
   it('reports the first error of the file, even when a later slide has an error too', () => {

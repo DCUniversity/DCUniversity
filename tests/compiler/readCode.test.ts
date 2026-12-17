@@ -113,12 +113,18 @@ describe('readCodeBlock', () => {
     expect(error.reason).toBe('A steps block must come right after a python block.');
   });
 
-  it.each(['variables', 'list', 'dict', 'stack'])(
-    'says the %s block is not supported yet (animations come in step 3f)',
-    (name) => {
-      const error = errorFrom(() => blockOf(fence(name, 'a=1')));
+  it.each([
+    ['variables', 'a=1', 'variables'],
+    ['list', 'a=[1]', 'listDiagram'],
+    ['dict', 'a={}', 'dict'],
+    ['stack', 'main:', 'stack'],
+  ])('reads the %s block as an animation', (name, content, kind) => {
+    expect(blockOf(fence(name, content)).kind).toBe(kind);
+  });
 
-      expect(error.reason).toBe(`The "${name}" block is not supported yet.`);
-    },
-  );
+  it('passes the errors of an animation block on', () => {
+    const error = errorFrom(() => blockOf(fence('variables', 'a')));
+
+    expect(error.reason).toContain('A variable must be written name=value');
+  });
 });
