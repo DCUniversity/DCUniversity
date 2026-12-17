@@ -1,0 +1,1 @@
+Stands in for an image shared by the whole subject. The folder name "images" must be ignored.

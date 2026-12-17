@@ -11,15 +11,18 @@ import type {
   Subject,
   SubjectIndex,
 } from '../types/content';
+import { checkRootFolders, checkSubjectFolders } from './checkFolders.ts';
+import { checkSubjectIndex, checkUniqueIds } from './checkIndex.ts';
+import { ContentError } from './ContentError.ts';
 import { parseDeck } from './parseDeck.ts';
 
-// Reads and parses a JSON file. A missing or invalid file fails, naming the path.
+// Reads and parses a JSON file. A missing or invalid file fails with a ContentError, naming the path.
 export function readJson(path: string): unknown {
-  if (!existsSync(path)) throw new Error(`${path}: the file does not exist.`);
+  if (!existsSync(path)) throw new ContentError(path, 'The file does not exist.');
   try {
     return JSON.parse(readFileSync(path, 'utf8'));
   } catch {
-    throw new Error(`${path}: the file is not valid JSON.`);
+    throw new ContentError(path, 'The file is not valid JSON.');
   }
 }
 
@@ -29,7 +32,7 @@ export function loadDeck(contentRoot: string, groupPath: string, entry: DeckInde
   const relativePath = `${groupPath}/${entry.file}.md`;
   const path = join(contentRoot, relativePath);
   if (!existsSync(path)) {
-    throw new Error(`${relativePath}: the deck file listed in the index does not exist.`);
+    throw new ContentError(relativePath, 'The deck file listed in the index does not exist.');
   }
   const deck = parseDeck(readFileSync(path, 'utf8'), relativePath);
   return { ...entry, slides: deck.slides };
@@ -50,14 +53,21 @@ export function loadLevel(contentRoot: string, subjectPath: string, level: Level
 }
 
 // Every level of a subject, from the subject's own index.json.
+// The index and the subject's folders are checked first.
 export function loadSubject(contentRoot: string, folder: string): Subject {
   const index = readJson(join(contentRoot, folder, 'index.json')) as SubjectIndex;
+  checkSubjectIndex(index, `${folder}/index.json`);
+  checkSubjectFolders(contentRoot, folder, index);
   const levels = index.levels.map((level) => loadLevel(contentRoot, folder, level));
   return { folder, title: index.title, levels };
 }
 
 // The whole content tree: every subject listed in content/index.json.
+// Fails on a folder that is not a listed subject, and on an id used by two decks.
 export function loadContent(contentRoot: string): Content {
   const index = readJson(join(contentRoot, 'index.json')) as { subjects: string[] };
-  return { subjects: index.subjects.map((folder) => loadSubject(contentRoot, folder)) };
+  checkRootFolders(contentRoot, index.subjects);
+  const content = { subjects: index.subjects.map((folder) => loadSubject(contentRoot, folder)) };
+  checkUniqueIds(content);
+  return content;
 }

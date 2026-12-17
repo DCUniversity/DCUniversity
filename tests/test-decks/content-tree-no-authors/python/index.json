@@ -1,0 +1,10 @@
+{ "title": "Python", "levels": [
+  { "folder": "basic",
+    "title": "Básico",
+    "groups": [
+      { "folder": "variables",
+        "title": "Variáveis",
+        "decks": [
+          { "id": "t3st10",
+            "file": "types",
+            "title": "Tipos" } ] } ] } ] }

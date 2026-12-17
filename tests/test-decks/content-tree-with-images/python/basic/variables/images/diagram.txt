@@ -1,0 +1,1 @@
+Stands in for an image of one group. The folder name "images" must be ignored.

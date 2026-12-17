@@ -9,6 +9,7 @@ import {
   readJson,
 } from '../../src/compiler/loadContent';
 import type { SubjectIndex } from '../../src/types/content';
+import { contentErrorFrom } from '../helpers/contentErrors';
 import { testDeckPath as root } from '../helpers/testDecks';
 
 const first = <T,>(items: T[]) => items[0];
@@ -24,14 +25,18 @@ describe('readJson', () => {
     expect(readJson(`${tree}/index.json`)).toEqual({ subjects: ['python', 'math'] });
   });
 
-  it('fails, naming the file, when the file does not exist', () => {
-    expect(() => readJson(root('content-tree/nothing.json'))).toThrow(
-      /nothing\.json.*does not exist/,
-    );
+  it('fails with a ContentError, naming the file, when the file does not exist', () => {
+    const error = contentErrorFrom(() => readJson(root('content-tree/nothing.json')));
+
+    expect(error.file).toContain('nothing.json');
+    expect(error.reason).toBe('The file does not exist.');
   });
 
-  it('fails, naming the file, when the JSON is not valid', () => {
-    expect(() => readJson(root('invalid-json/bad.json'))).toThrow(/bad\.json.*not valid JSON/);
+  it('fails with a ContentError, naming the file, when the JSON is not valid', () => {
+    const error = contentErrorFrom(() => readJson(root('invalid-json/bad.json')));
+
+    expect(error.file).toContain('bad.json');
+    expect(error.reason).toBe('The file is not valid JSON.');
   });
 });
 
@@ -52,15 +57,16 @@ describe('loadDeck', () => {
     expect(deck.slides.map((slide) => slide.title)).toEqual(['Tipos', 'Fim da seção']);
   });
 
-  it('fails, naming the file, when the deck file is missing', () => {
+  it('fails with a ContentError, naming the file, when the deck file is missing', () => {
     const basicLevel = first(pythonIndex().levels);
     const variablesGroup = first(basicLevel.groups);
     const typesEntry = first(variablesGroup.decks);
     const missingEntry = { ...typesEntry, file: 'missing' };
 
-    expect(() => loadDeck(tree, 'python/basic/variables', missingEntry)).toThrow(
-      /python\/basic\/variables\/missing\.md.*does not exist/,
-    );
+    const error = contentErrorFrom(() => loadDeck(tree, 'python/basic/variables', missingEntry));
+
+    expect(error.file).toBe('python/basic/variables/missing.md');
+    expect(error.reason).toBe('The deck file listed in the index does not exist.');
   });
 });
 
@@ -173,8 +179,64 @@ describe('loadContent', () => {
   });
 
   it('fails, naming the file, when an indexed deck is missing', () => {
-    expect(() => loadContent(root('content-tree-missing-deck'))).toThrow(
-      /missing\.md.*does not exist/,
-    );
+    const error = contentErrorFrom(() => loadContent(root('content-tree-missing-deck')));
+
+    expect(error.file).toBe('python/basic/variables/missing.md');
+  });
+});
+
+// The index and folder checks, running inside loadContent. Each broken tree has one problem.
+describe('loadContent checks', () => {
+  const errorOfTree = (name: string) => contentErrorFrom(() => loadContent(root(name)));
+
+  it('rejects a deck with no id', () => {
+    const error = errorOfTree('content-tree-no-id');
+
+    expect(error.file).toBe('python/index.json');
+    expect(error.reason).toContain('The deck "types" has no id');
+  });
+
+  it('rejects a deck with no authors', () => {
+    const error = errorOfTree('content-tree-no-authors');
+
+    expect(error.file).toBe('python/index.json');
+    expect(error.reason).toContain('The deck "types" has no authors');
+  });
+
+  it('rejects an id used by two decks', () => {
+    const error = errorOfTree('content-tree-duplicate-id');
+
+    expect(error.reason).toContain('The id "t3st20" is used by two decks');
+    expect(error.reason).toContain('python/basic/variables/types and python/basic/loops/for');
+  });
+
+  it('rejects a deck file that the index does not list', () => {
+    const error = errorOfTree('content-tree-unlisted-deck');
+
+    expect(error.file).toBe('python/basic/variables/extra.md');
+  });
+
+  it('rejects a group folder that the index does not list', () => {
+    const error = errorOfTree('content-tree-unlisted-folder');
+
+    expect(error.file).toBe('python/basic/loops');
+  });
+
+  it('rejects a subject folder that content/index.json does not list', () => {
+    const error = errorOfTree('content-tree-unlisted-subject');
+
+    expect(error.file).toBe('math');
+  });
+
+  it('loads a tree with images folders, ignoring them', () => {
+    const content = loadContent(root('content-tree-with-images'));
+
+    const subject = first(content.subjects);
+    const deck = first(first(first(subject.levels).groups).decks);
+    expect(deck.id).toBe('t3st50');
+  });
+
+  it('still loads the valid tree', () => {
+    expect(() => loadContent(tree)).not.toThrow();
   });
 });

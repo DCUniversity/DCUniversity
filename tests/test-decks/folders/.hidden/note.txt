@@ -1,0 +1,1 @@
+A hidden folder (name starts with a dot). It must be skipped.

@@ -1,9 +1,16 @@
 // @vitest-environment node
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { loadContent } from '../../src/compiler/loadContent';
+import { checkRootFolders, checkSubjectFolders } from '../../src/compiler/checkFolders';
+import { loadContent, readJson } from '../../src/compiler/loadContent';
+import type { SubjectIndex } from '../../src/types/content';
 
 const contentRoot = fileURLToPath(new URL('../../content', import.meta.url));
+
+const allDecks = () =>
+  loadContent(contentRoot).subjects.flatMap((subject) =>
+    subject.levels.flatMap((level) => level.groups.flatMap((group) => group.decks)),
+  );
 
 // Every real deck and index file in /content. More checks join this file in step 3.
 describe('the real content', () => {
@@ -21,12 +28,35 @@ describe('the real content', () => {
   });
 
   it('gives every deck at least one slide', () => {
-    const content = loadContent(contentRoot);
+    const decks = allDecks();
 
-    const decks = content.subjects.flatMap((subject) =>
-      subject.levels.flatMap((level) => level.groups.flatMap((group) => group.decks)),
-    );
     expect(decks.length).toBeGreaterThan(0);
     for (const deck of decks) expect(deck.slides.length).toBeGreaterThan(0);
+  });
+
+  it('gives every deck an id and authors', () => {
+    const decks = allDecks();
+
+    expect(decks.length).toBeGreaterThan(0);
+    for (const deck of decks) {
+      expect(deck.id.trim(), `the deck "${deck.file}" has no id`).not.toBe('');
+      expect(deck.authors.trim(), `the deck "${deck.file}" has no authors`).not.toBe('');
+    }
+  });
+
+  it('has no two decks with the same id', () => {
+    const ids = allDecks().map((deck) => deck.id);
+
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('has no folder or deck file that the indexes do not list', () => {
+    const main = readJson(`${contentRoot}/index.json`) as { subjects: string[] };
+
+    expect(() => checkRootFolders(contentRoot, main.subjects)).not.toThrow();
+    for (const folder of main.subjects) {
+      const index = readJson(`${contentRoot}/${folder}/index.json`) as SubjectIndex;
+      expect(() => checkSubjectFolders(contentRoot, folder, index)).not.toThrow();
+    }
   });
 });

@@ -38,4 +38,14 @@ content/python/index.json
 "authors" is required and shown on the deck's cover. "subtitle" is optional. Tests must fail when a deck has no authors.
 Tests must fail when an index and the folders or files do not match.
 
+## Errors in the index (Status: draft)
+A problem in an index file or in the folders (missing file, invalid JSON, missing or duplicate id, no authors, index and folders that do not match) throws a ContentError: it has a file and a reason, no line or column. A problem inside a deck's Markdown stays a DeckError (file, line, column, reason). Chosen by the user over plain errors and over a DeckError with a made-up position.
+
+The checks run when the content is loaded, so they stop `npm run dev` and `npm run build`, and the content test fails too:
+- A deck with a missing or blank id, or missing or blank authors, is an error. It names the index file and the deck.
+- Two decks with the same id, anywhere in the content, are an error. It names both decks and the index of the second.
+- A folder or .md file that the indexes do not list is an error, at every level: a folder of content/ that is not a subject, a folder of a subject that is not a level, a folder of a level that is not a group, a .md file of a group that is not a deck, and any folder inside a group. The error names the path.
+- The folders named "images" are skipped in a subject and in a group (see the two image places above). Folders whose name starts with a dot are skipped everywhere. Files other than .md are skipped.
+- A listed folder or deck file that does not exist is an error too (the deck file case already existed).
+
 Each deck has a permanent "id" in its index entry: short and random (e.g. "k7f3qa"). It never changes when the deck is renamed or moved, and is never reused. Tests must fail on missing or duplicate ids.
