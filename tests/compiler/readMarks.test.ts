@@ -4,7 +4,6 @@ import { isMarkLine, readDictMarks, readListMarks } from '../../src/compiler/rea
 import { readPythonValue } from '../../src/compiler/readValue';
 import type { PyValue } from '../../src/types/slide';
 import { errorFrom, position } from '../helpers/markdown';
-import { text } from '../helpers/values';
 
 const line = (content: string) => ({ text: content, line: 11 });
 const listItems = (source: string): PyValue[] => {
@@ -142,9 +141,33 @@ describe('readListMarks', () => {
   });
 
   it('rejects a minus sign with no number after it', () => {
-    expect(errorFrom(() => marks('mark=[-]')).reason).toBe(
+    const error = errorFrom(() => marks('mark=[-]'));
+
+    expect(error.reason).toBe('"-" is not a valid number.');
+    expect(position(error)).toEqual([11, 7]);
+  });
+
+  it('rejects an index that is a decimal number or a boolean, at the index', () => {
+    const decimal = errorFrom(() => marks('mark=[1.5]'));
+    const boolean = errorFrom(() => marks('mark=[True]'));
+
+    expect(decimal.reason).toBe('A list index must be a whole number, like [1] or [0:2].');
+    expect(position(decimal)).toEqual([11, 7]);
+    expect(boolean.reason).toBe('A list index must be a whole number, like [1] or [0:2].');
+  });
+
+  it('rejects a slice bound that is not a whole number', () => {
+    expect(errorFrom(() => marks("mark=['a':2]")).reason).toBe(
       'A list index must be a whole number, like [1] or [0:2].',
     );
+    expect(errorFrom(() => marks('mark=[0:1.5]')).reason).toBe(
+      'A list index must be a whole number, like [1] or [0:2].',
+    );
+  });
+
+  it('reads hexadecimal and underscore indexes as the numbers they are', () => {
+    expect(marks('mark=[0x1]')).toEqual([{ path: [1] }]);
+    expect(marks('mark=[1_0]', '[0,1,2,3,4,5,6,7,8,9,10]')).toEqual([{ path: [10] }]);
   });
 
   it('rejects a mark that is never closed', () => {
@@ -186,10 +209,63 @@ describe('readListMarks', () => {
     expect(reversed.reason).toBe('The slice [2:1] marks no items. Its start must be smaller than its end.');
   });
 
-  it('rejects an index into an item that is not a list or a tuple', () => {
-    const error = errorFrom(() => marks('mark=[0][1]', '[5, 6]'));
+  it('rejects an index into an item that has nothing inside to mark', () => {
+    const scalar = errorFrom(() => marks('mark=[0][1]', '[5, 6]'));
+    const set = errorFrom(() => marks('mark=[0][0]', '[{1, 2}]'));
 
-    expect(error.reason).toBe('The item 5 is not a list or a tuple, so nothing inside it can be marked.');
+    expect(scalar.reason).toBe(
+      'The item 5 is not a list, a tuple or a dictionary, so nothing inside it can be marked.',
+    );
+    expect(set.reason).toBe(
+      'The item {1, 2} is not a list, a tuple or a dictionary, so nothing inside it can be marked.',
+    );
+  });
+
+  describe('through dictionaries', () => {
+    const records = "[{'nome': 'Ana', 'idade': 20}, {'nome': 'Bia', 'idade': 21}]";
+
+    it('marks a key of a dictionary inside the list, as the position of its row', () => {
+      expect(marks("mark=[0]['nome']", records)).toEqual([{ path: [0, 0] }]);
+      expect(marks("mark=[1]['idade']", records)).toEqual([{ path: [1, 1] }]);
+    });
+
+    it('marks a whole dictionary item, and a negative index before a key', () => {
+      expect(marks('mark=[1]', records)).toEqual([{ path: [1] }]);
+      expect(marks("mark=[-1]['idade']", records)).toEqual([{ path: [1, 1] }]);
+    });
+
+    it('finds a key written differently, such as with the other quote or a number', () => {
+      expect(marks('mark=[0]["nome"]', records)).toEqual([{ path: [0, 0] }]);
+      expect(marks('mark=[0][-1]', "[{-1: 'a'}]")).toEqual([{ path: [0, 0] }]);
+      expect(marks('mark=[0][2]', "[{1: 'a', 2: 'b'}]")).toEqual([{ path: [0, 1] }]);
+    });
+
+    it('goes on inside the value of a key', () => {
+      expect(marks("mark=[0]['notas'][1]", "[{'notas': [8, 9]}]")).toEqual([{ path: [0, 0, 1] }]);
+      expect(marks("mark=[0]['notas'][0:2]", "[{'notas': [8, 9]}]")).toEqual([
+        { path: [0, 0], slice: { from: 0, to: 2 } },
+      ]);
+    });
+
+    it('rejects a key the dictionary does not have, at the mark', () => {
+      const error = errorFrom(() => marks("mark=[0]['x']", records));
+
+      expect(error.reason).toBe("The mark 'x' is not a key of the dictionary.");
+      expect(position(error)).toEqual([11, 6]);
+    });
+
+    it('rejects a slice of a dictionary', () => {
+      const error = errorFrom(() => marks('mark=[0][0:1]', records));
+
+      expect(error.reason).toBe("A dictionary has no slices. Mark a key, like ['ana'].");
+      expect(position(error)).toEqual([11, 10]);
+    });
+
+    it('rejects empty brackets on a dictionary', () => {
+      expect(errorFrom(() => marks('mark=[0][]', records)).reason).toBe(
+        "A key is needed between the brackets, like ['ana'].",
+      );
+    });
   });
 
   it('rejects an index outside a nested list', () => {
@@ -219,18 +295,59 @@ describe('readListMarks', () => {
 });
 
 describe('readDictMarks', () => {
-  it('reads one key and several keys, as the values written', () => {
-    expect(keys("mark=['ana']")).toEqual([text("'ana'", 'ana')]);
-    expect(keys("mark=['ana']; ['bia']")).toEqual([text("'ana'", 'ana'), text("'bia'", 'bia')]);
+  it('marks a key as the position of its row, one or several', () => {
+    expect(keys("mark=['ana']")).toEqual([{ path: [0] }]);
+    expect(keys("mark=['ana']; ['bia']")).toEqual([{ path: [0] }, { path: [1] }]);
   });
 
   it('finds a key written with the other quote, and a number key', () => {
-    expect(keys('mark=["ana"]')[0].kind).toBe('str');
-    expect(keys('mark=[1]')[0].kind).toBe('int');
+    expect(keys('mark=["bia"]')).toEqual([{ path: [1] }]);
+    expect(keys('mark=[1]')).toEqual([{ path: [2] }]);
   });
 
-  it('reads a tuple key', () => {
-    expect(keys('mark=[(1, 2)]', '{(1, 2): 3}')[0].kind).toBe('tuple');
+  it('reads a tuple key, and a negative number key as a key, not as a position', () => {
+    expect(keys('mark=[(1, 2)]', '{(1, 2): 3}')).toEqual([{ path: [0] }]);
+    expect(keys('mark=[-1]', "{'a': 1, -1: 2}")).toEqual([{ path: [1] }]);
+  });
+
+  it('goes inside the value of a key, with an index or a slice', () => {
+    const scores = "{'ana': [8, 9, 7], 'bia': [6]}";
+
+    expect(keys("mark=['ana'][1]", scores)).toEqual([{ path: [0, 1] }]);
+    expect(keys("mark=['ana'][-1]; ['bia'][0]", scores)).toEqual([{ path: [0, 2] }, { path: [1, 0] }]);
+    expect(keys("mark=['ana'][0:2]", scores)).toEqual([{ path: [0], slice: { from: 0, to: 2 } }]);
+  });
+
+  it('goes inside a dictionary that is the value of a key', () => {
+    expect(keys("mark=['ana']['nota']", "{'ana': {'nota': 8}}")).toEqual([{ path: [0, 0] }]);
+  });
+
+  it('rejects an index outside the list that is the value of a key, with the list message', () => {
+    const error = errorFrom(() => keys("mark=['bia'][3]", "{'bia': [6]}"));
+
+    expect(error.reason).toBe(
+      "The mark ['bia'][3] is outside the list. The list has 1 item (index 0, or -1).",
+    );
+  });
+
+  it('rejects going inside a value that has nothing inside to mark', () => {
+    const error = errorFrom(() => keys("mark=['ana'][0]", "{'ana': 8}"));
+
+    expect(error.reason).toBe(
+      'The item 8 is not a list, a tuple or a dictionary, so nothing inside it can be marked.',
+    );
+  });
+
+  it('rejects a slice of the dictionary itself', () => {
+    expect(errorFrom(() => keys('mark=[0:1]')).reason).toBe(
+      "A dictionary has no slices. Mark a key, like ['ana'].",
+    );
+  });
+
+  it('rejects empty brackets, asking for a key', () => {
+    expect(errorFrom(() => keys('mark=[]')).reason).toBe(
+      "A key is needed between the brackets, like ['ana'].",
+    );
   });
 
   it('rejects a key that the dictionary does not have, at its bracket', () => {

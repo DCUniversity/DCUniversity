@@ -55,9 +55,10 @@ export interface CodeStep {
   variables: Variable[];
 }
 
-// A marked part of a list diagram: path is the indexes to follow into nested lists, and slice
-// (from, up to but not including to) is the last part when a range is marked instead of one item.
-export interface ListMark {
+// A marked part of a list or dictionary diagram. path is the positions to follow, one per level:
+// the place of an item in a list or tuple, or the place of a key's row in a dictionary. slice
+// (from, up to but not including to) is the last part when a range of a list is marked.
+export interface Mark {
   path: number[];
   slice?: { from: number; to: number };
 }
@@ -68,12 +69,12 @@ export interface VariablesStep {
 export interface ListStep {
   name: string;
   items: PyValue[];
-  marks: ListMark[];
+  marks: Mark[];
 }
 export interface DictStep {
   name: string;
   entries: { key: PyValue; value: PyValue }[];
-  marks: PyValue[];
+  marks: Mark[];
 }
 export interface StackFrame {
   name: string;

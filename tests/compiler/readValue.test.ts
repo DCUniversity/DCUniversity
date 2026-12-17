@@ -69,6 +69,13 @@ describe('readPythonValue: numbers', () => {
     },
   );
 
+  it('names a lone sign or dot in the error', () => {
+    expect(failure('-').reason).toBe('"-" is not a valid number.');
+    expect(failure('+').reason).toBe('"+" is not a valid number.');
+    expect(failure('.').reason).toBe('"." is not a valid number.');
+    expect(failure('-x').reason).toBe('"-x" is not a valid number.');
+  });
+
   it('says a number with leading zeros is not valid, at the number', () => {
     const error = failure('[1, 007]');
 

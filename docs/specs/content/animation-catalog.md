@@ -22,7 +22,8 @@ A value is read by our own small reader, so every error can name the exact colum
 - Tuple: `()`, `(1, 2)`, `(1,)`. One item needs the comma: `(1)` is an error because Python only groups it (kept on purpose, so a lesson about tuples does not hide this mistake).
 - List: `[]`, `[1, 'a']`. Dictionary: `{}`, `{'a': 1}`. Set: `{1, 2}` (`{}` is an empty dictionary, as in Python). A final comma is allowed in all of them. Spaces are free.
 - A dictionary key or a set item cannot be a list, a dictionary or a set (also not a tuple that holds one). A repeated key or set item is an error (Python would merge a repeated set item; here it is an error because it is almost always a mistake in a lesson).
-- Every block accepts every value above, nested without limit (a list of dictionaries, a dictionary of lists, sets inside tuples and so on). How a dictionary or a set is drawn inside a list cell, or a dictionary inside a dictionary, is decided in the design specs when the animations are drawn (step 5). A mark can go inside lists and tuples only, not into a dictionary or a set item.
+- Every block accepts every value above, nested. The variables block, the stack frames and the code steps have no limit on depth. The list diagram and the dictionary diagram have one: a structure that holds a dictionary can have two levels at most (a list of dictionaries, a dictionary of lists, a dictionary of dictionaries), and a deeper one is an error that says how many levels it has. Lists and tuples with no dictionary have no limit, so a 3x3 matrix (`[[1, 2, 3], [4, 5, 6], [7, 8, 9]]`) or a cube works. The keys of a dictionary do not count as a level. How a dictionary or a set looks inside a list cell is decided in the design specs when the animations are drawn (step 5). (Status: draft, chosen by the user)
+- A mark can go through lists, tuples and dictionaries, one pair of brackets per level: a number is a position in a list or tuple, a key is a key of a dictionary (`mark=[0]['nome']`, `mark=['ana'][1]`). In the data, a mark is the positions it went through (for a dictionary, the position of the key's row). A set item or a plain value has nothing inside to mark. A dictionary has no slices.
 - Any other word, an expression (`1 + 2`) or a call (`len(x)`) is an error that says what is allowed.
 - A variable name is a valid Python name (letters including accents, numbers and `_`, not starting with a number). A name used twice in one step (or one frame) is an error. The same rule applies to the variables of code steps.
 - Marks (`mark=`) follow Python indexes: negative numbers count from the end (`[-1]` is the last item, `[-2:]` the last two). A slice `[a:b]` marks from a up to but not including b, either side may be left out (`[:2]`, `[1:]`), and it must hold at least one item. Unlike Python, a mark that goes outside the list is an error instead of being trimmed. A slice must be the last part of a mark. A `;` must be followed by a mark.
@@ -45,7 +46,7 @@ b='oi'
 ## List diagram (list)
 A row of cells with their indexes. A step is a line name=[...] with the list name and the full list, optionally followed by a mark= line. A list cannot be named mark.
 
-mark= holds one or more index expressions written as in Python ([1], [-1], [0:2] for a slice, [0][1] for a nested list), separated by ; (e.g. mark=[0]; [2]).
+mark= holds one or more index expressions written as in Python ([1], [-1], [0:2] for a slice, [0][1] for a nested list, [0]['nome'] for a key of a dictionary inside the list), separated by ; (e.g. mark=[0]; [2]).
 
 Items: any value (numbers, text, True, False, None, tuples, lists, dictionaries, sets). Lists and tuples are drawn as cells inside cells. A mark outside the list is an error.
 
@@ -66,7 +67,7 @@ mark=[0][1]
 ```
 
 ## Dictionary (dict)
-A two-column table, one row per key. A step is a line name={...} with the dictionary name and its full contents, optionally followed by a mark= line with keys, separated by ; (e.g. mark=['ana']; ['bia']). A dictionary cannot be named mark.
+A two-column table, one row per key. A step is a line name={...} with the dictionary name and its full contents, optionally followed by a mark= line with keys, separated by ; (e.g. mark=['ana']; ['bia']). A key may be followed by more brackets that go inside its value (mark=['ana'][1] is the second item of the list that is the value of 'ana'). A dictionary cannot be named mark.
 
 Keys: any value that Python can use as a key (numbers, text, True, False, None and tuples). Values: any value, including lists, dictionaries and sets. A repeated key or a mark on a missing key is an error.
 

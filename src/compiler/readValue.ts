@@ -72,7 +72,9 @@ export class ValueReader {
     NUMBER.lastIndex = start;
     const match = NUMBER.exec(this.text);
     const end = match === null ? start : start + match[0].length;
-    const rest = /^[\w.]*/.exec(this.text.slice(end))?.[0] ?? '';
+    // What follows the number and is glued to it (12abc, 1.2.3), or the whole word when no number was found.
+    const glued = match === null ? /^[+-]?[\w.]*/ : /^[\w.]*/;
+    const rest = glued.exec(this.text.slice(end))?.[0] ?? '';
     const source = match?.[0] ?? '';
     const digits = source.replace(/_/g, '');
     const otherBase = OTHER_BASE.test(source);

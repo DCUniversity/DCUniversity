@@ -1,6 +1,7 @@
 import type { Code } from 'mdast';
-import type { Block, DictStep, ListStep, StackFrame, StackStep } from '../types/slide';
+import type { Block, DictStep, ListStep, PyValue, StackFrame, StackStep } from '../types/slide';
 import { DeckError } from './DeckError.ts';
+import { hasDictionary, levels } from './nesting.ts';
 import { errorAt } from './nodeHelpers.ts';
 import { isMarkLine, readDictMarks, readListMarks } from './readMarks.ts';
 import { readVariableLine, readVariableLines } from './readVariableLine.ts';
@@ -38,6 +39,15 @@ function splitMarkLine(
   return { first, mark: second };
 }
 
+// A structure that holds a dictionary can have two levels at most (the dictionary drawn inside a
+// cell, or a value drawn inside a row, has no room for more). Lists and tuples alone have no limit.
+function checkLevels(value: PyValue, line: FileLine, file: string, rule: string): void {
+  const count = levels(value);
+  if (hasDictionary(value) && count > 2) {
+    throw new DeckError(file, line.line, 1, `${rule} This one has ${count} levels.`);
+  }
+}
+
 function readListStep(lines: FileLine[], file: string): ListStep {
   const { first, mark } = splitMarkLine(lines, file, 'list');
   if (isMarkLine(first)) {
@@ -52,6 +62,12 @@ function readListStep(lines: FileLine[], file: string): ListStep {
   if (value.kind !== 'list') {
     throw new DeckError(file, first.line, 1, 'A list step needs a list: name=[...].');
   }
+  checkLevels(
+    value,
+    first,
+    file,
+    'A list diagram that holds a dictionary can have two levels at most, like a list of dictionaries.',
+  );
   const marks = mark === undefined ? [] : readListMarks(mark, file, value.items);
   return { name, items: value.items, marks };
 }
@@ -76,6 +92,12 @@ function readDictStep(lines: FileLine[], file: string): DictStep {
   if (value.kind !== 'dict') {
     throw new DeckError(file, first.line, 1, 'A dictionary step needs a dictionary: name={...}.');
   }
+  checkLevels(
+    value,
+    first,
+    file,
+    'A dictionary diagram can have two levels at most, like a dictionary of lists or of dictionaries.',
+  );
   const marks = mark === undefined ? [] : readDictMarks(mark, file, value.entries);
   return { name, entries: value.entries, marks };
 }

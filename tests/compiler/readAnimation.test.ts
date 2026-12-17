@@ -137,18 +137,47 @@ describe('readListAnimation', () => {
     expect(tuple.reason).toBe('A list step needs a list: name=[...].');
   });
 
-  it('accepts dictionaries and sets as items, also deep inside', () => {
-    const block = list("a=[{'x': 1}, {2}, [{}], ([{3}],)]");
+  it('accepts dictionaries and sets as items', () => {
+    const block = list("a=[{'x': 1}, {2}, [3], (4,)]");
 
     expect(block.steps[0].items.map((item) => item.kind)).toEqual(['dict', 'set', 'list', 'tuple']);
   });
 
-  it('rejects a mark that goes inside a dictionary item, which has no indexes', () => {
-    const error = errorFrom(() => list("a=[{'x': 1}]\nmark=[0][0]"));
+  it('reads a 3x3 matrix, and marks one cell or one row of it', () => {
+    const block = list('m=[[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nmark=[1][2]; [2]');
+
+    expect(block.steps[0].items).toHaveLength(3);
+    expect(block.steps[0].marks).toEqual([{ path: [1, 2] }, { path: [2] }]);
+  });
+
+  it('reads lists of lists of lists, with no limit when there is no dictionary', () => {
+    const block = list('c=[[[1, 2], [3, 4]], [[5, 6], [[7]], [8]]]\nmark=[1][1][0][0]');
+
+    expect(block.steps[0].marks).toEqual([{ path: [1, 1, 0, 0] }]);
+  });
+
+  it('marks a key of a dictionary inside the list', () => {
+    const block = list("a=[{'nome': 'Ana', 'idade': 20}]\nmark=[0]['idade']");
+
+    expect(block.steps[0].marks).toEqual([{ path: [0, 1] }]);
+  });
+
+  it('rejects a mark that goes inside a set item, which has no positions', () => {
+    const error = errorFrom(() => list('a=[{1, 2}]\nmark=[0][0]'));
 
     expect(error.reason).toBe(
-      "The item {'x': 1} is not a list or a tuple, so nothing inside it can be marked.",
+      'The item {1, 2} is not a list, a tuple or a dictionary, so nothing inside it can be marked.',
     );
+  });
+
+  it('rejects more than two levels when a dictionary is inside, at the line', () => {
+    const tooDeep = errorFrom(() => list("a=[1]\n\na=[{'notas': [8, 9]}]"));
+
+    expect(tooDeep.reason).toBe(
+      'A list diagram that holds a dictionary can have two levels at most, like a list of dictionaries. This one has 3 levels.',
+    );
+    expect(position(tooDeep)).toEqual([4, 1]);
+    expect(errorFrom(() => list("a=[[{'x': 1}]]")).reason).toContain('has 3 levels');
   });
 
   it('accepts complex numbers, bytes and joined text as items', () => {
@@ -202,7 +231,29 @@ describe('readDictAnimation', () => {
   it('reads the marks of a step', () => {
     const block = dict("n={'ana': 8, 'bia': 9}\nmark=['bia']");
 
-    expect(block.steps[0].marks).toEqual([text("'bia'", 'bia')]);
+    expect(block.steps[0].marks).toEqual([{ path: [1] }]);
+  });
+
+  it('marks inside the list that is the value of a key', () => {
+    const block = dict("n={'ana': [8, 9]}\nmark=['ana'][1]");
+
+    expect(block.steps[0].marks).toEqual([{ path: [0, 1] }]);
+  });
+
+  it('marks inside a dictionary that is the value of a key', () => {
+    const block = dict("n={'ana': {'p1': 8, 'p2': 9}}\nmark=['ana']['p2']");
+
+    expect(block.steps[0].marks).toEqual([{ path: [0, 1] }]);
+  });
+
+  it('rejects more than two levels, at the line', () => {
+    const error = errorFrom(() => dict("a={}\n\na={'ana': {'notas': {'p1': 8}}}"));
+
+    expect(error.reason).toBe(
+      'A dictionary diagram can have two levels at most, like a dictionary of lists or of dictionaries. This one has 3 levels.',
+    );
+    expect(position(error)).toEqual([4, 1]);
+    expect(errorFrom(() => dict("a={'ana': [{'x': 1}]}")).reason).toContain('has 3 levels');
   });
 
   it('accepts lists and tuples as values, and tuples as keys', () => {
@@ -231,7 +282,7 @@ describe('readDictAnimation', () => {
   });
 
   it('accepts a dictionary, a set or an f-string as a value, also inside a list', () => {
-    const block = dict("a={'x': {'y': 1}, 'z': [{2}, {}], 'w': {3}, 'f': f'{n}'}");
+    const block = dict("a={'x': {'y': 1}, 'z': [2, 3], 'w': {3}, 'f': f'{n}'}");
 
     expect(block.steps[0].entries.map((entry) => entry.value.kind)).toEqual([
       'dict',

@@ -1,9 +1,12 @@
-import type { ListMark, PyValue } from '../types/slide';
+import type { Mark, PyValue } from '../types/slide';
 import { DeckError } from './DeckError.ts';
-import { keyOf, PyValueError, toDeckError, ValueReader } from './readValue.ts';
+import { keyOf, PyValueError, ValueReader } from './readValue.ts';
 import type { FileLine } from './stepLines.ts';
 
 const INDEX_HELP = 'A list index must be a whole number, like [1] or [0:2].';
+const KEY_HELP = "A key is needed between the brackets, like ['ana'].";
+
+type Fail = (reason: string, offset: number) => DeckError;
 
 // True when the line is a mark= line.
 export function isMarkLine(entry: FileLine): boolean {
@@ -23,29 +26,123 @@ function countText(count: number): string {
   return `The list has ${count} items (indexes 0 to ${count - 1}, or -${count} to -1).`;
 }
 
-// One part between brackets of a list mark: an index, or a slice (to is open when it is left out).
-type Part = { index: number } | { from: number; to?: number };
+// One part between brackets of a mark: a key or an index (empty when the brackets are empty), or a
+// slice (either side may be left out). at is where the part starts, for errors.
+type Part =
+  | { slice: false; at: number; key?: PyValue }
+  | { slice: true; at: number; from?: PyValue; to?: PyValue };
 
-// Reads the marks of a mark= line one by one, separated by ;. readMark reads one mark starting at
-// its [ and returns where it ends.
-function readEachMark<T>(
-  entry: FileLine,
-  file: string,
-  noMark: string,
-  readMark: (rest: string, start: number, fail: (reason: string, offset: number) => DeckError) => [T, number],
-): T[] {
+// One [key], [index], [] or [from:to], starting at the [. Returns the part and where it ends.
+function readPart(rest: string, start: number, fail: Fail): [Part, number] {
+  const reader = new ValueReader(rest, start + 1);
+  try {
+    reader.skipSpaces();
+    const at = reader.pos;
+    let part: Part = { slice: false, at };
+    if (reader.peek() !== ']') {
+      const first = reader.peek() === ':' ? undefined : reader.readValue();
+      if (reader.peek() === ':') {
+        reader.pos++;
+        part = { slice: true, at, from: first, to: reader.peek() === ']' ? undefined : reader.readValue() };
+      } else {
+        part = { slice: false, at, key: first };
+      }
+    }
+    if (reader.peek() === undefined) reader.fail('The closing ] is missing.');
+    if (reader.peek() !== ']') reader.fail('Expected ] here.');
+    return [part, reader.pos + 1];
+  } catch (error) {
+    if (error instanceof PyValueError) throw fail(error.reason, error.offset);
+    throw error;
+  }
+}
+
+// The whole number that a list index or slice bound holds, or an error at the part.
+function wholeNumber(value: PyValue, part: Part, fail: Fail): number {
+  if (value.kind !== 'int') throw fail(INDEX_HELP, part.at);
+  return Number(value.value);
+}
+
+// Follows the parts of one mark through the value, one container at a time, and returns the
+// positions it went through (the place of an item in a list or tuple, the place of a key's row in
+// a dictionary), and the slice when the mark ends with one.
+function resolveMark(parts: Part[], top: PyValue, source: string, start: number, fail: Fail): Mark {
+  if (parts.slice(0, -1).some((part) => part.slice)) {
+    throw fail('A slice must be the last part of a mark.', start);
+  }
+  const path: number[] = [];
+  let current = top;
+  for (const part of parts) {
+    if (current.kind === 'list' || current.kind === 'tuple') {
+      const items = current.items;
+      const outside = () =>
+        fail(`The mark ${source} is outside the list. ${countText(items.length)}`, start);
+      // A negative number counts from the end, as in Python. undefined means before the first item.
+      const real = (number: number, allowEnd: boolean): number | undefined => {
+        const at = number < 0 ? number + items.length : number;
+        return at < 0 || at > (allowEnd ? items.length : items.length - 1) ? undefined : at;
+      };
+      if (part.slice) {
+        const from = part.from === undefined ? 0 : real(wholeNumber(part.from, part, fail), true);
+        const to = part.to === undefined ? items.length : real(wholeNumber(part.to, part, fail), true);
+        if (from === undefined || to === undefined) throw outside();
+        if (from >= to) {
+          throw fail(
+            `The slice ${source} marks no items. Its start must be smaller than its end.`,
+            start,
+          );
+        }
+        return { path, slice: { from, to } };
+      }
+      if (part.key === undefined) throw fail(INDEX_HELP, part.at);
+      const index = real(wholeNumber(part.key, part, fail), false);
+      if (index === undefined) throw outside();
+      path.push(index);
+      current = items[index];
+    } else if (current.kind === 'dict') {
+      if (part.slice) throw fail("A dictionary has no slices. Mark a key, like ['ana'].", part.at);
+      if (part.key === undefined) throw fail(KEY_HELP, part.at);
+      const wanted = keyOf(part.key);
+      const row = current.entries.findIndex((entry) => keyOf(entry.key) === wanted);
+      if (row < 0) throw fail(`The mark ${part.key.source} is not a key of the dictionary.`, start);
+      path.push(row);
+      current = current.entries[row].value;
+    } else {
+      throw fail(
+        `The item ${current.source} is not a list, a tuple or a dictionary, so nothing inside it can be marked.`,
+        start,
+      );
+    }
+  }
+  return { path };
+}
+
+// The marks of a mark= line one by one, separated by ;. top is the list or dictionary of the step.
+function readMarks(entry: FileLine, file: string, top: PyValue): Mark[] {
   const { rest, column } = afterEquals(entry);
-  const fail = (reason: string, offset: number) =>
-    new DeckError(file, entry.line, column + offset, reason);
+  const fail: Fail = (reason, offset) => new DeckError(file, entry.line, column + offset, reason);
   const spaces = (from: number) => from + (/^[ \t]*/.exec(rest.slice(from))?.[0].length ?? 0);
+  const example = top.kind === 'dict' ? "['ana']" : '[1]';
+  const what = top.kind === 'dict' ? 'key' : 'index';
 
-  const marks: T[] = [];
+  const marks: Mark[] = [];
   let pos = spaces(0);
-  if (pos >= rest.length) throw fail(noMark, 0);
+  if (pos >= rest.length) {
+    throw fail(`mark= needs at least one ${what} between brackets, like mark=${example}.`, 0);
+  }
   for (;;) {
-    const [mark, end] = readMark(rest, pos, fail);
-    marks.push(mark);
-    pos = spaces(end);
+    if (rest[pos] !== '[') {
+      throw fail(`A mark is written between brackets, like mark=${example}.`, pos);
+    }
+    const markStart = pos;
+    const parts: Part[] = [];
+    while (rest[pos] === '[') {
+      const [part, end] = readPart(rest, pos, fail);
+      parts.push(part);
+      pos = end;
+    }
+    marks.push(resolveMark(parts, top, rest.slice(markStart, pos), markStart, fail));
+    pos = spaces(pos);
     if (pos >= rest.length) return marks;
     if (rest[pos] !== ';') throw fail('Expected ; between marks.', pos);
     pos = spaces(pos + 1);
@@ -54,149 +151,18 @@ function readEachMark<T>(
 }
 
 // A mark= line of a list diagram: one or more index expressions such as [1], [0:2] or [0][1],
-// separated by ;. items is the list that the marks point into.
-export function readListMarks(entry: FileLine, file: string, items: PyValue[]): ListMark[] {
-  return readEachMark(
-    entry,
-    file,
-    'mark= needs at least one index between brackets, like mark=[1].',
-    (rest, start, fail) => {
-      if (rest[start] !== '[') {
-        throw fail('A mark is written between brackets, like mark=[1].', start);
-      }
-      const parts: Part[] = [];
-      let pos = start;
-      while (rest[pos] === '[') {
-        const [part, end] = readPart(rest, pos, fail);
-        parts.push(part);
-        pos = end;
-      }
-      return [resolveMark(parts, items, rest.slice(start, pos), start, fail), pos];
-    },
-  );
+// separated by ;. items is the list that the marks point into. A mark may go inside lists, tuples
+// and dictionaries.
+export function readListMarks(entry: FileLine, file: string, items: PyValue[]): Mark[] {
+  return readMarks(entry, file, { kind: 'list', source: '', items });
 }
 
-// One [index] or [from:to], starting at the [.
-function readPart(
-  rest: string,
-  start: number,
-  fail: (reason: string, offset: number) => DeckError,
-): [Part, number] {
-  let pos = start + 1;
-  const skip = () => {
-    while (rest[pos] === ' ' || rest[pos] === '\t') pos++;
-  };
-  const number = (): number | undefined => {
-    skip();
-    const digits = /^-?\d+/.exec(rest.slice(pos))?.[0];
-    if (digits === undefined) return undefined;
-    pos += digits.length;
-    return Number(digits);
-  };
-  const close = () => {
-    skip();
-    if (pos >= rest.length) throw fail('The closing ] is missing.', pos);
-    if (rest[pos] !== ']') throw fail(INDEX_HELP, pos);
-    pos++;
-  };
-
-  const from = number();
-  skip();
-  if (rest[pos] === ':') {
-    pos++;
-    const to = number();
-    close();
-    return [{ from: from ?? 0, to }, pos];
-  }
-  if (from === undefined) throw fail(INDEX_HELP, pos);
-  close();
-  return [{ index: from }, pos];
-}
-
-// Checks the parts of one mark against the list and turns them into a ListMark.
-function resolveMark(
-  parts: Part[],
-  items: PyValue[],
-  source: string,
-  start: number,
-  fail: (reason: string, offset: number) => DeckError,
-): ListMark {
-  if (parts.slice(0, -1).some((part) => 'from' in part)) {
-    throw fail('A slice must be the last part of a mark.', start);
-  }
-  const path: number[] = [];
-  let current = items;
-  const outside = () =>
-    fail(`The mark ${source} is outside the list. ${countText(current.length)}`, start);
-
-  // A negative number counts from the end, as in Python. Returns the real position, or undefined
-  // when it is before the first item. allowEnd lets a slice bound be exactly the length.
-  const real = (number: number, allowEnd: boolean): number | undefined => {
-    const at = number < 0 ? number + current.length : number;
-    const last = allowEnd ? current.length : current.length - 1;
-    return at < 0 || at > last ? undefined : at;
-  };
-
-  for (const [position, part] of parts.entries()) {
-    if ('from' in part) {
-      const from = real(part.from, true);
-      const to = part.to === undefined ? current.length : real(part.to, true);
-      if (from === undefined || to === undefined) throw outside();
-      if (from >= to) {
-        throw fail(
-          `The slice ${source} marks no items. Its start must be smaller than its end.`,
-          start,
-        );
-      }
-      return { path, slice: { from, to } };
-    }
-    const index = real(part.index, false);
-    if (index === undefined) throw outside();
-    path.push(index);
-    const item = current[index];
-    if (position < parts.length - 1) {
-      if (item.kind !== 'list' && item.kind !== 'tuple') {
-        throw fail(
-          `The item ${item.source} is not a list or a tuple, so nothing inside it can be marked.`,
-          start,
-        );
-      }
-      current = item.items;
-    }
-  }
-  return { path };
-}
-
-// A mark= line of a dictionary: one or more keys such as ['ana'], separated by ;.
+// A mark= line of a dictionary: one or more keys such as ['ana'], separated by ;, each optionally
+// followed by more brackets that go inside the value of that key.
 export function readDictMarks(
   entry: FileLine,
   file: string,
   entries: { key: PyValue; value: PyValue }[],
-): PyValue[] {
-  const keys = new Set(entries.map((one) => keyOf(one.key)));
-  const column = afterEquals(entry).column;
-  return readEachMark(
-    entry,
-    file,
-    "mark= needs at least one key between brackets, like mark=['ana'].",
-    (rest, start, fail) => {
-      if (rest[start] !== '[') {
-        throw fail("A mark is written between brackets, like mark=['ana'].", start);
-      }
-      const reader = new ValueReader(rest, start + 1);
-      let key: PyValue;
-      try {
-        key = reader.readValue();
-        if (reader.peek() === undefined) reader.fail('The closing ] is missing.');
-        if (reader.peek() !== ']') reader.fail('Expected ] after the key.');
-      } catch (error) {
-        if (error instanceof PyValueError) throw toDeckError(error, file, entry.line, column);
-        throw error;
-      }
-      if (!keys.has(keyOf(key))) {
-        throw fail(`The mark ${key.source} is not a key of the dictionary.`, start);
-      }
-      return [key, reader.pos + 1];
-    },
-  );
+): Mark[] {
+  return readMarks(entry, file, { kind: 'dict', source: '', entries });
 }
