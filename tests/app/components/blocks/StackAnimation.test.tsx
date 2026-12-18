@@ -94,6 +94,29 @@ describe('StackAnimation', () => {
     expect(container.querySelectorAll('.stack-line')).toHaveLength(0);
   });
 
+  it('does not scale a stack that fits', () => {
+    const { container } = render(<StackAnimation steps={steps} step={3} />);
+
+    expect((container.querySelector('.stack') as HTMLElement).style.transform).toBe('');
+  });
+
+  it('scales the whole stack down when it gets too tall, a little more with each new frame', () => {
+    const frame = (index: number) => ({ name: `f${index}`, variables: [{ name: 'n', value: three }] });
+    const tall = [1, 2, 3, 4, 5, 6, 7].map((count) => ({
+      frames: Array.from({ length: count }, (_, index) => frame(index)),
+    }));
+    const scaleAt = (step: number) => {
+      const { container } = render(<StackAnimation steps={tall} step={step} />);
+      const transform = (container.querySelector('.stack') as HTMLElement).style.transform;
+      return transform === '' ? 1 : Number(/scale\(([\d.]+)\)/.exec(transform)![1]);
+    };
+
+    expect(scaleAt(4)).toBe(1);
+    expect(scaleAt(5)).toBeLessThan(1);
+    expect(scaleAt(6)).toBeLessThan(scaleAt(5));
+    expect(scaleAt(7)).toBeLessThan(scaleAt(6));
+  });
+
   it('draws an empty stack as nothing inside', () => {
     const none = [{ frames: [] }];
     const { container } = render(<StackAnimation steps={none} step={1} />);

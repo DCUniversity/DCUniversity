@@ -445,6 +445,7 @@
   align-items: center;
   gap: 8px;
   margin-top: 60px;
+  transform-origin: top center; /* scaled down from its top when it gets too tall (stackScale.ts) */
 }
 
 .stack-frame {

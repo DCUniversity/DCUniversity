@@ -120,7 +120,7 @@ Dictionary, details (Status: draft, step 5c):
 
 Call stack, details (Status: draft, step 5d):
 - The frames are drawn from the newest (top) to the oldest. The function's name is in the function color (theme.md: #6f42c1 light, #b392f0 dark), bold, size 28, with no colon, then one `name = value` line per variable, size 28, line height 42, the value as written in the deck.
-- The pile starts 60 below the text above it. Known limit: about four frames with one variable each fit above the footer; a fifth overlaps it. A deck with a deeper pile needs a smaller example or a future shrinking rule (not decided).
+- The pile starts 60 below the text above it (at y=201) and may use 510 of height, down to just above the footer. When the frames are taller than that, the whole pile is scaled down from its top center so it fits exactly (asked by the user: "if another one stacks on top, the whole stack gets smaller"). Four frames with one variable each fit at full size; each frame after that shrinks the pile a little more. There is no smallest size. (Status: draft, the numbers were chosen from a screenshot of six frames.)
 
 ### Call stack
 Frames 520 wide, centered and piled, newest on top, 8 apart, surface background, 4 px line border, corner radius 8. The function name is in the function color. Variables are `name = value` text lines, size 28. The top frame has an accent border. (Chosen)

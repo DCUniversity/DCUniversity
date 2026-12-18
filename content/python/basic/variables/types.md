@@ -220,6 +220,30 @@ fatorial:
   n=3
 fatorial:
   n=2
+fatorial:
+  n=1
+fatorial:
+  n=0
+
+main:
+  n=3
+fatorial:
+  n=3
+fatorial:
+  n=2
+fatorial:
+  n=1
+fatorial:
+  n=0
+fatorial:
+  n=-1
+
+main:
+  n=3
+fatorial:
+  n=3
+fatorial:
+  n=2
 
 main:
   n=3

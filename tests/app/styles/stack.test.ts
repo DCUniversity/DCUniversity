@@ -16,6 +16,10 @@ describe('call stack styles', () => {
     expect(stack).toMatch(/align-items:\s*center/);
   });
 
+  it('scales a too tall stack from its top center', () => {
+    expect(declarationsOf('.stack')).toMatch(/transform-origin:\s*top center/);
+  });
+
   it('has the surface background, a 4 px line border and corner radius 8', () => {
     const frame = declarationsOf('.stack-frame');
     expect(frame).toMatch(/background:\s*var\(--surface\)/);
