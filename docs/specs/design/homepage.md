@@ -58,5 +58,7 @@ In pixels. Text is 16 unless listed. (Chosen)
 - A percentage is the number of slides seen divided by the total number of slides, counted over the group or over the level.
 - All slides of a done deck count as seen, including skipped and newly added ones. A group whose decks are all done is therefore at 100%.
 
+Details (Status: draft, step 6a): a percentage is rounded down, so 100 always means everything was seen (99.5 shows as 99). Slides seen past the end of a deck that got shorter are not counted. A deck with no slides counts nothing, and a percentage over no slides is 0. The deck to do next (the one with the accent outline) is the first deck of the group that is not done; when every deck is done, none has the outline.
+
 ## Later, not in the MVP
 - A welcome screen where the student chooses a subject, with no left panel, showing insights about how the student is doing.

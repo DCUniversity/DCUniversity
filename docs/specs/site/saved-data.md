@@ -14,4 +14,4 @@ Returning opens the last slide from its first step. If the deck now has fewer sl
 
 ## Other saved values
 - The theme the student chose by hand (see interactions.md).
-- The subject and group the student last had open (see ../design/homepage.md).
+- The subject and group the student last had open (see ../design/homepage.md). (Status: draft) Saved under the key dcu.view as `{ "subject": "python", "level": "basic", "group": "variables" }`, the folder names. When the saved subject, level or group no longer exists, the homepage opens the first group of the saved subject, or of the first subject.
