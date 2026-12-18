@@ -12,6 +12,7 @@ export function SlideFrame({
 }) {
   return (
     <div className="slide-frame" onClick={onClick} onMouseDown={onMouseDown}>
+      <p className="rotate-hint">Gire o celular para ler melhor os slides</p>
       <div className="slide-stage">{children}</div>
     </div>
   );

@@ -86,6 +86,43 @@ describe('homepage styles: footer', () => {
   });
 });
 
+// The block of a media query, so its rules are not confused with the ones outside it.
+const mediaBlock = (condition: string): string => {
+  const start = css.indexOf(`@media (${condition})`);
+  if (start === -1) return '';
+  const open = css.indexOf('{', start);
+  let depth = 0;
+  for (let i = open; i < css.length; i++) {
+    if (css[i] === '{') depth++;
+    if (css[i] === '}' && --depth === 0) return css.slice(open + 1, i);
+  }
+  return '';
+};
+
+describe('homepage styles: phone in portrait (homepage.md)', () => {
+  const narrow = mediaBlock('max-width: 700px');
+
+  it('has a block for narrow screens', () => {
+    expect(narrow).not.toBe('');
+  });
+
+  it('puts the left panel above the path, across the full width', () => {
+    expect(declarationsIn(narrow, '.home-body')).toMatch(/flex-direction:\s*column/);
+    const panel = declarationsIn(narrow, '.home-panel');
+    expect(panel).toMatch(/width:\s*auto/);
+    expect(panel).toMatch(/border-right:\s*none/);
+    expect(panel).toMatch(/border-bottom:\s*1px solid var\(--line\)/);
+  });
+
+  it('lets the tabs scroll sideways instead of widening the page', () => {
+    expect(declarationsIn(narrow, '.home-tabs')).toMatch(/overflow-x:\s*auto/);
+  });
+
+  it('keeps the marker size of the spec', () => {
+    expect(declarationsIn(narrow, '.home-marker')).toBe('');
+  });
+});
+
 describe('homepage styles: general', () => {
   it('are flat: no shadows (theme.md)', () => {
     expect(css).not.toMatch(/shadow/);

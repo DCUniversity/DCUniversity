@@ -214,6 +214,35 @@
   text-align: center;
 }
 
+/* A vertical phone (design/homepage.md): the left panel goes above the path, across the width.
+   The sizes of the spec stay the same. */
+@media (max-width: 700px) {
+  .home-body {
+    flex-direction: column;
+  }
+
+  .home-panel {
+    width: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .home-topbar {
+    gap: 16px;
+    padding: 0 12px;
+  }
+
+  .home-tabs {
+    min-width: 0;
+    gap: 16px;
+    overflow-x: auto;
+  }
+
+  .home-path {
+    padding: 28px 16px;
+  }
+}
+
 /* Footer: the site name at the bottom left, under a line across the page */
 .home-footer {
   padding: 14px 24px;

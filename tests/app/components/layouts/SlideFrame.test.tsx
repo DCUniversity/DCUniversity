@@ -16,6 +16,15 @@ describe('SlideFrame', () => {
     expect(stage?.textContent).toBe('conteúdo');
   });
 
+  // Shown only on a narrow, portrait screen (CSS; checked in the browser tests of step 7).
+  it('has a hint to turn the phone, next to the stage and not scaled with it', () => {
+    const { container } = render(<SlideFrame>x</SlideFrame>);
+
+    const hint = container.querySelector('.slide-frame > .rotate-hint');
+    expect(hint?.textContent).toBe('Gire o celular para ler melhor os slides');
+    expect(container.querySelector('.slide-stage .rotate-hint')).toBeNull();
+  });
+
   it('tells onClick and onMouseDown when the frame is clicked or pressed', () => {
     const onClick = vi.fn();
     const onMouseDown = vi.fn();
