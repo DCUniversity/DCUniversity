@@ -226,6 +226,51 @@ describe('DeckPage', () => {
       cleared.mockRestore();
     });
 
+    // A browser does not clear a selection when the click lands on text that cannot be selected,
+    // so the page has to clear it, or no later click could ever go forward.
+    const selectInPage = () => {
+      const range = document.createRange();
+      range.selectNodeContents(document.body);
+      window.getSelection()!.removeAllRanges();
+      window.getSelection()!.addRange(range);
+    };
+
+    it('clears the selection when a click only comes to clear it', () => {
+      const { frame } = setup();
+      selectInPage();
+      expect(window.getSelection()!.toString()).not.toBe('');
+
+      fireEvent.mouseDown(frame);
+      fireEvent.click(frame);
+
+      expect(window.getSelection()!.toString()).toBe('');
+      expect(title()).toBe('Tipos');
+    });
+
+    it('goes forward on the click after a selection was cleared by a click', () => {
+      const { frame } = setup();
+      selectInPage();
+      fireEvent.mouseDown(frame);
+      fireEvent.click(frame);
+
+      fireEvent.mouseDown(frame);
+      fireEvent.click(frame);
+
+      expect(title()).toBe('Primeiro');
+    });
+
+    it('keeps a selection that was made by the drag of this same click', () => {
+      const { frame } = setup();
+      fireEvent.mouseDown(frame);
+      selectInPage();
+
+      fireEvent.click(frame);
+
+      expect(window.getSelection()!.toString()).not.toBe('');
+      expect(title()).toBe('Tipos');
+      window.getSelection()!.removeAllRanges();
+    });
+
     it('goes forward again on the next plain click', () => {
       const { frame } = setup();
       const spy = select('x = 1');

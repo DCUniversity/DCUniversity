@@ -86,6 +86,11 @@ export function DeckPage({
   };
   const onClick = () => {
     if (!clickGoesForward(selectedAtMouseDown.current, hasSelectedText(window.getSelection()))) {
+      // A click on text that cannot be selected does not clear a selection by itself in a browser,
+      // so clear it here; otherwise no later click could go forward. A selection made by this same
+      // click (a drag or double click) is kept.
+      const selection = window.getSelection();
+      if (selectedAtMouseDown.current && hasSelectedText(selection)) selection?.removeAllRanges();
       selectedAtMouseDown.current = false;
       return;
     }
