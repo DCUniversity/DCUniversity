@@ -28,4 +28,8 @@ Everything in this folder is lesson content, written in Portuguese (pt-BR). Fold
 - The user checks the deck by eye on the site. Do not call a deck approved before they do.
 
 ## Tone and level
-- Not decided yet. Ask the user before writing the first deck, and record the answer here.
+- The student is a university student: smart, but new to programming. Never talk down to them, and never explain as you would to a child.
+- Friendly and conversational, in Portuguese (pt-BR). Talk to the student directly, for example "vamos ver o que acontece quando...".
+- Examples and analogies are welcome, as long as they respect the student's intelligence. Use one only when it explains something better than plain words.
+- Being slow and concrete is not being childish: show code and examples, one idea at a time, in a grown-up tone.
+- Later, the audience may include school kids (see the root CLAUDE.md). When that happens, this section must be revisited.
