@@ -87,6 +87,13 @@ Centered, no outer border. A 2 px line under each row; the header is in the acce
 ### Code blocks
 No background of their own. Line numbers on the left. The lit line has the lit line color behind it, with corner radius 6. When a step has variables, their boxes sit to the right of the code. (Chosen)
 
+### Values in animations
+(Status: draft, step 5a)
+- A value is drawn as it was written in the deck (its source text, quotes and all), in the code font. Nothing is calculated or normalized.
+- In a list cell, a dictionary or a set is drawn as that text in one cell; the cell grows wider when the text needs it. (Chosen by the user from three mockups.)
+- In a variable box, a long value shrinks so it stays inside the box: size 36 up to 7 characters, 28 up to 12, 22 up to 20, and 18 beyond that, with the text breaking where it must. (Chosen as a starting point; to be checked by eye.)
+- A step that has not been reached shows nothing of the animation. Without a step (a slide shown whole), the animation shows its last state.
+
 ### Variable boxes
 A 243×247 cardboard box: fill #caa267, 6 px edge #9f7a4a, tape #dbd3a4 coming down from the top (33×76). The value is centered on it in #24292e, size 36, and the name is below. The box colors are the same in both themes. (PDF; value size chosen)
 

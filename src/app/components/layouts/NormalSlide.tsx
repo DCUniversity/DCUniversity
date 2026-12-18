@@ -8,6 +8,7 @@ import { LargeCode } from '../blocks/LargeCode';
 import { List } from '../blocks/List';
 import { Runs } from '../blocks/Runs';
 import { Table } from '../blocks/Table';
+import { VariablesAnimation } from '../blocks/VariablesAnimation';
 import { blockSteps } from '../../navigation/position';
 import { Footer } from './Footer';
 
@@ -38,10 +39,11 @@ function BodyBlock({ block, step }: { block: Block; step?: number }) {
     case 'image':
       return <ImageBlock alt={block.alt} src={block.src} />;
     case 'variables':
+      return <VariablesAnimation steps={block.steps} step={step} />;
     case 'listDiagram':
     case 'dict':
     case 'stack':
-      return null; // animations are read and checked (step 3f) but drawn in step 5
+      return null; // read and checked (step 3f); drawn in 5b, 5c and 5d
   }
 }
 

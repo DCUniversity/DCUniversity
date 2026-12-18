@@ -259,6 +259,62 @@
   color: var(--big-text);
 }
 
+/* Variables animation: cardboard boxes in a row, 100 apart (docs/specs/design/slides.md) */
+.variables {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 40px;
+  column-gap: 100px;
+  margin-top: 60px;
+}
+
+.variable-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* The box colors are the same in both themes */
+.variable-box {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 243px;
+  height: 247px;
+  padding: 10px;
+  background: #caa267;
+  border: 6px solid #9f7a4a;
+}
+
+.variable-box-tape {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 33px;
+  height: 76px;
+  transform: translateX(-50%);
+  background: #dbd3a4;
+}
+
+.variable-box-value {
+  position: relative;
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-family: var(--font-code);
+  color: #24292e;
+}
+
+.variable-name {
+  margin-top: 20px;
+  font-family: var(--font-code);
+  font-size: 30px;
+  color: var(--accent);
+}
+
 /* Big text: centered around y=400 of the slide (259 after the body's top edge) */
 .slide-bigtext {
   position: absolute;
