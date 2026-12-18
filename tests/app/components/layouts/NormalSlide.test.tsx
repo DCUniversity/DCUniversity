@@ -1,41 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { CoverSlide } from '../../../../src/app/components/layouts/CoverSlide';
 import { NormalSlide } from '../../../../src/app/components/layouts/NormalSlide';
-import { SectionSlide } from '../../../../src/app/components/layouts/SectionSlide';
-import { SlideFrame } from '../../../../src/app/components/layouts/SlideFrame';
 import { run } from '../../../helpers/runs';
 
 const paragraph = (text: string) => ({ kind: 'paragraph' as const, runs: [run(text)] });
-
-describe('CoverSlide', () => {
-  it('shows the title, subtitle, authors and footer', () => {
-    render(
-      <CoverSlide title="Tipos" subtitle="Os tipos básicos" authors="Autores" footer="Rodapé" />,
-    );
-
-    expect(screen.getByRole('heading').textContent).toBe('Tipos');
-    expect(screen.getByText('Os tipos básicos')).toBeTruthy();
-    expect(screen.getByText('Autores')).toBeTruthy();
-    expect(screen.getByText('Rodapé')).toBeTruthy();
-  });
-
-  it('leaves out the subtitle when there is none', () => {
-    const { container } = render(<CoverSlide title="Tipos" authors="Autores" footer="Rodapé" />);
-
-    expect(screen.getByRole('heading').textContent).toBe('Tipos');
-    expect(container.querySelector('.slide-subtitle')).toBeNull();
-  });
-});
-
-describe('SectionSlide', () => {
-  it('shows only the title and the footer', () => {
-    render(<SectionSlide title="Seção" footer="Rodapé" />);
-
-    expect(screen.getByRole('heading').textContent).toBe('Seção');
-    expect(screen.getByText('Rodapé')).toBeTruthy();
-  });
-});
 
 describe('NormalSlide', () => {
   it('shows the title, description and paragraphs in order', () => {
@@ -168,7 +136,8 @@ describe('NormalSlide steps', () => {
       ],
     },
   };
-  const hiddenItems = (container: HTMLElement) => container.querySelectorAll('li.slide-step-hidden').length;
+  const hiddenItems = (container: HTMLElement) =>
+    container.querySelectorAll('li.slide-step-hidden').length;
   const hiddenLines = (container: HTMLElement) =>
     container.querySelectorAll('.slide-code-line.slide-step-hidden').length;
 
@@ -183,7 +152,12 @@ describe('NormalSlide steps', () => {
 
   it('shows nothing of the steps before the first one, but the paragraphs always', () => {
     const { container } = render(
-      <NormalSlide title="T" body={[paragraph('Sempre'), listBlock, codeBlock]} step={0} footer="R" />,
+      <NormalSlide
+        title="T"
+        body={[paragraph('Sempre'), listBlock, codeBlock]}
+        step={0}
+        footer="R"
+      />,
     );
 
     expect(screen.getByText('Sempre')).toBeTruthy();
@@ -235,20 +209,5 @@ describe('NormalSlide steps', () => {
 
     expect(hiddenItems(container)).toBe(0);
     expect(hiddenLines(container)).toBe(0);
-  });
-});
-
-describe('SlideFrame', () => {
-  // The scaling itself is CSS (see design/slides.md); jsdom does no layout,
-  // so it is checked in the browser tests of step 7.
-  it('puts its content inside the stage that the CSS scales', () => {
-    const { container } = render(
-      <SlideFrame>
-        <p>conteúdo</p>
-      </SlideFrame>,
-    );
-
-    const stage = container.querySelector('.slide-frame > .slide-stage');
-    expect(stage?.textContent).toBe('conteúdo');
   });
 });
