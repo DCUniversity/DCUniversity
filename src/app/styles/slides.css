@@ -315,6 +315,85 @@
   color: var(--accent);
 }
 
+/* List diagram: the name, then a centered row of cells with their indexes below
+   (docs/specs/design/slides.md). A list inside a cell is a row of smaller cells. */
+.list-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 60px;
+}
+
+.list-diagram-name {
+  margin-bottom: 30px;
+  font-family: var(--font-code);
+  font-size: 30px;
+  color: var(--accent);
+}
+
+.list-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.list-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.list-cell {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 96px;
+  min-height: 96px;
+  padding: 0 12px;
+  background: var(--surface);
+  border: 4px solid var(--line);
+  border-radius: 8px;
+}
+
+.list-cell-marked {
+  border-color: var(--accent);
+}
+
+.list-value {
+  font-family: var(--font-code);
+  font-size: 32px;
+  color: var(--big-text);
+  white-space: pre;
+}
+
+.list-index {
+  font-family: var(--font-code);
+  font-size: 20px;
+  color: var(--body);
+}
+
+/* Cells inside a cell: smaller, with smaller values and indexes */
+.list-cell-nested {
+  min-width: 60px;
+  min-height: 60px;
+  padding: 0 8px;
+}
+
+.list-row-nested {
+  padding: 8px 0;
+}
+
+.list-cell-nested .list-value {
+  font-size: 24px;
+}
+
+.list-row-nested .list-index {
+  font-size: 14px;
+}
+
 /* Big text: centered around y=400 of the slide (259 after the body's top edge) */
 .slide-bigtext {
   position: absolute;

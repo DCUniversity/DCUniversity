@@ -144,3 +144,24 @@ legume_top = 'Abóbora'
 Imagem de uma caixa com um nome e um valor.
 
 ![Uma caixa chamada nome que guarda o texto Ana](caixa.svg)
+
+# Uma lista de nomes
+
+```list
+nomes=['ana', 'bia']
+
+nomes=['ana', 'bia', 'caio']
+mark=[1]
+
+nomes=['ana', 'bia', 'caio']
+mark=[0:2]
+
+nomes=['ana', 'bia', 'caio']
+mark=[0]; [2]
+
+m=[[1, 2], [3, 4]]
+mark=[0][1]
+
+itens=[{'a': 1}, {1, 2}, (5, 6), 3.5]
+mark=[2][0]
+```

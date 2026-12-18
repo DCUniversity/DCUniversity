@@ -104,6 +104,12 @@ A 243×247 cardboard box: fill #caa267, 6 px edge #9f7a4a, tape #dbd3a4 coming d
 - A marked cell has an accent border.
 - A nested list is drawn as smaller cells (60×60) inside its cell.
 
+List diagram, details (Status: draft, step 5b):
+- The name is in the accent color, size 30, in the code font. The value in a cell is its text as written, size 32 (24 inside a nested cell).
+- Every nested cell has its own index below it (size 14), so a mark such as [0][1] can be read. All nested levels use the same 60×60 cells.
+- A mark that goes inside a dictionary or a set (drawn as text) marks that whole cell. A slice marks each cell it covers.
+- An empty list or tuple inside a cell is drawn as its text, [] or (). The row is 60 below the text above it, as the variable boxes are.
+
 ### Dictionary
 The name, then two centered columns of cells 220 wide, 6 apart, surface background, corner radius 8. A marked row has a 4 px accent border on both cells. (Chosen)
 

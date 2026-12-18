@@ -6,6 +6,7 @@ import { CodeBlock } from '../blocks/CodeBlock';
 import { ImageBlock } from '../blocks/ImageBlock';
 import { LargeCode } from '../blocks/LargeCode';
 import { List } from '../blocks/List';
+import { ListDiagram } from '../blocks/ListDiagram';
 import { Runs } from '../blocks/Runs';
 import { Table } from '../blocks/Table';
 import { VariablesAnimation } from '../blocks/VariablesAnimation';
@@ -41,9 +42,10 @@ function BodyBlock({ block, step }: { block: Block; step?: number }) {
     case 'variables':
       return <VariablesAnimation steps={block.steps} step={step} />;
     case 'listDiagram':
+      return <ListDiagram steps={block.steps} step={step} />;
     case 'dict':
     case 'stack':
-      return null; // read and checked (step 3f); drawn in 5b, 5c and 5d
+      return null; // read and checked (step 3f); drawn in 5c and 5d
   }
 }
 

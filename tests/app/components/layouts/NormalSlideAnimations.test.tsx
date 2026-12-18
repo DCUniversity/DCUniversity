@@ -20,6 +20,32 @@ const list = {
 const shownValues = (container: HTMLElement) =>
   [...container.querySelectorAll('.variable-box-value')].map((element) => element.textContent);
 
+describe('NormalSlide list diagram', () => {
+  const diagram = {
+    kind: 'listDiagram' as const,
+    steps: [
+      { name: 'a', items: [value('int', '1')], marks: [] },
+      { name: 'a', items: [value('int', '1'), value('int', '2')], marks: [] },
+    ],
+  };
+  const cells = (container: HTMLElement) => container.querySelectorAll('.list-diagram .list-cell');
+
+  it('draws a list diagram in the body, one state per step', () => {
+    const at = (step: number) =>
+      render(<NormalSlide title="T" body={[diagram]} step={step} footer="R" />).container;
+
+    expect(at(0).querySelector('.slide-body > .list-diagram')).toBeNull();
+    expect(cells(at(1))).toHaveLength(1);
+    expect(cells(at(2))).toHaveLength(2);
+  });
+
+  it('shows the last state when the slide is shown whole', () => {
+    const { container } = render(<NormalSlide title="T" body={[diagram]} footer="R" />);
+
+    expect(cells(container)).toHaveLength(2);
+  });
+});
+
 describe('NormalSlide animations', () => {
   it('draws a variables block in the body', () => {
     const { container } = render(<NormalSlide title="T" body={[variables]} footer="R" />);
