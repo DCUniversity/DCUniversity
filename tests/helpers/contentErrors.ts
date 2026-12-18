@@ -1,4 +1,4 @@
-import { ContentError } from '../../src/compiler/ContentError';
+import { ContentError } from '../../src/compiler/errors/ContentError';
 
 // Runs the function and returns the ContentError it throws. Fails if it throws anything else or nothing.
 export function contentErrorFrom(run: () => unknown): ContentError {

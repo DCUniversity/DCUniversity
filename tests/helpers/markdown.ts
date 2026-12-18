@@ -1,7 +1,7 @@
 import type { Code, Image, List, Paragraph, Root, RootContent, Table } from 'mdast';
-import { DeckError } from '../../src/compiler/DeckError';
-import { markdownTree } from '../../src/compiler/markdownTree';
-import type { ContainerDirective } from '../../src/compiler/nodeHelpers';
+import { markdownTree } from '../../src/compiler/deck/markdownTree';
+import type { ContainerDirective } from '../../src/compiler/deck/nodeHelpers';
+import { DeckError } from '../../src/compiler/errors/DeckError';
 
 // The Markdown syntax tree of a text, read exactly as the compiler reads it.
 export const treeOf = (markdown: string): Root => markdownTree(markdown);

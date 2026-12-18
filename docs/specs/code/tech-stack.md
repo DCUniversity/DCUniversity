@@ -50,7 +50,7 @@
   `node:url`) and `tsc` checks `src/` and `tests/` together.
 
 ## Getting content into the site: our own small Vite plugin
-- Chosen by the user: `src/compiler/contentPlugin.ts`, a small plugin of ours. It
+- Chosen by the user: `src/compiler/content/contentPlugin.ts`, a small plugin of ours. It
   calls `loadContent` and exposes the result as a virtual module
   (`virtual:content`); it watches `content/` so saving a deck reloads the page.
   A broken deck fails the build with its error (file, line, column, reason).

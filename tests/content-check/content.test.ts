@@ -1,9 +1,9 @@
 // @vitest-environment node
 import { fileURLToPath } from 'node:url';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { checkRootFolders, checkSubjectFolders } from '../../src/compiler/checkFolders';
-import { initHighlighter } from '../../src/compiler/highlightCode';
-import { loadContent, readJson } from '../../src/compiler/loadContent';
+import { checkRootFolders, checkSubjectFolders } from '../../src/compiler/content/checkFolders';
+import { loadContent, readJson } from '../../src/compiler/content/loadContent';
+import { initHighlighter } from '../../src/compiler/deck/highlightCode';
 import type { SubjectIndex } from '../../src/types/content';
 
 const contentRoot = fileURLToPath(new URL('../../content', import.meta.url));

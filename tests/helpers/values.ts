@@ -1,5 +1,5 @@
 import type { PyValue } from '../../src/types/slide';
-import { PyValueError } from '../../src/compiler/readValue';
+import { PyValueError } from '../../src/compiler/python/readValue';
 
 type ScalarKind = 'int' | 'float' | 'complex' | 'str' | 'bytes' | 'bool' | 'none';
 
