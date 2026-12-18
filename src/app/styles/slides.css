@@ -427,10 +427,8 @@
   text-decoration: none;
   cursor: pointer; /* a pointing hand only over a real button (interactions.md) */
   transition:
-    transform 0.15s ease,
     background-color 0.15s ease,
-    filter 0.15s ease,
-    box-shadow 0.15s ease;
+    color 0.15s ease;
 }
 
 .end-button:focus-visible {
@@ -444,11 +442,10 @@
   border: 2px solid var(--accent);
 }
 
-/* Hover: a small lift and a soft shadow; filled gets a little darker, the others a light tint */
+/* Hover: the colors invert. Filled becomes outlined; outlined and text become filled. */
 .end-button-filled:hover {
-  filter: brightness(0.88);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--accent);
+  background: var(--background);
 }
 
 .end-button-outline {
@@ -458,9 +455,8 @@
 }
 
 .end-button-outline:hover {
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 14px color-mix(in srgb, var(--accent) 25%, transparent);
+  color: var(--background);
+  background: var(--accent);
 }
 
 .end-button-text {
@@ -471,13 +467,8 @@
 }
 
 .end-button-text:hover {
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  transform: translateY(-2px);
-}
-
-.end-button:active {
-  transform: translateY(0);
-  box-shadow: none;
+  color: var(--background);
+  background: var(--accent);
 }
 
 /* Footer, on every slide */

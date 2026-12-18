@@ -40,7 +40,22 @@ describe('end screen buttons hover', () => {
     },
   );
 
-  it('fades the change in, instead of jumping', () => {
+  it('inverts the colors: a filled button becomes outlined, the others become filled', () => {
+    expect(declarationsOf('.end-button-filled:hover')).toMatch(/background:\s*var\(--background\)/);
+    expect(declarationsOf('.end-button-filled:hover')).toMatch(/color:\s*var\(--accent\)/);
+    for (const selector of ['.end-button-outline:hover', '.end-button-text:hover']) {
+      expect(declarationsOf(selector)).toMatch(/background:\s*var\(--accent\)/);
+      expect(declarationsOf(selector)).toMatch(/color:\s*var\(--background\)/);
+    }
+  });
+
+  it('is only a color change: nothing moves and there is no shadow', () => {
+    for (const selector of ['.end-button', '.end-button:hover', '.end-button-filled:hover', '.end-button-outline:hover', '.end-button-text:hover', '.end-button:active']) {
+      expect(declarationsOf(selector)).not.toMatch(/transform|box-shadow|filter/);
+    }
+  });
+
+  it('fades the colors in, instead of jumping', () => {
     expect(declarationsOf('.end-button')).toMatch(/transition:/);
   });
 
