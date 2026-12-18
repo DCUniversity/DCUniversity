@@ -200,6 +200,7 @@ describe('DeckPage', () => {
       vi.spyOn(window, 'getSelection').mockReturnValue({
         isCollapsed: text === '',
         toString: () => text,
+        removeAllRanges: () => {},
       } as Selection);
 
     it('does not go forward when a click ends with text selected', () => {
