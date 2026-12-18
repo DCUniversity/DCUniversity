@@ -81,7 +81,7 @@ export function App({
         onToggleTheme={toggleTheme}
         onHome={goHome}
         next={found.next}
-        initialSlide={found.slide ?? 0}
+        initialSlide={found.slide}
         onSlideChange={onSlideChange}
       />
     </MotionRoot>

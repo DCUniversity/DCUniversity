@@ -88,7 +88,23 @@ describe('App', () => {
     expect(heading()).toBe('Nomes');
   });
 
+  it('opens the last slide seen when the address has no slide number', () => {
+    window.localStorage.setItem(
+      'dcu.progress',
+      JSON.stringify({ 'id-names': { slide: 2, seen: [1, 2], done: true } }),
+    );
+    window.location.hash = '#/python/basic/variables/names';
+
+    render(<App content={content} footer="Rodapé" />);
+
+    expect(heading()).toBe('Nomes dois');
+  });
+
   it('opens the slide in the address, whatever progress was saved', () => {
+    window.localStorage.setItem(
+      'dcu.progress',
+      JSON.stringify({ 'id-types': { slide: 1, seen: [1], done: false } }),
+    );
     window.location.hash = `${types}/2`;
 
     render(<App content={content} footer="Rodapé" />);
