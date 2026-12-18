@@ -1,15 +1,25 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Content } from '../types/content';
 import { MotionRoot } from './animations/motionConfig';
-import { findDeck, firstDeckAddress, formatAddress, parseAddress } from './navigation/address';
+import { findDeck, formatAddress, parseAddress } from './navigation/address';
 import { DeckPage } from './pages/DeckPage';
+import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { browserStorage } from './storage';
 import { useTheme } from './theme/useTheme';
 
-// The whole site: picks the page from the address (the part after #). Until the homepage exists
-// (step 6), an empty address goes to the first deck.
-export function App({ content, footer }: { content: Content; footer: string }) {
+// The whole site: picks the page from the address (the part after #). An empty address shows the
+// homepage. `footer` is the site name, shown at the bottom of every page; `shortName` is the name at
+// the left of the homepage top bar (the site name when not given).
+export function App({
+  content,
+  footer,
+  shortName = footer,
+}: {
+  content: Content;
+  footer: string;
+  shortName?: string;
+}) {
   const [storage] = useState(browserStorage);
   const [theme, toggleTheme] = useTheme(storage);
   const [hash, setHash] = useState(() => window.location.hash);
@@ -18,11 +28,6 @@ export function App({ content, footer }: { content: Content; footer: string }) {
   const [changes, setChanges] = useState(0);
 
   const empty = hash === '' || hash === '#' || hash === '#/';
-  const entry = empty ? firstDeckAddress(content) : hash;
-
-  useEffect(() => {
-    if (empty && entry !== undefined) window.history.replaceState(null, '', entry);
-  }, [empty, entry]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -33,7 +38,7 @@ export function App({ content, footer }: { content: Content; footer: string }) {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const address = entry === undefined ? undefined : parseAddress(entry);
+  const address = empty ? undefined : parseAddress(hash);
   const found = address && findDeck(content, address);
 
   // Rewrites the address in place as the student moves: no new entry in the browser history.
@@ -45,11 +50,25 @@ export function App({ content, footer }: { content: Content; footer: string }) {
     [path?.subject, path?.level, path?.group, path?.deck],
   );
 
-  // The start of the site. Until the homepage exists (step 6), it opens the first deck.
+  // The start of the site: the homepage.
   const goHome = useCallback(() => {
     window.location.hash = '#/';
   }, []);
 
+  if (empty) {
+    // Keyed by the number of address changes, so coming back from a deck shows fresh progress.
+    return (
+      <HomePage
+        key={changes}
+        content={content}
+        siteName={footer}
+        shortName={shortName}
+        storage={storage}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+    );
+  }
   if (!found) return <NotFoundPage />;
   return (
     <MotionRoot>

@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
   findDeck,
-  firstDeckAddress,
   formatAddress,
   parseAddress,
 } from '../../../src/app/navigation/address';
@@ -130,37 +129,5 @@ describe('findDeck', () => {
 
   it('does not find a deck of another group by its file name', () => {
     expect(findDeck(content, { ...path, deck: 'for' })).toBeUndefined();
-  });
-});
-
-describe('firstDeckAddress', () => {
-  it('is the address of the first deck of the first group', () => {
-    expect(firstDeckAddress(content)).toBe('#/python/basic/variables/types');
-  });
-
-  it('skips empty subjects, levels and groups', () => {
-    const sparse: Content = {
-      subjects: [
-        { folder: 'empty', title: 'E', levels: [] },
-        {
-          folder: 'm',
-          title: 'M',
-          levels: [
-            { folder: 'l', title: 'L', groups: [{ folder: 'g', title: 'G', decks: [] }] },
-            {
-              folder: 'l2',
-              title: 'L2',
-              groups: [{ folder: 'g2', title: 'G2', decks: [deckEntry('d', 'D')] }],
-            },
-          ],
-        },
-      ],
-    };
-
-    expect(firstDeckAddress(sparse)).toBe('#/m/l2/g2/d');
-  });
-
-  it('is undefined when there is no deck at all', () => {
-    expect(firstDeckAddress({ subjects: [] })).toBeUndefined();
   });
 });

@@ -26,6 +26,7 @@ src/
     public/            files copied as-is (favicon); Vite publicDir
     pages/             homepage, deck page, dev error screen
     components/
+      home/            homepage pieces: top bar, left panel, path of decks (Status: draft)
       layouts/         cover, section title, normal slide
       blocks/          cards, callout, table, code block, big text...
       animations/      the animation catalog

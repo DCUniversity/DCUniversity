@@ -50,11 +50,34 @@ beforeEach(() => {
 });
 
 describe('App', () => {
-  it('opens the first deck when the address is empty, and writes its address', () => {
-    render(<App content={content} footer="Rodapé" />);
+  it('shows the homepage when the address is empty, and leaves the address alone', () => {
+    const { container } = render(<App content={content} footer="Rodapé" shortName="DCU" />);
 
-    expect(heading()).toBe('Tipos');
-    expect(window.location.hash).toBe(types);
+    expect(heading()).toBe('Variáveis');
+    expect(container.querySelector('.home-name')?.textContent).toBe('DCU');
+    expect(container.querySelector('.home-footer')?.textContent).toBe('Rodapé');
+    expect(window.location.hash).toBe('');
+  });
+
+  it('shows the homepage for #, #/ too, and uses the site name when there is no short name', () => {
+    window.location.hash = '#/';
+
+    const { container } = render(<App content={content} footer="Rodapé" />);
+
+    expect(container.querySelector('.home-name')?.textContent).toBe('Rodapé');
+  });
+
+  it('opens a deck from its marker on the homepage', () => {
+    const { container } = render(<App content={content} footer="Rodapé" />);
+
+    const links = [...container.querySelectorAll('a.home-deck')].map((a) => a.getAttribute('href'));
+    expect(links).toEqual([types, '#/python/basic/variables/names']);
+  });
+
+  it('shows the homepage with the content empty', () => {
+    const { container } = render(<App content={{ subjects: [] }} footer="Rodapé" />);
+
+    expect(container.textContent).toContain('Ainda não há conteúdo.');
   });
 
   it('opens the cover of the deck in the address', () => {
@@ -93,7 +116,8 @@ describe('App', () => {
     expect(heading()).toBe('Página não encontrada');
   });
 
-  it('shows the not found page when there are no decks at all', () => {
+  it('shows the not found page for any deck address when there are no decks at all', () => {
+    window.location.hash = types;
     render(<App content={{ subjects: [] }} footer="Rodapé" />);
 
     expect(heading()).toBe('Página não encontrada');

@@ -9,6 +9,7 @@ import { initialTheme } from './theme/useTheme';
 import './styles/fonts';
 import './styles/theme.css';
 import './styles/slides.css';
+import './styles/home.css';
 import './styles/errorPage.css';
 
 // Before the first draw, so the page never shows the wrong theme for a moment.
@@ -16,6 +17,6 @@ applyTheme(initialTheme(browserStorage()));
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App content={content} footer={config.footer} />
+    <App content={content} footer={config.footer} shortName={config.shortName} />
   </StrictMode>,
 );

@@ -92,9 +92,9 @@ describe('App theme', () => {
 });
 
 describe('App home', () => {
-  it('goes to the start (the first deck, until the homepage exists) from the home button', () => {
+  it('goes to the homepage from the home button', () => {
     window.location.hash = '#/python/basic/variables/names';
-    render(<App content={content} footer="R" />);
+    const { container } = render(<App content={content} footer="R" />);
     expect(heading()).toBe('Nomes');
 
     act(() => {
@@ -102,19 +102,34 @@ describe('App home', () => {
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     });
 
-    expect(heading()).toBe('Tipos');
-    expect(window.location.hash).toBe('#/python/basic/variables/types');
+    expect(heading()).toBe('Variáveis');
+    expect(container.querySelector('.home')).not.toBeNull();
+    expect(window.location.hash).toBe('#/');
   });
 
   it('does the same on Esc', () => {
     window.location.hash = '#/python/basic/variables/names';
-    render(<App content={content} footer="R" />);
+    const { container } = render(<App content={content} footer="R" />);
 
     act(() => {
       fireEvent.keyDown(window, { key: 'Escape' });
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     });
 
-    expect(heading()).toBe('Tipos');
+    expect(container.querySelector('.home')).not.toBeNull();
+  });
+
+  it('shows the progress made in a deck when coming back to the homepage', () => {
+    window.location.hash = '#/python/basic/variables/names';
+    const { container } = render(<App content={content} footer="R" />);
+    fireEvent.click(container.querySelector('.slide-frame')!); // from the cover to the slide
+
+    act(() => {
+      fireEvent.keyDown(window, { key: 'Escape' });
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+
+    // the only slide of "Nomes" was seen
+    expect(container.querySelector('.home-group-current .home-percent')?.textContent).toBe('50%');
   });
 });

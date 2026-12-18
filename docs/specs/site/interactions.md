@@ -16,7 +16,7 @@ Status: approved
 ## Controls
 - Moving the mouse shows icons at the bottom right: theme, home, back, forward. They fade when the mouse is idle.
 - Esc goes to the homepage.
-- Details (Status: draft): the bar shows when a deck opens and fades 2 seconds after the mouse last moved (0.3 s fade); a keyboard focus on a button brings it back. The back and forward buttons do what the arrow keys do. A click on the bar never counts as a click on the slide. The home button and Esc go to the empty address (#/), which opens the first deck until the homepage exists (step 6). The bar is not on the error screen of a broken deck, but Esc works there.
+- Details (Status: draft): the bar shows when a deck opens and fades 2 seconds after the mouse last moved (0.3 s fade); a keyboard focus on a button brings it back. The back and forward buttons do what the arrow keys do. A click on the bar never counts as a click on the slide. The home button and Esc go to the empty address (#/), which shows the homepage. The bar is not on the error screen of a broken deck, but Esc works there.
 - On the cover, the icons appear over the authors, on a partly transparent background (not a solid color).
 
 ## End screen
@@ -36,6 +36,6 @@ Status: approved
 - The address of a deck with no slide number (#/python/basic/variables/types) opens its cover. The slide number is a whole number from 1 up; a number past the last slide opens the last slide. Anything else (a zero, a negative, a fraction, text, a missing or extra part, a name that is not in the content) is an unknown address. (Status: draft)
 - Moving through a deck rewrites the address in place (no new entry in the browser history for each slide), so the Back button leaves the deck. The cover has the address without a number; the end screen keeps the address of the last slide. (Status: draft)
 - An unknown address shows a simple "page not found" screen with a link to the homepage. (Status: draft)
-- Until the homepage exists (step 6), an empty address goes to the first deck. (Status: draft, temporary)
+- An empty address (nothing, #, or #/) shows the homepage and is left as it is. (Status: draft)
 - Opening a slide's address shows that slide, so a specific slide can be sent to a student.
 - Addresses do not change how saved progress works: it is always the last slide seen, including one opened from a sent link.

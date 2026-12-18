@@ -63,22 +63,3 @@ export function findDeck(content: Content, address: Address): FoundDeck | undefi
   };
   return { deck: group.decks[index], path, slide: address.slide, next };
 }
-
-// The address of the first deck of the content, or undefined when there is no deck at all.
-export function firstDeckAddress(content: Content): string | undefined {
-  for (const subject of content.subjects) {
-    for (const level of subject.levels) {
-      for (const group of level.groups) {
-        if (group.decks.length > 0) {
-          return formatAddress({
-            subject: subject.folder,
-            level: level.folder,
-            group: group.folder,
-            deck: group.decks[0].file,
-          });
-        }
-      }
-    }
-  }
-  return undefined;
-}
