@@ -94,6 +94,13 @@
 - Chosen over our own copy and serve (readable addresses, but two code paths to write and test, and no hashing, so a changed image could stay stale in a cache) and over keeping images outside content/ (breaks the agreed structure and the same-name check).
 - Accepted costs: the plugin produces JavaScript with imports instead of plain JSON (one small function, `contentModule`), and image addresses are hashed, not readable. Hashed names suit the offline work later.
 
+## Icons: Lucide (Status: draft)
+- Chosen by the user at step 4 of task 1.6, from a side-by-side artifact of seven open sets (Lucide, Tabler, Phosphor, Heroicons, Bootstrap Icons, Material Symbols, Remix Icon). Licensing was not a filter: open source or free for commercial use.
+- Lucide: license ISC, thin rounded outlines, official React package `lucide-react` (1.94.0, released 2026-12-17 on npm). Has all the icons the controls need: sun, moon, house, arrow-left, arrow-right.
+- Chosen over Tabler (similar style, heavier lines, bigger catalog), Phosphor (no release for about 7 months at the time), Material Symbols, Bootstrap Icons and Remix Icon (no official React component) and Heroicons (small catalog).
+- Accepted cost: outline style only (no filled or bold variants); one more dependency. Only the icons we import end up in the site.
+- The dependency is added when the control bar is built (how: the package itself, or copying the few SVGs, is still to be decided).
+
 ## Animation: Motion
 - Chosen: React fit, layout animations, SVG line drawing and morphing.
 - GSAP discarded: more manual work in React (judgment), proprietary license.

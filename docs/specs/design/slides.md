@@ -118,5 +118,7 @@ What the buttons do is in ../site/interactions.md. (Status: draft, replaces the 
 - Each icon is size 36 in a 68×68 area, 10 apart, in the body text color.
 - The bar's background is partly transparent (16% of #545454 in light, 16% of #e1e4e8 in dark) and blurs what is behind it by 10, so the authors on the cover do not show through the icons.
 
+- Icon set (Status: draft, chosen by the user): Lucide, see ../code/tech-stack.md. The icons are sun/moon (theme), house (home), arrow-left (back) and arrow-right (forward).
+
 ## Open questions
-- Which icon set to use. Simple symbols stand in until then.
+- Which icon the theme button shows (the sun while dark, the moon while light, or the other way round).
