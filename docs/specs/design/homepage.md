@@ -60,5 +60,10 @@ In pixels. Text is 16 unless listed. (Chosen)
 
 Details (Status: draft, step 6a): a percentage is rounded down, so 100 always means everything was seen (99.5 shows as 99). Slides seen past the end of a deck that got shorter are not counted. A deck with no slides counts nothing, and a percentage over no slides is 0. The deck to do next (the one with the accent outline) is the first deck of the group that is not done; when every deck is done, none has the outline.
 
+## Phone in portrait (Status: draft, decided with the user in step 7)
+- The homepage must be usable on a vertical phone, for navigating to a deck: no horizontal scroll, and every group and deck reachable. Below a narrow width (to be set when building, about 700 px) the left panel stops being a 270 px column and goes above the path, stacked: top bar, levels and groups, then the path of decks, then the footer. Sizes in the table above stay the same.
+- Slides stay landscape. On a portrait screen the slide is shown small (the 16:9 stage scaled to fit) with a hint to turn the phone ("Gire o celular para ler melhor os slides"). The slide layouts are not redesigned for portrait; that would be its own later task with its own spec.
+- Tested in a real browser at 390×844 (homepage) in step 7.
+
 ## Later, not in the MVP
 - A welcome screen where the student chooses a subject, with no left panel, showing insights about how the student is doing.

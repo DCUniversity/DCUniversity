@@ -6,8 +6,11 @@
 
 ## Tests: Vitest and Playwright
 - Vitest for unit tests.
-- Playwright for browser tests (navigation, resume). Not installed until the
-  website work starts.
+- Playwright for browser tests (navigation, resume, real layout). Installed in
+  step 7 of task 1.6 (`@playwright/test`, dev dependency), with Playwright's own
+  Chromium (chosen by the user over the installed Edge, for the same result on
+  any machine). `npm run test:e2e` runs them; `npm test` stays Vitest only. They
+  start their own Vite on port 5198, never the `npm run dev` one (Status: draft).
 - Components are tested with @testing-library/react in jsdom (a simulated page
   inside Node). Chosen over happy-dom and Vitest browser mode. Accepted cost:
   jsdom does no layout, so sizes and positions are not tested this way.
