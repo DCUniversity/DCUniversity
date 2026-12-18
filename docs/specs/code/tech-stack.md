@@ -99,7 +99,8 @@
 - Lucide: license ISC, thin rounded outlines, official React package `lucide-react` (1.94.0, released 2026-12-17 on npm). Has all the icons the controls need: sun, moon, house, arrow-left, arrow-right.
 - Chosen over Tabler (similar style, heavier lines, bigger catalog), Phosphor (no release for about 7 months at the time), Material Symbols, Bootstrap Icons and Remix Icon (no official React component) and Heroicons (small catalog).
 - Accepted cost: outline style only (no filled or bold variants); one more dependency. Only the icons we import end up in the site.
-- The dependency is added when the control bar is built (how: the package itself, or copying the few SVGs, is still to be decided).
+- How (chosen by the user): install the `lucide-react` package and import each icon as a React component, rather than copying the five SVG files (2,113 bytes in total) into `src/`. Chosen because later icons (Math module, exercises) are then one import each, and the package handles the ISC notice. Cost: one dependency and a large folder in node_modules (37 MB unpacked, not shipped); only the imported icons should end up in the built site, to be checked on the build when it is added.
+- Added when the control bar is built.
 
 ## Animation: Motion
 - Chosen: React fit, layout animations, SVG line drawing and morphing.

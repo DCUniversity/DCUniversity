@@ -120,5 +120,4 @@ What the buttons do is in ../site/interactions.md. (Status: draft, replaces the 
 
 - Icon set (Status: draft, chosen by the user): Lucide, see ../code/tech-stack.md. The icons are sun/moon (theme), house (home), arrow-left (back) and arrow-right (forward).
 
-## Open questions
-- Which icon the theme button shows (the sun while dark, the moon while light, or the other way round).
+- The theme button shows where a click goes (Status: draft, chosen by the user): the moon while the theme is light, the sun while it is dark.
