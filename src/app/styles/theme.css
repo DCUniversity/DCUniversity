@@ -1,6 +1,8 @@
-/* Colors and fonts from docs/specs/design/theme.md. Light is the fallback; dark follows
-   the computer's setting. (The manual theme button comes with the controls, in step 4.) */
+/* Colors and fonts from docs/specs/design/theme.md. Light is the default; the dark colors apply
+   when the page has data-theme="dark". The script chooses the theme (saved choice, else the
+   computer's setting, else light: src/app/theme). */
 :root {
+  --bar-tint: #545454;
   --background: #ffffff;
   --accent: #00687a;
   --body: #545454;
@@ -19,22 +21,21 @@
   --font-code: 'JetBrains Mono', monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #24292e;
-    --accent: #f97583;
-    --body: #d1d5da;
-    --big-text: #e1e4e8;
-    --footer: #79b8ff;
-    --surface: #2f363d;
-    --line: #444d56;
-    --lit-line: #3a3f2e;
-    --line-number: #586069;
-    --tip: #85e89d;
-    --warning: #ffab70;
-    --mistake: #f97583;
-    --note: #79b8ff;
-  }
+:root[data-theme='dark'] {
+  --bar-tint: #e1e4e8;
+  --background: #24292e;
+  --accent: #f97583;
+  --body: #d1d5da;
+  --big-text: #e1e4e8;
+  --footer: #79b8ff;
+  --surface: #2f363d;
+  --line: #444d56;
+  --lit-line: #3a3f2e;
+  --line-number: #586069;
+  --tip: #85e89d;
+  --warning: #ffab70;
+  --mistake: #f97583;
+  --note: #79b8ff;
 }
 
 html,

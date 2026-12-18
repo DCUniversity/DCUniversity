@@ -16,6 +16,7 @@ Status: approved
 ## Controls
 - Moving the mouse shows icons at the bottom right: theme, home, back, forward. They fade when the mouse is idle.
 - Esc goes to the homepage.
+- Details (Status: draft): the bar shows when a deck opens and fades 2 seconds after the mouse last moved (0.3 s fade); a keyboard focus on a button brings it back. The back and forward buttons do what the arrow keys do. A click on the bar never counts as a click on the slide. The home button and Esc go to the empty address (#/), which opens the first deck until the homepage exists (step 6). The bar is not on the error screen of a broken deck, but Esc works there.
 - On the cover, the icons appear over the authors, on a partly transparent background (not a solid color).
 
 ## End screen
@@ -26,7 +27,8 @@ Status: approved
 ## Theme
 - The theme is switched with the theme icon. There is no keyboard shortcut.
 - The theme used is: the student's saved manual choice; otherwise the computer's light or dark setting; otherwise light.
-- A manual choice is saved in the browser.
+- A manual choice is saved in the browser, under the key dcu.theme, as the word light or dark. (Status: draft)
+- How it works (Status: draft): the page carries data-theme="light" or "dark" on its root element, set by script before the first draw, and the CSS reads that attribute (not the media query). The computer's setting is read once, when the site opens.
 
 ## Addresses
 - Each slide has its own address, with #: #/python/basic/variables/types/7 (subject, level, group, deck, slide number).

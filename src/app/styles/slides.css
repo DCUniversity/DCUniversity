@@ -285,10 +285,57 @@
   color: var(--light);
 }
 
-@media (prefers-color-scheme: dark) {
-  .token {
-    color: var(--dark);
-  }
+:root[data-theme='dark'] .token {
+  color: var(--dark);
+}
+
+/* Control bar (docs/specs/design/slides.md): theme, home, back, forward at the bottom right.
+   Partly transparent (16% of the tint) and blurred, so what is behind it does not show through. */
+.control-bar {
+  position: absolute;
+  right: 40px;
+  top: 680px;
+  z-index: 10;
+  display: flex;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bar-tint) 16%, transparent);
+  backdrop-filter: blur(10px);
+  opacity: 1;
+  transition: opacity 0.3s;
+}
+
+/* Faded while the mouse is idle; a keyboard focus inside brings it back. */
+.control-bar-idle {
+  opacity: 0;
+}
+
+.control-bar-idle:focus-within {
+  opacity: 1;
+}
+
+.control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--body);
+  cursor: pointer;
+}
+
+.control-button svg {
+  width: 36px;
+  height: 36px;
+}
+
+.control-button:focus-visible {
+  outline: 3px solid var(--accent);
 }
 
 /* Code block: 28px on 40px lines, a 52px number column, 14px padding at the sides of each line */

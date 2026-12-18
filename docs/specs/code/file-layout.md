@@ -31,6 +31,8 @@ src/
       animations/      the animation catalog
     navigation/        where the student is in a deck (slide and step), moving forward and back (Status: draft)
     progress/          saved progress
+    theme/             light or dark: the rule, saving it, the hook that applies it (Status: draft)
+    storage.ts         the browser's localStorage, or nothing when it is blocked
     styles/            theme
 ```
 app must never import from compiler. Steps are drawn by the components and run top to bottom by the slide layout. (Status: draft) The one thing kept apart is counting them: the deck page must know how many steps a slide has to move forward and back and to save progress, so navigation/ holds that count and the moves, as plain functions with no drawing.

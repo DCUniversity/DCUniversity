@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { DeckEntry } from '../../types/content';
+import { ControlBar } from '../components/ControlBar';
 import { CoverSlide } from '../components/layouts/CoverSlide';
 import { EndScreen } from '../components/layouts/EndScreen';
 import { NormalSlide } from '../components/layouts/NormalSlide';
@@ -14,23 +15,13 @@ import {
   saveProgress,
   type Progress,
 } from '../progress/progress';
+import { browserStorage, noStorage, type Store } from '../storage';
+import type { Theme } from '../theme/theme';
 import { ErrorPage } from './ErrorPage';
 
-type Store = Pick<Storage, 'getItem' | 'setItem'>;
-
-// localStorage can be missing or blocked: then nothing is saved and the deck still works.
-function browserStorage(): Store | null {
-  try {
-    return window.localStorage;
-  } catch {
-    return null;
-  }
-}
-
-const noStorage: Store = { getItem: () => null, setItem: () => {} };
-
-// Shows one deck. The student moves with clicks and keys (position = slide and step), and the last
-// slide reached is saved under the deck's id. `storage` is where progress is kept (null: nowhere).
+// Shows one deck. The student moves with clicks, keys and the control bar (position = slide and
+// step), and the last slide reached is saved under the deck's id. `storage` is where progress is
+// kept (null: nowhere). The theme and the way home belong to the whole site, so they come as props.
 export function DeckPage({
   deck,
   footer,
@@ -38,6 +29,9 @@ export function DeckPage({
   next,
   initialSlide,
   onSlideChange,
+  theme = 'light',
+  onToggleTheme = () => {},
+  onHome = () => {},
 }: {
   deck: DeckEntry;
   footer: string;
@@ -45,6 +39,9 @@ export function DeckPage({
   next?: { title: string; href: string }; // the next deck, for the end screen
   initialSlide?: number; // from an address: the slide to open (0 is the cover); else the saved one
   onSlideChange?: (slide: number) => void; // told the slide on opening and after each move
+  theme?: Theme;
+  onToggleTheme?: () => void;
+  onHome?: () => void; // the home button and Esc
 }) {
   const store = storage ?? noStorage;
   const slides = deck.slides;
@@ -57,8 +54,12 @@ export function DeckPage({
   const hasError = deck.error !== undefined;
 
   useEffect(() => {
-    if (hasError) return;
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onHome();
+        return;
+      }
+      if (hasError) return;
       const move = moveForKey(event);
       if (move === undefined) return;
       event.preventDefault(); // Space would scroll the page
@@ -66,7 +67,7 @@ export function DeckPage({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [hasError, slides]);
+  }, [hasError, slides, onHome]);
 
   useEffect(() => {
     if (position.slide < 1 || position.slide > slides.length) return;
@@ -95,6 +96,13 @@ export function DeckPage({
 
   return (
     <SlideFrame onClick={onClick} onMouseDown={onMouseDown}>
+      <ControlBar
+        theme={theme}
+        onToggleTheme={onToggleTheme}
+        onHome={onHome}
+        onBack={() => setPosition((current) => back(current, slides))}
+        onForward={() => setPosition((current) => forward(current, slides))}
+      />
       {isEnd(position, slides) && (
         <EndScreen
           title={deck.title}
