@@ -118,6 +118,10 @@ Dictionary, details (Status: draft, step 5c):
 - The cells are in a grid, so all the key cells are as wide as the widest one (at least 220), and the same for the value cells. A cell that is not marked has a transparent 4 px border, so marking a row does not move anything.
 - A mark that is a key marks both cells of that row. A mark that goes inside a list marks only that nested cell (or the cells of a slice). A mark that goes inside a dictionary value (drawn as text) marks the value cell only.
 
+Call stack, details (Status: draft, step 5d):
+- The frames are drawn from the newest (top) to the oldest. The function's name is in the function color (theme.md: #6f42c1 light, #b392f0 dark), bold, size 28, with no colon, then one `name = value` line per variable, size 28, line height 42, the value as written in the deck.
+- The pile starts 60 below the text above it. Known limit: about four frames with one variable each fit above the footer; a fifth overlaps it. A deck with a deeper pile needs a smaller example or a future shrinking rule (not decided).
+
 ### Call stack
 Frames 520 wide, centered and piled, newest on top, 8 apart, surface background, 4 px line border, corner radius 8. The function name is in the function color. Variables are `name = value` text lines, size 28. The top frame has an accent border. (Chosen)
 

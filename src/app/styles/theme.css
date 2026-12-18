@@ -16,6 +16,7 @@
   --warning: #9a6700;
   --mistake: #cf222e;
   --note: #00357a;
+  --function: #6f42c1;
 
   --font-text: 'Open Sans', sans-serif;
   --font-code: 'JetBrains Mono', monospace;
@@ -36,6 +37,7 @@
   --warning: #ffab70;
   --mistake: #f97583;
   --note: #79b8ff;
+  --function: #b392f0;
 }
 
 html,

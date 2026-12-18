@@ -186,3 +186,42 @@ mark=['bia'][0:2]
 dados={(1, 2): {'x': 1}, 3: {1, 2}}
 mark=[3]
 ```
+
+# A pilha de chamadas
+
+```stack
+main:
+  n=3
+
+main:
+  n=3
+fatorial:
+  n=3
+
+main:
+  n=3
+fatorial:
+  n=3
+fatorial:
+  n=2
+
+main:
+  n=3
+fatorial:
+  n=3
+fatorial:
+  n=2
+fatorial:
+  n=1
+
+main:
+  n=3
+fatorial:
+  n=3
+fatorial:
+  n=2
+
+main:
+  n=3
+  resultado=6
+```

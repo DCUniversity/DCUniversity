@@ -1,0 +1,29 @@
+import type { StackStep } from '../../../types/slide';
+import { stateAt } from '../../animations/animationState';
+
+// The call stack animation: frames piled with the newest on top. A step lists the frames from the
+// oldest to the newest, so they are drawn in reverse. Each frame shows the function's name, then
+// its variables as `name = value` lines. `step` is how many steps are done (undefined: the slide
+// is shown whole, so the last state shows).
+export function StackAnimation({ steps, step }: { steps: StackStep[]; step?: number }) {
+  const state = stateAt(steps, step);
+  if (!state) return null;
+  const newestFirst = state.frames.map((frame, index) => ({ frame, index })).reverse();
+  return (
+    <div className="stack">
+      {newestFirst.map(({ frame, index }, position) => (
+        <div
+          className={position === 0 ? 'stack-frame stack-frame-top' : 'stack-frame'}
+          key={index}
+        >
+          <div className="stack-frame-name">{frame.name}</div>
+          {frame.variables.map((variable) => (
+            <div className="stack-line" key={variable.name}>
+              {variable.name} = {variable.value.source}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}

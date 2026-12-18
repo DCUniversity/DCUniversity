@@ -9,6 +9,7 @@ import { LargeCode } from '../blocks/LargeCode';
 import { List } from '../blocks/List';
 import { ListDiagram } from '../blocks/ListDiagram';
 import { Runs } from '../blocks/Runs';
+import { StackAnimation } from '../blocks/StackAnimation';
 import { Table } from '../blocks/Table';
 import { VariablesAnimation } from '../blocks/VariablesAnimation';
 import { blockSteps } from '../../navigation/position';
@@ -47,7 +48,7 @@ function BodyBlock({ block, step }: { block: Block; step?: number }) {
     case 'dict':
       return <DictDiagram steps={block.steps} step={step} />;
     case 'stack':
-      return null; // read and checked (step 3f); drawn in 5d
+      return <StackAnimation steps={block.steps} step={step} />;
   }
 }
 

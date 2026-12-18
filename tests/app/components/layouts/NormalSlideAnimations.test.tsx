@@ -79,6 +79,37 @@ describe('NormalSlide dictionary', () => {
   });
 });
 
+describe('NormalSlide call stack', () => {
+  const stack = {
+    kind: 'stack' as const,
+    steps: [
+      { frames: [{ name: 'main', variables: [] }] },
+      {
+        frames: [
+          { name: 'main', variables: [] },
+          { name: 'f', variables: [] },
+        ],
+      },
+    ],
+  };
+  const frames = (container: HTMLElement) => container.querySelectorAll('.stack .stack-frame');
+
+  it('draws a call stack in the body, one state per step', () => {
+    const at = (step: number) =>
+      render(<NormalSlide title="T" body={[stack]} step={step} footer="R" />).container;
+
+    expect(at(0).querySelector('.slide-body > .stack')).toBeNull();
+    expect(frames(at(1))).toHaveLength(1);
+    expect(frames(at(2))).toHaveLength(2);
+  });
+
+  it('shows the last state when the slide is shown whole', () => {
+    const { container } = render(<NormalSlide title="T" body={[stack]} footer="R" />);
+
+    expect(frames(container)).toHaveLength(2);
+  });
+});
+
 describe('NormalSlide animations', () => {
   it('draws a variables block in the body', () => {
     const { container } = render(<NormalSlide title="T" body={[variables]} footer="R" />);

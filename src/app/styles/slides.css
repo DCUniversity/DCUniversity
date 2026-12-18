@@ -438,6 +438,44 @@
   white-space: pre;
 }
 
+/* Call stack: frames piled with the newest on top (docs/specs/design/slides.md) */
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 60px;
+}
+
+.stack-frame {
+  box-sizing: border-box;
+  width: 520px;
+  padding: 14px 26px;
+  background: var(--surface);
+  border: 4px solid var(--line);
+  border-radius: 8px;
+}
+
+.stack-frame-top {
+  border-color: var(--accent);
+}
+
+.stack-frame-name {
+  font-family: var(--font-code);
+  font-size: 28px;
+  line-height: 42px;
+  font-weight: 700;
+  color: var(--function);
+}
+
+.stack-line {
+  font-family: var(--font-code);
+  font-size: 28px;
+  line-height: 42px;
+  color: var(--big-text);
+  white-space: pre;
+}
+
 /* Big text: centered around y=400 of the slide (259 after the body's top edge) */
 .slide-bigtext {
   position: absolute;
