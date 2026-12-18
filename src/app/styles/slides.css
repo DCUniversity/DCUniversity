@@ -294,12 +294,12 @@
 .control-bar {
   position: absolute;
   right: 40px;
-  top: 680px;
+  top: 696px;
   z-index: 10;
   display: flex;
-  gap: 10px;
-  padding: 6px 10px;
-  border-radius: 14px;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 12px;
   background: color-mix(in srgb, var(--bar-tint) 16%, transparent);
   backdrop-filter: blur(10px);
   opacity: 1;
@@ -319,19 +319,25 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 68px;
-  height: 68px;
+  width: 52px;
+  height: 52px;
   padding: 0;
   border: none;
-  border-radius: 10px;
+  border-radius: 8px;
   background: transparent;
   color: var(--body);
   cursor: pointer;
 }
 
 .control-button svg {
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
+}
+
+/* A simple hover, as on the end screen: the colors invert, immediately (a fade glitched there). */
+.control-button:hover {
+  background: var(--body);
+  color: var(--background);
 }
 
 .control-button:focus-visible {

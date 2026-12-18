@@ -113,9 +113,10 @@ What the buttons do is in ../site/interactions.md. (Status: draft, replaces the 
 
 ### Control icons
 (Chosen)
-- One shared bar at the bottom right, holding theme, home, back and forward, in that order. About 40 from the right edge, top at 680.
-- The bar has corner radius 14 and padding 6 top and bottom, 10 at the sides.
-- Each icon is size 36 in a 68×68 area, 10 apart, in the body text color.
+- One shared bar at the bottom right, holding theme, home, back and forward, in that order. About 40 from the right edge, top at 696 (bottom edge at 760).
+- The bar has corner radius 12 and padding 6 top and bottom, 8 at the sides.
+- Each icon is size 28 in a 52×52 area, 8 apart, in the body text color. (Status: draft, made smaller at the user's request: the first try was 36 in 68×68, bar top 680, radius 14, padding 10, gap 10.)
+- Hover (Status: draft, asked by the user): the same simple effect as the end screen buttons: the button's area fills with the body color and the icon takes the background color, immediately, with no fade, movement or shadow.
 - The bar's background is partly transparent (16% of #545454 in light, 16% of #e1e4e8 in dark) and blurs what is behind it by 10, so the authors on the cover do not show through the icons.
 
 - Icon set (Status: draft, chosen by the user): Lucide, see ../code/tech-stack.md. The icons are sun/moon (theme), house (home), arrow-left (back) and arrow-right (forward).
