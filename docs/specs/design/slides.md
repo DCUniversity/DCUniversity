@@ -96,6 +96,14 @@ No background of their own. Line numbers on the left. The lit line has the lit l
 
 Code with variable boxes, details (Status: draft, step 5e, decided by me after the user said "you can settle everything"): the boxes of the current step are in a row to the right of the code, top aligned with it, 120 from the code and 30 from each other, and wrap to a new row when they do not fit. If any step of the block has variables, the code keeps its place at every step, including the ones with no boxes. Before the first step, and when the block is shown with no step, no boxes are drawn. Known limit: a lot of variables or very wide code can push the boxes below the footer; there is no shrinking rule for this yet.
 
+### Motion
+(Status: draft, step 5f, decided by me after the user said "you can settle everything"; the library is Motion, see ../code/tech-stack.md.)
+- A thing that is added (a variable box, a list cell, a dictionary cell, a stack frame) fades in over 0.25 s, from 92% of its size.
+- A thing that was already there slides to its new place over 0.3 s when others come or go (position only, it is not stretched). A call stack that gets too tall shrinks with a 0.3 s CSS transition.
+- A changed value updates in place, with no animation. A thing that is removed disappears at once (no fade out: keeping it on the page during a fade made the tests and the layout harder, and the user did not ask for it).
+- Reduced motion: when the computer is set to reduce motion, the sliding and the scaling are turned off (Motion's own "user" setting); only the fade remains.
+- Slides appear whole when opened: the first click shows the first state, and going back shows a slide whole, with its things fading in.
+
 ### Variable boxes
 A 243×247 cardboard box: fill #caa267, 6 px edge #9f7a4a, tape #dbd3a4 coming down from the top (33×76). The value is centered on it in #24292e, size 36, and the name is below. The box colors are the same in both themes. (PDF; value size chosen)
 

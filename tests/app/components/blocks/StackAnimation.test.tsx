@@ -117,6 +117,13 @@ describe('StackAnimation', () => {
     expect(scaleAt(7)).toBeLessThan(scaleAt(6));
   });
 
+  it('starts each new frame transparent, so it can fade in', () => {
+    const { container } = render(<StackAnimation steps={steps} step={1} />);
+
+    const frame = container.querySelector('.stack-frame') as HTMLElement;
+    expect(Number(frame.style.opacity)).toBeLessThan(0.05); // Motion starts at 0.001
+  });
+
   it('draws an empty stack as nothing inside', () => {
     const none = [{ frames: [] }];
     const { container } = render(<StackAnimation steps={none} step={1} />);

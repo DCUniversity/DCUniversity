@@ -34,6 +34,15 @@ describe('CellRow', () => {
     expect(marked).toEqual([false, true]);
   });
 
+  it('starts each new cell transparent, so it can fade in', () => {
+    const { container } = render(
+      <CellRow items={[value('int', '1')]} path={[]} marked={new Set()} />,
+    );
+
+    const slot = container.querySelector('.list-slot') as HTMLElement;
+    expect(Number(slot.style.opacity)).toBeLessThan(0.05); // Motion starts at 0.001
+  });
+
   it('draws a row that has a path as a nested row of smaller cells', () => {
     const { container } = render(
       <CellRow items={[value('int', '1')]} path={[0]} marked={new Set()} />,

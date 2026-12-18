@@ -113,6 +113,7 @@
 - Web Animations API discarded: not a library.
 - Accepted cost: layout animations do not work on SVG, so arrows that follow
   memory boxes need our own work.
+- Installed at step 5f of task 1.6: `motion` 15.0.3 (MIT, supports React 18 and 19, released 2026-12-15), imported from `motion/react`. It made the built JavaScript bigger: 246.8 kB before, 355.2 kB after (115.3 kB gzipped), measured with `npm run build`. There is no size budget for now. What it does on the site is in design/slides.md, Motion. (Status: draft)
 
 ## No check of animation values against Python
 - Dropped: the goal is that slides render correctly, not that the code in them

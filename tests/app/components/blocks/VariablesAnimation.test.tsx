@@ -51,6 +51,13 @@ describe('VariablesAnimation', () => {
     expect(values(container)).toEqual(['5', "'oi'"]);
   });
 
+  it('starts each new box transparent, so it can fade in', () => {
+    const { container } = render(<VariablesAnimation steps={steps} step={1} />);
+
+    const group = container.querySelector('.variable-group') as HTMLElement;
+    expect(Number(group.style.opacity)).toBeLessThan(0.05); // Motion starts at 0.001
+  });
+
   it('draws one group per variable, inside the row', () => {
     const { container } = render(<VariablesAnimation steps={steps} step={2} />);
 

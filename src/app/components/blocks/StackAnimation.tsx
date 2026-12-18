@@ -1,5 +1,7 @@
+import { motion } from 'motion/react';
 import type { StackStep } from '../../../types/slide';
 import { stateAt } from '../../animations/animationState';
+import { fadeInAndMove } from '../../animations/motionConfig';
 import { stackScale } from '../../animations/stackScale';
 
 // The call stack animation: frames piled with the newest on top. A step lists the frames from the
@@ -15,9 +17,10 @@ export function StackAnimation({ steps, step }: { steps: StackStep[]; step?: num
   return (
     <div className="stack" style={scale < 1 ? { transform: `scale(${scale})` } : undefined}>
       {newestFirst.map(({ frame, index }, position) => (
-        <div
+        <motion.div
           className={position === 0 ? 'stack-frame stack-frame-top' : 'stack-frame'}
           key={index}
+          {...fadeInAndMove}
         >
           <div className="stack-frame-name">{frame.name}</div>
           {frame.variables.map((variable) => (
@@ -25,7 +28,7 @@ export function StackAnimation({ steps, step }: { steps: StackStep[]; step?: num
               {variable.name} = {variable.value.source}
             </div>
           ))}
-        </div>
+        </motion.div>
       ))}
     </div>
   );

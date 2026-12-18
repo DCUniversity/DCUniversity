@@ -131,6 +131,14 @@ describe('DictDiagram', () => {
     expect(container.querySelector('.dict-key')?.classList.contains('dict-cell-marked')).toBe(false);
   });
 
+  it('starts each new cell transparent, so it can fade in', () => {
+    const { container } = render(<DictDiagram steps={steps} step={1} />);
+
+    for (const cell of container.querySelectorAll<HTMLElement>('.dict-cell')) {
+      expect(Number(cell.style.opacity)).toBeLessThan(0.05); // Motion starts at 0.001
+    }
+  });
+
   it('draws an empty dictionary as its name only', () => {
     const empty = [{ name: 'vazio', entries: [], marks: [] }];
     const { container } = render(<DictDiagram steps={empty} step={1} />);

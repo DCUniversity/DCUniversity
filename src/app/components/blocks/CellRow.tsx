@@ -1,5 +1,7 @@
+import { motion } from 'motion/react';
 import type { PyValue } from '../../../types/slide';
 import { cellKey } from '../../animations/markedCells';
+import { fadeInAndMove } from '../../animations/motionConfig';
 
 // A row of cells, each with its index below. A list or tuple in a cell is a row of smaller cells
 // inside it (docs/specs/design/slides.md, List diagram); any other value is its text as written.
@@ -24,7 +26,7 @@ export function CellRow({
         if (nested) classes.push('list-cell-nested');
         if (marked.has(cellKey(here))) classes.push('list-cell-marked');
         return (
-          <div className="list-slot" key={index}>
+          <motion.div className="list-slot" key={index} {...fadeInAndMove}>
             <div className={classes.join(' ')}>
               {inside ? (
                 <CellRow items={item.items} path={here} marked={marked} />
@@ -33,7 +35,7 @@ export function CellRow({
               )}
             </div>
             <div className="list-index">{index}</div>
-          </div>
+          </motion.div>
         );
       })}
     </div>

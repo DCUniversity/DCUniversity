@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Content } from '../types/content';
+import { MotionRoot } from './animations/motionConfig';
 import { findDeck, firstDeckAddress, formatAddress, parseAddress } from './navigation/address';
 import { DeckPage } from './pages/DeckPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -51,17 +52,19 @@ export function App({ content, footer }: { content: Content; footer: string }) {
 
   if (!found) return <NotFoundPage />;
   return (
-    <DeckPage
-      key={`${found.deck.id}:${changes}`}
-      deck={found.deck}
-      footer={footer}
-      storage={storage}
-      theme={theme}
-      onToggleTheme={toggleTheme}
-      onHome={goHome}
-      next={found.next}
-      initialSlide={found.slide ?? 0}
-      onSlideChange={onSlideChange}
-    />
+    <MotionRoot>
+      <DeckPage
+        key={`${found.deck.id}:${changes}`}
+        deck={found.deck}
+        footer={footer}
+        storage={storage}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onHome={goHome}
+        next={found.next}
+        initialSlide={found.slide ?? 0}
+        onSlideChange={onSlideChange}
+      />
+    </MotionRoot>
   );
 }
