@@ -36,17 +36,23 @@ export function DeckPage({
   footer,
   storage = browserStorage(),
   next,
+  initialSlide,
+  onSlideChange,
 }: {
   deck: DeckEntry;
   footer: string;
   storage?: Store | null;
   next?: { title: string; href: string }; // the next deck, for the end screen
+  initialSlide?: number; // from an address: the slide to open (0 is the cover); else the saved one
+  onSlideChange?: (slide: number) => void; // told the slide on opening and after each move
 }) {
   const store = storage ?? noStorage;
   const slides = deck.slides;
   const [position, setPosition] = useState<Position>(() =>
-    openAt(openingSlide(loadProgress(store)[deck.id], slides.length), slides),
+    openAt(initialSlide ?? openingSlide(loadProgress(store)[deck.id], slides.length), slides),
   );
+  // The end screen keeps the address of the last slide.
+  const shownSlide = Math.min(position.slide, slides.length);
   const selectedAtMouseDown = useRef(false);
   const hasError = deck.error !== undefined;
 
@@ -67,6 +73,10 @@ export function DeckPage({
     const progress: Progress = recordVisit(loadProgress(store), deck.id, position.slide, slides.length);
     saveProgress(store, progress);
   }, [position.slide, deck.id, slides.length, store]);
+
+  useEffect(() => {
+    onSlideChange?.(shownSlide);
+  }, [shownSlide, onSlideChange]);
 
   if (deck.error) return <ErrorPage problem={deck.error} />;
 

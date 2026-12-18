@@ -12,6 +12,11 @@
   font-size: 32px;
 }
 
+/* The not found page uses the same layout, but its heading is not an error red */
+.error-page-plain h1 {
+  color: var(--accent);
+}
+
 .error-page dl {
   display: grid;
   grid-template-columns: max-content 1fr;

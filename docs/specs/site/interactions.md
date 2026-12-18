@@ -30,5 +30,10 @@ Status: approved
 
 ## Addresses
 - Each slide has its own address, with #: #/python/basic/variables/types/7 (subject, level, group, deck, slide number).
+- The deck is named by its folders and file name, not by its id (chosen by the user over the id alone and over path plus id). Renaming a file, group or level breaks links already sent; that is accepted.
+- The address of a deck with no slide number (#/python/basic/variables/types) opens its cover. The slide number is a whole number from 1 up; a number past the last slide opens the last slide. Anything else (a zero, a negative, a fraction, text, a missing or extra part, a name that is not in the content) is an unknown address. (Status: draft)
+- Moving through a deck rewrites the address in place (no new entry in the browser history for each slide), so the Back button leaves the deck. The cover has the address without a number; the end screen keeps the address of the last slide. (Status: draft)
+- An unknown address shows a simple "page not found" screen with a link to the homepage. (Status: draft)
+- Until the homepage exists (step 6), an empty address goes to the first deck. (Status: draft, temporary)
 - Opening a slide's address shows that slide, so a specific slide can be sent to a student.
 - Addresses do not change how saved progress works: it is always the last slide seen, including one opened from a sent link.

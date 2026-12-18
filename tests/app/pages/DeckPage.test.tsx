@@ -242,6 +242,75 @@ describe('DeckPage', () => {
     });
   });
 
+  describe('opening from an address', () => {
+    const saved = JSON.stringify({ abc123: { slide: 3, seen: [3], done: false } });
+    const open = (initialSlide: number, onSlideChange?: (slide: number) => void) =>
+      render(
+        <DeckPage
+          deck={deck}
+          footer="Rodapé"
+          storage={fakeStorage(saved)}
+          initialSlide={initialSlide}
+          onSlideChange={onSlideChange}
+        />,
+      );
+
+    it('opens the slide of the address, not the saved one', () => {
+      open(2);
+
+      expect(title()).toBe('Lista');
+    });
+
+    it('opens the cover for 0, even when progress is saved', () => {
+      open(0);
+
+      expect(title()).toBe('Tipos');
+    });
+
+    it('opens the last slide when the number is past the end', () => {
+      open(99);
+
+      expect(title()).toBe('Seção');
+    });
+
+    it('saves a slide opened from an address as the last slide seen', () => {
+      const storage = fakeStorage(saved);
+      render(<DeckPage deck={deck} footer="Rodapé" storage={storage} initialSlide={1} />);
+
+      expect(storage.saved().abc123.slide).toBe(1);
+    });
+
+    it('reports the slide on opening and after each move', () => {
+      const seen: number[] = [];
+      const view = open(1, (slide) => seen.push(slide));
+
+      fireEvent.click(view.container.querySelector('.slide-frame')!);
+
+      expect(seen[0]).toBe(1);
+      expect(seen[seen.length - 1]).toBe(2);
+    });
+
+    it('reports the last slide, not a new number, on the end screen', () => {
+      const seen: number[] = [];
+      const view = open(3, (slide) => seen.push(slide));
+
+      fireEvent.click(view.container.querySelector('.slide-frame')!);
+
+      expect(screen.getByRole('button', { name: 'Recomeçar' })).toBeTruthy();
+      expect(seen[seen.length - 1]).toBe(3);
+    });
+
+    it('reports 0 after a restart', () => {
+      const seen: number[] = [];
+      const view = open(3, (slide) => seen.push(slide));
+      fireEvent.click(view.container.querySelector('.slide-frame')!);
+
+      fireEvent.click(screen.getByRole('button', { name: 'Recomeçar' }));
+
+      expect(seen[seen.length - 1]).toBe(0);
+    });
+  });
+
   describe('saved progress', () => {
     it('saves each slide reached, with the slides seen', () => {
       const { frame, storage } = setup();

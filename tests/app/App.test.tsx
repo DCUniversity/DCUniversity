@@ -1,0 +1,151 @@
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { App } from '../../src/app/App';
+import type { Content, DeckEntry } from '../../src/types/content';
+
+const run = (text: string) => ({ text, bold: false, italic: false, code: false });
+
+const deckEntry = (file: string, title: string): DeckEntry => ({
+  id: `id-${file}`,
+  file,
+  title,
+  authors: 'DCU',
+  summary: ['Um ponto'],
+  slides: [
+    { kind: 'normal', title: `${title} um`, description: [run('d')], body: [] },
+    { kind: 'normal', title: `${title} dois`, body: [] },
+  ],
+});
+
+const content: Content = {
+  subjects: [
+    {
+      folder: 'python',
+      title: 'Python',
+      levels: [
+        {
+          folder: 'basic',
+          title: 'Básico',
+          groups: [
+            {
+              folder: 'variables',
+              title: 'Variáveis',
+              decks: [deckEntry('types', 'Tipos'), deckEntry('names', 'Nomes')],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+const types = '#/python/basic/variables/types';
+const heading = () => screen.getByRole('heading').textContent;
+const frame = (container: HTMLElement) => container.querySelector('.slide-frame')!;
+
+// Each test starts on a clean address with nothing saved.
+beforeEach(() => {
+  window.localStorage.clear();
+  window.history.replaceState(null, '', '/');
+});
+
+describe('App', () => {
+  it('opens the first deck when the address is empty, and writes its address', () => {
+    render(<App content={content} footer="Rodapé" />);
+
+    expect(heading()).toBe('Tipos');
+    expect(window.location.hash).toBe(types);
+  });
+
+  it('opens the cover of the deck in the address', () => {
+    window.location.hash = '#/python/basic/variables/names';
+
+    render(<App content={content} footer="Rodapé" />);
+
+    expect(heading()).toBe('Nomes');
+  });
+
+  it('opens the slide in the address, whatever progress was saved', () => {
+    window.location.hash = `${types}/2`;
+
+    render(<App content={content} footer="Rodapé" />);
+
+    expect(heading()).toBe('Tipos dois');
+  });
+
+  it('opens the last slide for a number past the end, and corrects the address', () => {
+    window.location.hash = `${types}/40`;
+
+    render(<App content={content} footer="Rodapé" />);
+
+    expect(heading()).toBe('Tipos dois');
+    expect(window.location.hash).toBe(`${types}/2`);
+  });
+
+  it('shows the not found page for an unknown deck, and for a broken address', () => {
+    window.location.hash = '#/python/basic/variables/nothing';
+    const first = render(<App content={content} footer="Rodapé" />);
+    expect(heading()).toBe('Página não encontrada');
+    first.unmount();
+
+    window.location.hash = `${types}/zero`;
+    render(<App content={content} footer="Rodapé" />);
+    expect(heading()).toBe('Página não encontrada');
+  });
+
+  it('shows the not found page when there are no decks at all', () => {
+    render(<App content={{ subjects: [] }} footer="Rodapé" />);
+
+    expect(heading()).toBe('Página não encontrada');
+  });
+
+  it('rewrites the address in place as the student moves, with no new history entries', () => {
+    window.location.hash = types;
+    const { container } = render(<App content={content} footer="Rodapé" />);
+    const before = window.history.length;
+
+    fireEvent.click(frame(container));
+    expect(window.location.hash).toBe(`${types}/1`);
+
+    fireEvent.click(frame(container));
+    expect(window.location.hash).toBe(`${types}/2`);
+    expect(window.history.length).toBe(before);
+  });
+
+  it('writes the address without a number on the cover, and keeps the last slide on the end screen', () => {
+    window.location.hash = `${types}/2`;
+    const { container } = render(<App content={content} footer="Rodapé" />);
+
+    fireEvent.click(frame(container)); // the end screen
+    expect(window.location.hash).toBe(`${types}/2`);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Recomeçar' }));
+    expect(window.location.hash).toBe(types);
+  });
+
+  it('changes deck when the address changes (a pasted link, or the next deck button)', () => {
+    window.location.hash = `${types}/2`;
+    const { container } = render(<App content={content} footer="Rodapé" />);
+    fireEvent.click(frame(container)); // the end screen
+
+    fireEvent.click(screen.getByRole('link', { name: 'Próximo: Nomes' }));
+    act(() => {
+      window.location.hash = '#/python/basic/variables/names';
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+
+    expect(heading()).toBe('Nomes');
+  });
+
+  it('opens a deck from a link with a slide even if the same deck was open before', () => {
+    window.location.hash = `${types}/1`;
+    render(<App content={content} footer="Rodapé" />);
+
+    act(() => {
+      window.location.hash = `${types}/2`;
+      window.dispatchEvent(new HashChangeEvent('hashchange'));
+    });
+
+    expect(heading()).toBe('Tipos dois');
+  });
+});
