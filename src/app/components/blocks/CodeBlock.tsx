@@ -1,10 +1,12 @@
 import type { CodeLine, CodeStep, StepMode } from '../../../types/slide';
 import { Tokens } from './Tokens';
+import { VariableBox } from './VariableBox';
 
 // A code block: a line number column, then the colored lines. With steps, `step` of them are done:
 // highlight keeps every line visible and lights the line of the current step; reveal also hides the
-// lines after it. Step 0 lights nothing (and reveal shows nothing). The variable boxes of a step
-// are drawn in step 5.
+// lines after it. Step 0 lights nothing (and reveal shows nothing). When some step has variables,
+// the variable boxes of the current step sit to the right of the code (docs/specs/design/slides.md),
+// and the code stays in place at the steps with none.
 export function CodeBlock({
   lines,
   steps,
@@ -18,7 +20,7 @@ export function CodeBlock({
   const current: CodeStep | undefined = stepping
     ? steps.steps[Math.min(step, steps.steps.length) - 1]
     : undefined;
-  return (
+  const code = (
     <div className="slide-code">
       {lines.map((line, index) => {
         const classes = ['slide-code-line'];
@@ -35,6 +37,18 @@ export function CodeBlock({
           </div>
         );
       })}
+    </div>
+  );
+
+  if (!steps?.steps.some((codeStep) => codeStep.variables.length > 0)) return code;
+  return (
+    <div className="slide-code-row">
+      {code}
+      <div className="slide-code-variables">
+        {current?.variables.map((variable) => (
+          <VariableBox key={variable.name} name={variable.name} value={variable.value} />
+        ))}
+      </div>
     </div>
   );
 }

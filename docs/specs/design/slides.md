@@ -94,6 +94,8 @@ No background of their own. Line numbers on the left. The lit line has the lit l
 - In a variable box, a long value shrinks so it stays inside the box: size 36 up to 7 characters, 28 up to 12, 22 up to 20, and 18 beyond that, with the text breaking where it must. (Chosen as a starting point; to be checked by eye.)
 - A step that has not been reached shows nothing of the animation. Without a step (a slide shown whole), the animation shows its last state.
 
+Code with variable boxes, details (Status: draft, step 5e, decided by me after the user said "you can settle everything"): the boxes of the current step are in a row to the right of the code, top aligned with it, 120 from the code and 30 from each other, and wrap to a new row when they do not fit. If any step of the block has variables, the code keeps its place at every step, including the ones with no boxes. Before the first step, and when the block is shown with no step, no boxes are drawn. Known limit: a lot of variables or very wide code can push the boxes below the footer; there is no shrinking rule for this yet.
+
 ### Variable boxes
 A 243×247 cardboard box: fill #caa267, 6 px edge #9f7a4a, tape #dbd3a4 coming down from the top (33×76). The value is centered on it in #24292e, size 36, and the name is below. The box colors are the same in both themes. (PDF; value size chosen)
 

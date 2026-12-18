@@ -575,6 +575,27 @@
   display: flex;
 }
 
+/* Code with variable boxes: the boxes sit to the right, 120 from the code and 30 from each other,
+   and go to a new row when they do not fit (docs/specs/design/slides.md, Spacing) */
+.slide-code-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 120px;
+}
+
+.slide-code-row .slide-code {
+  flex: none;
+}
+
+.slide-code-variables {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 30px;
+  min-width: 0;
+}
+
 /* The line of the current step (docs/specs/design/slides.md: lit line color, corner radius 6) */
 .slide-code-line-lit {
   background: var(--lit-line);
