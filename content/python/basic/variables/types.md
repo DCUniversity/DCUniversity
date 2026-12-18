@@ -165,3 +165,24 @@ mark=[0][1]
 itens=[{'a': 1}, {1, 2}, (5, 6), 3.5]
 mark=[2][0]
 ```
+
+# Um dicionário de notas
+
+```dict
+notas={'ana': 8, 'bia': 9}
+
+notas={'ana': 8, 'bia': 9, 'caio': 7}
+mark=['caio']
+
+notas={'ana': 8, 'bia': 9, 'caio': 7}
+mark=['ana']; ['bia']
+
+turma={'ana': [8, 9, 7], 'bia': [6, 10]}
+mark=['ana'][1]
+
+turma={'ana': [8, 9, 7], 'bia': [6, 10]}
+mark=['bia'][0:2]
+
+dados={(1, 2): {'x': 1}, 3: {1, 2}}
+mark=[3]
+```

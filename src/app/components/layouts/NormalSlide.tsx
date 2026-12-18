@@ -3,6 +3,7 @@ import { BigText } from '../blocks/BigText';
 import { Callout } from '../blocks/Callout';
 import { Cards } from '../blocks/Cards';
 import { CodeBlock } from '../blocks/CodeBlock';
+import { DictDiagram } from '../blocks/DictDiagram';
 import { ImageBlock } from '../blocks/ImageBlock';
 import { LargeCode } from '../blocks/LargeCode';
 import { List } from '../blocks/List';
@@ -44,8 +45,9 @@ function BodyBlock({ block, step }: { block: Block; step?: number }) {
     case 'listDiagram':
       return <ListDiagram steps={block.steps} step={step} />;
     case 'dict':
+      return <DictDiagram steps={block.steps} step={step} />;
     case 'stack':
-      return null; // read and checked (step 3f); drawn in 5c and 5d
+      return null; // read and checked (step 3f); drawn in 5d
   }
 }
 

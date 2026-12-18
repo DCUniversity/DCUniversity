@@ -113,6 +113,11 @@ List diagram, details (Status: draft, step 5b):
 ### Dictionary
 The name, then two centered columns of cells 220 wide, 6 apart, surface background, corner radius 8. A marked row has a 4 px accent border on both cells. (Chosen)
 
+Dictionary, details (Status: draft, step 5c):
+- Keys are drawn as the text written in the deck (a tuple key too). A value that is a list or tuple is drawn as nested cells with their indexes, as in the list diagram; a dictionary or a set as text. A value is size 32 in the code font. The name is drawn as in the list diagram (accent color, size 30, 30 above the table).
+- The cells are in a grid, so all the key cells are as wide as the widest one (at least 220), and the same for the value cells. A cell that is not marked has a transparent 4 px border, so marking a row does not move anything.
+- A mark that is a key marks both cells of that row. A mark that goes inside a list marks only that nested cell (or the cells of a slice). A mark that goes inside a dictionary value (drawn as text) marks the value cell only.
+
 ### Call stack
 Frames 520 wide, centered and piled, newest on top, 8 apart, surface background, 4 px line border, corner radius 8. The function name is in the function color. Variables are `name = value` text lines, size 28. The top frame has an accent border. (Chosen)
 
