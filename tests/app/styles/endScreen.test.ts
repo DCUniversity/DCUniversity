@@ -55,8 +55,10 @@ describe('end screen buttons hover', () => {
     }
   });
 
-  it('fades the colors in, instead of jumping', () => {
-    expect(declarationsOf('.end-button')).toMatch(/transition:/);
+  it('changes at once, with no fade (a fade from a transparent background flickers)', () => {
+    for (const selector of ['.end-button', '.end-button-outline', '.end-button-text', '.end-button-filled']) {
+      expect(declarationsOf(selector)).not.toMatch(/transition/);
+    }
   });
 
   it('shows a focus ring for the keyboard', () => {

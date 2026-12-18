@@ -426,9 +426,6 @@
   border-radius: 12px;
   text-decoration: none;
   cursor: pointer; /* a pointing hand only over a real button (interactions.md) */
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
 }
 
 .end-button:focus-visible {
