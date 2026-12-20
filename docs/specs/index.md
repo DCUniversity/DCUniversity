@@ -5,6 +5,7 @@ Read the spec for the area before working on it. List every new spec here.
 - content/content-structure.md: read before changing content folders, image folders or index files.
 - content/slide-format.md: read before writing decks or changing the parser.
 - content/animation-catalog.md: read before using, adding or changing an animation.
+- content/course-design.md: read before planning levels, groups or the order of the lessons.
 
 ## design/: how it looks
 - design/theme.md: read before writing any style, or changing colors, fonts or light/dark.
