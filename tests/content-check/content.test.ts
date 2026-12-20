@@ -6,61 +6,61 @@ import { loadContent, readJson } from '../../src/compiler/content/loadContent';
 import { initHighlighter } from '../../src/compiler/deck/highlightCode';
 import type { SubjectIndex } from '../../src/types/content';
 
-const contentRoot = fileURLToPath(new URL('../../content', import.meta.url));
+const realRoot = fileURLToPath(new URL('../../content', import.meta.url));
+const fixtureRoot = fileURLToPath(new URL('../e2e/content', import.meta.url));
 
 // The decks can have code, which is colored by the highlighter.
 beforeAll(initHighlighter);
 
-const allDecks = () =>
-  loadContent(contentRoot).subjects.flatMap((subject) =>
-    subject.levels.flatMap((level) => level.groups.flatMap((group) => group.decks)),
-  );
+// The checks every content folder must pass. `minimumDecks` is 0 for the real content, which can
+// be empty before the first lesson is written, and 1 for the fixture of the browser tests.
+function contentChecks(name: string, root: string, minimumDecks: number) {
+  const allDecks = () =>
+    loadContent(root).subjects.flatMap((subject) =>
+      subject.levels.flatMap((level) => level.groups.flatMap((group) => group.decks)),
+    );
 
-// Every real deck and index file in /content. More checks join this file in step 3.
-describe('the real content', () => {
-  it('loads without any error', () => {
-    expect(() => loadContent(contentRoot)).not.toThrow();
+  describe(name, () => {
+    it('loads without any error', () => {
+      expect(() => loadContent(root)).not.toThrow();
+    });
+
+    it(`has at least ${minimumDecks} decks`, () => {
+      expect(allDecks().length).toBeGreaterThanOrEqual(minimumDecks);
+    });
+
+    it('gives every deck at least one slide', () => {
+      for (const deck of allDecks()) expect(deck.slides.length).toBeGreaterThan(0);
+    });
+
+    it('gives every deck an id and authors', () => {
+      for (const deck of allDecks()) {
+        expect(deck.id.trim(), `the deck "${deck.file}" has no id`).not.toBe('');
+        expect(deck.authors.trim(), `the deck "${deck.file}" has no authors`).not.toBe('');
+      }
+    });
+
+    it('has no two decks with the same id', () => {
+      const ids = allDecks().map((deck) => deck.id);
+
+      expect(new Set(ids).size).toBe(ids.length);
+    });
+
+    it('has no folder or deck file that the indexes do not list', () => {
+      const main = readJson(`${root}/index.json`) as { subjects: string[] };
+
+      expect(() => checkRootFolders(root, main.subjects)).not.toThrow();
+      for (const folder of main.subjects) {
+        const index = readJson(`${root}/${folder}/index.json`) as SubjectIndex;
+        expect(() => checkSubjectFolders(root, folder, index)).not.toThrow();
+      }
+    });
   });
+}
 
-  it('has at least one subject with at least one deck', () => {
-    const content = loadContent(contentRoot);
+// Every real deck and index file in /content.
+contentChecks('the real content', realRoot, 0);
 
-    const subject = content.subjects[0];
-    const level = subject.levels[0];
-    const group = level.groups[0];
-    expect(group.decks.length).toBeGreaterThan(0);
-  });
-
-  it('gives every deck at least one slide', () => {
-    const decks = allDecks();
-
-    expect(decks.length).toBeGreaterThan(0);
-    for (const deck of decks) expect(deck.slides.length).toBeGreaterThan(0);
-  });
-
-  it('gives every deck an id and authors', () => {
-    const decks = allDecks();
-
-    expect(decks.length).toBeGreaterThan(0);
-    for (const deck of decks) {
-      expect(deck.id.trim(), `the deck "${deck.file}" has no id`).not.toBe('');
-      expect(deck.authors.trim(), `the deck "${deck.file}" has no authors`).not.toBe('');
-    }
-  });
-
-  it('has no two decks with the same id', () => {
-    const ids = allDecks().map((deck) => deck.id);
-
-    expect(new Set(ids).size).toBe(ids.length);
-  });
-
-  it('has no folder or deck file that the indexes do not list', () => {
-    const main = readJson(`${contentRoot}/index.json`) as { subjects: string[] };
-
-    expect(() => checkRootFolders(contentRoot, main.subjects)).not.toThrow();
-    for (const folder of main.subjects) {
-      const index = readJson(`${contentRoot}/${folder}/index.json`) as SubjectIndex;
-      expect(() => checkSubjectFolders(contentRoot, folder, index)).not.toThrow();
-    }
-  });
-});
+// The small content of the browser tests (tests/e2e/content): it has the decks that show every
+// animation, so it must stay valid too.
+contentChecks('the content of the browser tests', fixtureRoot, 2);

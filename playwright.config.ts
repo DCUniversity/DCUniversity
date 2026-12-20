@@ -17,5 +17,7 @@ export default defineConfig({
     command: 'npx vite --port 5198 --strictPort',
     url: 'http://localhost:5198',
     reuseExistingServer: false,
+    // The small content of the browser tests, not the real lessons.
+    env: { CONTENT_DIR: 'tests/e2e/content' },
   },
 });

@@ -50,9 +50,14 @@ tests/
   helpers/                  code shared by several tests, never copied
   test-decks/               sample decks for tests: valid ones, broken ones,
                             and a fake content tree with index.json and images
-  content-check/            checks every real deck in /content
+  content-check/            checks every real deck in /content, and the content of e2e/
   e2e/                      Playwright browser tests (from task 1.6)
+    content/                the small content the browser tests run on (two test
+                            decks that show every animation). It is a content
+                            folder like /content, with its own index files.
 ```
+
+The site reads its content from /content, or from the folder named by the CONTENT_DIR setting (relative to the project, or absolute). Only the browser tests set it (playwright.config.ts), so they never depend on the real lessons, and /content can be empty or change freely. (Status: draft, decided with the user in task 1.7)
 
 ## Functions and files
 Related functions can stay together in one file. If a file grows too large, Claude suggests splitting it and the user decides; Claude never splits a file on its own. Each function does one job and stays short.
