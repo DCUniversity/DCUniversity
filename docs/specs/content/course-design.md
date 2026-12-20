@@ -10,14 +10,18 @@ Decided with the user in task 1.7, after reading how other courses teach Python 
 ## Order of the course
 - The order follows the language features, as most courses do: variables and types, conditionals, loops, functions, lists, dictionaries, and so on. (Chosen by the user over a machine-first order and over a project-first order.)
 - Real code is shown from the first slides.
-- The exact list of levels and groups is not decided yet.
+- The Básico level is focused on understanding programming logic, more than on the many features of Python (the user: string methods are not very useful and would be forgotten; f-strings are fine).
+- Draft outline of the Básico level, to be corrected with the user (Status: draft): 1 Primeiros passos (a program and print; reading errors). 2 Variáveis e tipos (variables, traced with boxes; types; arithmetic and precedence; input and converting). 3 Decisões (comparisons and if/else; elif; and/or/not, which come after if because they have no use before it; conditions with edge cases). 4 Repetição (while; for and range; loop patterns; loops inside loops). 5 Textos (strings as a sequence, f-strings). 6 Funções (define and call; parameters and return; scope and the call stack; breaking a problem into functions). Then the final project. Lists may move into this level, after loops: not decided.
+- The exact list of decks is not decided yet.
 
 ## Projects
-- The course has two kinds of project (Status: draft):
-  - A guided project: the student solves it in a more guided way, step by step.
-  - A final project: the student does it alone.
+- The course has three layers of project (Status: draft, decided by the user):
+  - A small project per group, self-contained, that uses that group's ideas.
+  - A guided project that grows: it gets a new part after every group the student finishes, and it guides the student step by step.
+  - A final project that unifies everything, which the student does alone.
+- The guidance of the guided project is about where to put files and how to organise the work, not about exactly how to write the code (the user). How much guidance exactly is not decided yet.
 - Showing real code in the lessons does not mean giving the student the project. The lessons teach with code on screen. In a project the student writes the solution: neither project hands over the finished code. A guided project gives guidance (steps, hints, what to try next), not the answer. How much guidance exactly is not decided yet. (Status: draft, said by the user)
 - Projects are not checked automatically: people read the student's work. The student receives a document that describes what to do. (Status: draft, said by the user)
 - The project document is a file the student downloads, not a deck. The student already has Python and runs their code themselves; the course does not teach installing it or running it. (Status: draft, said by the user)
-- Not decided yet: how the download is offered (the exercises download wanted on the end screen, see below, is the likely place), where the projects sit in the hierarchy (a group at the end of a level is the likely place, which needs no change to the engine), how many there are, how long they are, and where the student runs the code, since the site only shows code and never runs it.
+- Not decided yet: the theme of the guided project (candidates shown to the user: a cash machine, an expense tracker, a quiz, a number guessing game), the small project of each group, how the download is offered (the exercises download wanted on the end screen, see below, is the likely place), where the project documents sit in the hierarchy (they are downloads, not decks), how long they are, and whether the guided project needs several files and so imports (the user said the guidance covers where to put files).
 - Related, from the roadmap: an exercises download on the end screen of a deck is wanted later (1-slides-site.md). Projects may overlap with it, to be decided with the user.
