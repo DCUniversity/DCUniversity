@@ -20,6 +20,7 @@ Shared rules for all levels are in course-design.md.
 - Deck "Tipos" (about 6 to 8 slides): `int`, `float`, `str`; `type()`; the quotes difference (`"5"` is text, `5` is a number); `TypeError` when text and a number are combined.
   - Mini-project "Ficha de tipos" (Status: draft, the user likes it): the student stores an age (`int`), a height (`float`), a name (`str`) and the same age written as text, in four variables. Then prints each value next to its `type()`, so the student sees the quotes difference in the output. Uses variables, `print`, the four values and `type()` only. The flag `bool` is not used here; it comes in group 3.
 - Deck "Operações" (about 8 to 10 slides): arithmetic operators; `/` always gives a `float`; precedence and parentheses; mixing `int` and `float`; `ZeroDivisionError`.
+  - Mini-project "Divisão da pizza" (Status: draft, the user likes it): the student stores a number of slices and a number of people in variables, then prints each person's share as a decimal (`/`), as whole slices (`//`), and the slices left over (`%`). The three results can be checked against each other by counting the slices. Uses variables, `print` and the three operators only.
 - Deck "Entrada e conversão" (about 8 to 10 slides): `input()` always gives text; `int()`, `float()`, `str()`; `ValueError` when a conversion fails.
 - Not in group 2: `True` and `False` (moved to group 3, with comparisons).
 - Errors appear inside the deck of the topic that causes them. There is no errors deck in group 2.
