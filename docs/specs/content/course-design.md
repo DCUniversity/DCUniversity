@@ -2,7 +2,10 @@
 Status: draft
 
 Decided with the user in task 1.7, after reading how other courses teach Python (CS50P, Think Python, Python for Everybody, Automate the Boring Stuff, MIT 6.0001, the official tutorial, roadmap.sh).
-Each level has its own file: Básico is in course-basico.md.
+## Map of the course specs
+- course-design.md (this file): shared rules for all levels.
+- course-basic.md: the Básico level (groups, decks, mini-projects). Status: draft, group 1 approved.
+- Later levels: one file each, written when the level is reached.
 
 ## Audience
 - Someone starting to learn to program, in general, who is curious about how computers work. A university student, smart but new to programming (see content/CLAUDE.md for tone).
@@ -22,7 +25,7 @@ Each level has its own file: Básico is in course-basico.md.
 - Showing real code in the lessons does not mean giving the student the project. The lessons teach with code on screen. In a project the student writes the solution: neither project hands over the finished code. A guided project gives guidance (steps, hints, what to try next), not the answer. How much guidance exactly is not decided yet. (Status: draft, said by the user)
 - Projects are not checked automatically: people read the student's work. The student receives a document that describes what to do. (Status: draft, said by the user)
 - The project document is a file the student downloads, not a deck. The student already has Python and runs their code themselves; the course does not teach installing it or running it. (Status: draft, said by the user)
-- The theme of the guided project is a cash machine (caixa eletrônico), chosen by the user (Status: draft). Its parts per group are in course-basico.md.
+- The theme of the guided project is a cash machine (caixa eletrônico), chosen by the user (Status: draft). Its parts per group are in course-basic.md.
 - Not decided yet: how the download is offered (the exercises download wanted on the end screen, see below, is the likely place), where the project documents sit in the hierarchy (they are downloads, not decks), how long they are, and whether the guided project needs several files and so imports (the user said the guidance covers where to put files).
 - Related, from the roadmap: an exercises download on the end screen of a deck is wanted later (1-slides-site.md). Projects may overlap with it, to be decided with the user.
 

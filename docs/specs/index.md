@@ -6,7 +6,7 @@ Read the spec for the area before working on it. List every new spec here.
 - content/slide-format.md: read before writing decks or changing the parser.
 - content/animation-catalog.md: read before using, adding or changing an animation.
 - content/course-design.md: read before planning levels, groups or the order of the lessons (shared rules for all levels).
-- content/course-basico.md: read before planning the Básico level: its groups, decks and mini-projects.
+- content/course-basic.md: read before planning the Básico level: its groups, decks and mini-projects.
 
 ## design/: how it looks
 - design/theme.md: read before writing any style, or changing colors, fonts or light/dark.
