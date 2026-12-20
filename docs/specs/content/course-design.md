@@ -26,7 +26,8 @@ Decided with the user in task 1.7, after reading how other courses teach Python 
 - Projects are not checked automatically: people read the student's work. The student receives a document that describes what to do. (Status: draft, said by the user)
 - The project document is a file the student downloads, not a deck. The student already has Python and runs their code themselves; the course does not teach installing it or running it. (Status: draft, said by the user)
 - The theme of the guided project is a cash machine (caixa eletrônico), chosen by the user (Status: draft). Its parts per group are in course-basic.md.
-- Not decided yet: how the download is offered (the exercises download wanted on the end screen, see below, is the likely place), where the project documents sit in the hierarchy (they are downloads, not decks), how long they are, and whether the guided project needs several files and so imports (the user said the guidance covers where to put files).
+- The mini-project of a deck is the document the student downloads from the end screen of that deck (Status: draft, decided by the user). The end screen's "Baixar exercícios" button (see 1-slides-site.md) is where it is offered.
+- Not decided yet: where the project documents sit in the hierarchy (they are downloads, not decks), how long they are, and whether the guided project needs several files and so imports (the user said the guidance covers where to put files).
 - Related, from the roadmap: an exercises download on the end screen of a deck is wanted later (1-slides-site.md). Projects may overlap with it, to be decided with the user.
 
 ## Open, not discussed yet

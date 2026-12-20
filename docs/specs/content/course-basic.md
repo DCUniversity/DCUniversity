@@ -22,6 +22,7 @@ Shared rules for all levels are in course-design.md.
 - Deck "Operações" (about 8 to 10 slides): arithmetic operators; `/` always gives a `float`; precedence and parentheses; mixing `int` and `float`; `ZeroDivisionError`.
   - Mini-project "Divisão da pizza" (Status: draft, the user likes it): the student stores a number of slices and a number of people in variables, then prints each person's share as a decimal (`/`), as whole slices (`//`), and the slices left over (`%`). The three results can be checked against each other by counting the slices. Uses variables, `print` and the three operators only.
 - Deck "Entrada e conversão" (about 8 to 10 slides): `input()` always gives text; `int()`, `float()`, `str()`; `ValueError` when a conversion fails.
+  - Mini-project "Cadastro rápido" (Status: draft, the user likes it): the student asks for a name, an age and a height with `input`, converts the age and height to numbers, and prints a card. The card also shows the age in months, which uses arithmetic on the converted age. Uses `input`, conversions, variables, arithmetic and `print`.
 - Not in group 2: `True` and `False` (moved to group 3, with comparisons).
 - Errors appear inside the deck of the topic that causes them. There is no errors deck in group 2.
 
