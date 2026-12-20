@@ -1,0 +1,20 @@
+# Course design: Básico level
+Status: draft
+Shared rules for all levels are in course-design.md.
+
+## Outline
+- Draft outline of the Básico level, to be corrected with the user (Status: draft): 1 Primeiros passos (a program and print; reading errors). 2 Variáveis e tipos (variables, traced with boxes; types; arithmetic and precedence; input and converting). 3 Decisões (comparisons and if/else; elif; and/or/not, which come after if because they have no use before it; conditions with edge cases). 4 Repetição (while; loop patterns such as counter and accumulator; break and continue). 5 Listas e for (lists; for over a list and over range; loop patterns such as search and biggest; loops inside loops). 6 Textos (strings as a sequence, f-strings). 7 Funções (define and call; parameters and return; scope and the call stack; breaking a problem into functions). Then the final project.
+- Lists are in the Básico level (decided by the user, because for loops run over sequences); their place after while and before for was confirmed by the user.
+- The Básico level is focused on understanding programming logic, more than on the many features of Python (the user: string methods are not very useful and would be forgotten; f-strings are fine).
+- Groups: one group per topic of the outline (7 groups in Básico). Each group gets its own small project. The number of decks per group is not fixed: it follows the ideas the group must teach, with each deck 10 to 25 slides (content/CLAUDE.md). (Status: draft, chosen by the user over smaller groups of one deck each and over 3 to 4 big groups.)
+
+## Group 1 Primeiros passos (Status: approved by the user)
+- Deck "Meu primeiro programa": what Python is and what the course is for (short opening); what a program is (instructions followed in order); the computer does exactly what the code says; code and output are different things; `print`, text in quotes; several values in one `print`, separated by commas; comments with `#`; `\n` for a new line only if the deck needs it; code is exact (case, spaces, punctuation); a small experiment changing one thing to see what changes; layout: one instruction per line, related lines together, a blank line between two ideas, shown with two versions of the same program (with and without blank lines) and the test "does the program change?" (no). Indentation is left for group 3.
+- Deck "Lendo mensagens de erro": an error is information; where the message appears and what it contains (line and kind); syntax error (missing quote or parenthesis); name error (misspelled or never-created name); read the message from the bottom up; a short routine when an error appears.
+- Not in group 1: the quotes-around-numbers difference (moved to group 2, types).
+- Mini-project 1, "Ficha de personagem" (Status: approved by the user): show a fixed character card (title, separator lines of `=`, and the lines Nome, Classe, Nível, Vida) with no input. Requirements: (1) the card is shown with `print` only, no input from the user; (2) the card has a title, `=` lines above and below, and the four lines; (3) the character data is fixed in the code, written directly in the `print`; (4) at least one `print` receives two or more values separated by commas, such as `print("Nível: ", 3)`; (5) at least two comments with `#`; (6) blocks of lines for different ideas are separated by a blank line. Self-check list before sending: runs without error, output equals the example line by line, the two comments explain the parts after them, there is at least one blank line between two blocks, and nothing that is not yet taught (no `input`, no variables) is used.
+
+## Not decided yet
+- The exact list of decks in the other groups.
+- The small project of groups 2 to 7.
+- The guided project parts for Básico (see course-design.md, Projects).
