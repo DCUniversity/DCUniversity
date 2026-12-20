@@ -27,9 +27,9 @@ Shared rules for all levels are in course-design.md.
 - Errors appear inside the deck of the topic that causes them. There is no errors deck in group 2.
 
 ## Group 3 Decisões (Status: draft)
-- Deck "Comparações" (about 6 to 8 slides): the comparison operators `==`, `!=`, `<`, `>`, `<=`, `>=`; a comparison can be printed, and the result is `True` or `False` (moved from group 2); `==` compares and `=` assigns; `TypeError` when a text and a number are compared with `<`.
-- Deck "if e else" (about 8 to 10 slides): `if` with a comparison as its condition, `else` for the other case; the block under the `if` and its indentation (moved from group 1); `SyntaxError` for a missing colon; `IndentationError` for a block that is not indented; `SyntaxError` for `=` used where `==` is needed.
-- Deck "elif" (about 5 to 7 slides): more than two paths; why the order of the checks matters; `SyntaxError` for an `elif` or `else` with no `if` before it.
+- Deck "Comparações" (about 6 to 8 slides, no `if` yet): the comparison operators `==`, `!=`, `<`, `>`, `<=`, `>=`; a comparison can be printed, and the result is `True` or `False` (moved from group 2); `==` compares and `=` assigns; `TypeError` when a text and a number are compared with `<`.
+  - Mini-project "Tabela de comparações" (Status: draft, the user chose it): the program asks for two numbers with `input` and converts them. It prints the six comparison operators for the two numbers, each line with a label (for example `a == b: False`). It also prints comparisons of calculations on the typed numbers (for example `a + b == 10` or `a / 2 == 3.5`), and the `type()` of each number. Comments explain each block. Uses `input`, conversion, variables, arithmetic, `type()`, `print`, comments and the comparison operators. No `if`.
+- Deck "if, else e elif" (about 12 to 14 slides): `if` with a comparison as its condition, `else` for the other case, `elif` for more than two paths; the block under the `if` and its indentation (moved from group 1); why the order of the checks matters; `SyntaxError` for a missing colon, for `=` used where `==` is needed, and for an `elif` or `else` with no `if` before it; `IndentationError` for a block that is not indented.
 - Deck "and, or e not" (about 6 to 8 slides): combining conditions; `not` and its effect; edge cases such as `>` versus `>=` at the limit.
 - `and`, `or` and `not` come after `if`, because they have no use before it.
 - Errors appear inside the deck of the topic that causes them. There is no errors deck in group 3.
