@@ -26,7 +26,15 @@ Shared rules for all levels are in course-design.md.
 - Not in group 2: `True` and `False` (moved to group 3, with comparisons).
 - Errors appear inside the deck of the topic that causes them. There is no errors deck in group 2.
 
+## Group 3 Decisões (Status: draft)
+- Deck "Comparações" (about 6 to 8 slides): the comparison operators `==`, `!=`, `<`, `>`, `<=`, `>=`; a comparison can be printed, and the result is `True` or `False` (moved from group 2); `==` compares and `=` assigns; `TypeError` when a text and a number are compared with `<`.
+- Deck "if e else" (about 8 to 10 slides): `if` with a comparison as its condition, `else` for the other case; the block under the `if` and its indentation (moved from group 1); `SyntaxError` for a missing colon; `IndentationError` for a block that is not indented; `SyntaxError` for `=` used where `==` is needed.
+- Deck "elif" (about 5 to 7 slides): more than two paths; why the order of the checks matters; `SyntaxError` for an `elif` or `else` with no `if` before it.
+- Deck "and, or e not" (about 6 to 8 slides): combining conditions; `not` and its effect; edge cases such as `>` versus `>=` at the limit.
+- `and`, `or` and `not` come after `if`, because they have no use before it.
+- Errors appear inside the deck of the topic that causes them. There is no errors deck in group 3.
+
 ## Not decided yet
-- The exact list of decks in groups 3 to 7.
+- The exact list of decks in groups 4 to 7.
 - The small project of groups 2 to 7.
 - The guided project parts for Básico (see course-design.md, Projects).
