@@ -18,9 +18,11 @@ describe('code with variable boxes styles', () => {
     expect(declarationsOf('.slide-code-variables')).toMatch(/min-width:\s*0/);
   });
 
-  it('puts 30 between the boxes, wrapping to a new row when they do not fit', () => {
-    const variables = declarationsOf('.slide-code-variables');
-    expect(variables).toMatch(/flex-wrap:\s*wrap/);
-    expect(pixels('.slide-code-variables', 'gap')).toBe(30);
+  it('puts 30 between the boxes, in one row that is scaled down from its top left when too wide', () => {
+    const boxes = declarationsOf('.slide-code-boxes');
+    expect(boxes).toMatch(/flex-wrap:\s*nowrap/);
+    expect(boxes).toMatch(/width:\s*max-content/);
+    expect(boxes).toMatch(/transform-origin:\s*top left/);
+    expect(pixels('.slide-code-boxes', 'gap')).toBe(30);
   });
 });

@@ -235,6 +235,11 @@
   margin-top: 0;
 }
 
+/* Code with variable boxes inside the pair: never wider than the body, so the boxes can shrink */
+.slide-code-output > .slide-code-row {
+  max-width: 100%;
+}
+
 /* Output block: what a program prints (docs/specs/design/slides.md, Output blocks) */
 .slide-output {
   box-sizing: border-box;
@@ -650,12 +655,17 @@
 }
 
 .slide-code-variables {
-  display: flex;
   flex: 1;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  gap: 30px;
   min-width: 0;
+}
+
+/* One row; when the row is wider than the room it is scaled down from its top left (CodeBlock.tsx) */
+.slide-code-boxes {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 30px;
+  width: max-content;
+  transform-origin: top left;
 }
 
 /* The line of the current step (docs/specs/design/slides.md: lit line color, corner radius 6) */

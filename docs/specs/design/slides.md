@@ -115,6 +115,8 @@ Code with variable boxes, details (Status: draft, step 5e, decided by me after t
 ### Variable boxes
 A 243×247 cardboard box: fill #caa267, 6 px edge #9f7a4a, tape #dbd3a4 coming down from the top (33×76). The value is centered on it in #24292e, size 36, and the name is below. The box colors are the same in both themes. (PDF; value size chosen)
 
+Beside code, shrinking (Status: draft, 2026-12-21, chosen by the user after the overflow scan found boxes wrapping off the bottom of the slide): the boxes beside a code block stay in one row, with 30 between them. When the row at full size (count × 243 + 30 between) is wider than the space beside the code (the body width minus the code and the 120 gap), the whole row is scaled down from its top left so it fits exactly, to at most 40% smaller (a scale of 0.6 at the least). The count used is the largest number of boxes at any step of the block, so the boxes keep one size from step to step. The names and values scale with the boxes. When even 0.6 is not enough, the row overflows and the overflow check reports the slide, so the deck is edited.
+
 ### List diagram
 (Chosen)
 - The list name, then a centered row of cells 96×96 (wider if the value needs it), 6 apart, corner radius 8, surface background, 4 px line border.

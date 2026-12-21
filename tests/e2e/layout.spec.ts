@@ -102,3 +102,21 @@ test('the decks are in one centered column', async ({ page }) => {
 
   expect(new Set(markers.map(Math.round)).size).toBe(1);
 });
+
+test('three variable boxes beside code that has an output stay in one row inside the slide', async ({ page }) => {
+  await page.goto('/#/python/basic/overflow/fits/3');
+  await expect(page.locator('.slide-code-row')).toBeVisible();
+  for (let i = 0; i < 3; i++) await page.mouse.click(700, 400); // the three steps
+  await page.waitForTimeout(500);
+
+  const boxes = await page.locator('.variable-box').evaluateAll((all) =>
+    all.map((e) => {
+      const r = e.getBoundingClientRect();
+      return { left: r.left, right: r.right, top: r.top };
+    }),
+  );
+
+  expect(boxes).toHaveLength(3);
+  expect(new Set(boxes.map((b) => Math.round(b.top))).size).toBe(1); // one row
+  expect(Math.max(...boxes.map((b) => b.right))).toBeLessThanOrEqual(1440 - 83 + 1);
+});

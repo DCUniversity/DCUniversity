@@ -110,3 +110,62 @@ describe('CodeBlock variables', () => {
     expect(lit).toEqual([false, true, false]);
   });
 });
+
+describe('CodeBlock variable boxes shrinking', () => {
+  const three = {
+    mode: 'highlight' as const,
+    steps: [
+      { line: 1, variables: [{ name: 'a', value: value('int', '1') }] },
+      {
+        line: 2,
+        variables: [
+          { name: 'a', value: value('int', '1') },
+          { name: 'b', value: value('int', '2') },
+          { name: 'c', value: value('int', '3') },
+        ],
+      },
+    ],
+  };
+
+  // jsdom does no layout: the room beside the code is given by a fake width.
+  const withRoom = (width: number, run: () => void) => {
+    const original = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'clientWidth');
+    Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, get: () => width });
+    try {
+      run();
+    } finally {
+      if (original) Object.defineProperty(HTMLElement.prototype, 'clientWidth', original);
+      else delete (HTMLElement.prototype as { clientWidth?: number }).clientWidth;
+    }
+  };
+
+  const boxes = (container: HTMLElement) =>
+    container.querySelector('.slide-code-boxes') as HTMLElement;
+
+  it('scales the row down so three boxes fit in the room beside the code', () => {
+    withRoom(600, () => {
+      const { container } = render(<CodeBlock lines={lines} steps={three} step={2} />);
+      const scale = 600 / (3 * 243 + 2 * 30);
+      const drawn = boxes(container).style.transform.match(/^scale\((.+)\)$/)![1];
+      expect(Number(drawn)).toBeCloseTo(scale, 4);
+    });
+  });
+
+  it('keeps the same size at a step with fewer boxes (the largest step decides)', () => {
+    withRoom(600, () => {
+      const { container } = render(<CodeBlock lines={lines} steps={three} step={1} />);
+      expect(boxes(container).style.transform).toMatch(/^scale\(0\.\d+\)$/);
+    });
+  });
+
+  it('does not scale when the boxes fit, or when the room is unknown', () => {
+    withRoom(900, () => {
+      const { container } = render(<CodeBlock lines={lines} steps={three} step={2} />);
+      expect(boxes(container).style.transform).toBe('');
+    });
+    withRoom(0, () => {
+      const { container } = render(<CodeBlock lines={lines} steps={three} step={2} />);
+      expect(boxes(container).style.transform).toBe('');
+    });
+  });
+});

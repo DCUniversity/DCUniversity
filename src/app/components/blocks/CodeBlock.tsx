@@ -1,4 +1,6 @@
+import { useLayoutEffect, useRef, useState } from 'react';
 import type { CodeLine, CodeStep, StepMode } from '../../../types/slide';
+import { boxScale } from '../../animations/boxScale';
 import { Tokens } from './Tokens';
 import { VariableBox } from './VariableBox';
 
@@ -16,6 +18,14 @@ export function CodeBlock({
   steps?: { mode: StepMode; steps: CodeStep[] };
   step?: number; // without it, the block is shown whole
 }) {
+  // The room beside the code for the variable boxes, measured once the row is drawn. The boxes are
+  // scaled down to fit it (docs/specs/design/slides.md, Variable boxes).
+  const room = useRef<HTMLDivElement>(null);
+  const [roomWidth, setRoomWidth] = useState(0);
+  useLayoutEffect(() => {
+    setRoomWidth(room.current?.clientWidth ?? 0);
+  }, [lines]);
+
   const stepping = steps !== undefined && step !== undefined;
   const current: CodeStep | undefined = stepping
     ? steps.steps[Math.min(step, steps.steps.length) - 1]
@@ -41,13 +51,20 @@ export function CodeBlock({
   );
 
   if (!steps?.steps.some((codeStep) => codeStep.variables.length > 0)) return code;
+  const mostBoxes = Math.max(...steps.steps.map((codeStep) => codeStep.variables.length));
+  const scale = boxScale(mostBoxes, roomWidth);
   return (
     <div className="slide-code-row">
       {code}
-      <div className="slide-code-variables">
-        {current?.variables.map((variable) => (
-          <VariableBox key={variable.name} name={variable.name} value={variable.value} />
-        ))}
+      <div className="slide-code-variables" ref={room}>
+        <div
+          className="slide-code-boxes"
+          style={scale < 1 ? { transform: `scale(${scale})` } : undefined}
+        >
+          {current?.variables.map((variable) => (
+            <VariableBox key={variable.name} name={variable.name} value={variable.value} />
+          ))}
+        </div>
       </div>
     </div>
   );
