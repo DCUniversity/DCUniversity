@@ -1,1 +1,19 @@
-{ "title": "Python", "levels": [] }
+{ "title": "Python", "levels": [
+  { "folder": "basic",
+    "title": "Básico",
+    "groups": [
+      { "folder": "first-steps",
+        "title": "Primeiros passos",
+        "decks": [
+          { "id": "m3xq8a",
+            "file": "my-first-program",
+            "title": "Meu primeiro programa",
+            "subtitle": "print, texto e comentários",
+            "authors": "DCUniversity",
+            "summary": [
+              "O que é um programa: instruções seguidas em ordem",
+              "A diferença entre código e saída",
+              "O print, o texto entre aspas e várias coisas em um print",
+              "Comentários com #",
+              "Por que o Python é exato e como organizar o código"
+            ] } ] } ] } ] }
