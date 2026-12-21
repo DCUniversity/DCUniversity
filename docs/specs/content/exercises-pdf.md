@@ -37,5 +37,11 @@ How the "Baixar exercícios" button of a deck's end screen gets its file. What t
 - The PDF of a deck is named for the student at download time from the deck title, in lower case without accents and with hyphens, followed by `-exercicios.pdf` (for example `while-e-contador-exercicios.pdf`).
 - Files and tests (names follow file-layout.md): the code lives in `src/compiler/exercises/` (reading, HTML, PDF step), the command in `package.json` as `pdf`, and the tests in `tests/compiler/exercises/`. The reading and the HTML are tested as plain functions. The PDF step is tested with the real Playwright browser, checking that the file is a PDF and has one page per problem for a small test document. Tests that need the browser are the only ones that do.
 
+## Built (Status: draft, written after the code)
+- `npm run pdf` (and the end of `npm run build`) runs `src/compiler/exercises/cli.ts`. The option `--out <folder>` (default `dist`) changes where the PDFs go, and `CONTENT_DIR` changes where the content is read from, as for the site.
+- With the 25 Básico decks, `npm run pdf` made all the PDFs in about 9 seconds on the author's machine (one run, not a benchmark).
+- Every real exercise document is read in `npm test` (tests/content-check/exercisesRead.test.ts), so an unsupported piece of Markdown fails the tests and not only the build.
+- Not done: the PDFs have no table of contents, bookmarks or document title in the file's metadata, and the check list boxes are drawn with CSS, not as form fields.
+
 ## Not decided yet
-- Nothing else is open in this spec. The end screen link and the `download` attribute are part of the app code, described in ../design/slides.md and ../site/interactions.md (to be updated with this spec when the code is written).
+- Nothing else is open in this spec.
