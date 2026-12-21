@@ -8,6 +8,7 @@ import { ImageBlock } from '../blocks/ImageBlock';
 import { LargeCode } from '../blocks/LargeCode';
 import { List } from '../blocks/List';
 import { ListDiagram } from '../blocks/ListDiagram';
+import { OutputBlock } from '../blocks/OutputBlock';
 import { Runs } from '../blocks/Runs';
 import { StackAnimation } from '../blocks/StackAnimation';
 import { Table } from '../blocks/Table';
@@ -35,6 +36,8 @@ function BodyBlock({ block, step }: { block: Block; step?: number }) {
       return <Callout type={block.type} paragraphs={block.paragraphs} />;
     case 'text':
       return <BigText paragraphs={block.paragraphs} />;
+    case 'output':
+      return <OutputBlock lines={block.lines} />;
     case 'code':
       return <CodeBlock lines={block.lines} steps={block.steps} step={step} />;
     case 'large':

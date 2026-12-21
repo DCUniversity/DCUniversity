@@ -94,6 +94,7 @@ export type Block =
   | { kind: 'cards'; cards: Card[] }
   | { kind: 'callout'; type: CalloutType; paragraphs: Run[][] }
   | { kind: 'text'; paragraphs: Run[][] }
+  | { kind: 'output'; lines: string[] }
   | { kind: 'code'; lines: CodeLine[]; steps?: { mode: StepMode; steps: CodeStep[] } }
   | { kind: 'large'; lines: CodeLine[] }
   | { kind: 'image'; alt: string; src: string }

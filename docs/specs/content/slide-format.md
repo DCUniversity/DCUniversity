@@ -166,7 +166,7 @@ A slide whose only text is meant to be big must use a text block, because the fi
 A text block holds one or more paragraphs, with the usual inline formatting. Anything else inside it, such as a list, code block or image, is an error. An empty text block is an error.
 
 ## Output blocks
-(Status: draft, chosen by the user over cards named "Saída" and a second python block; found while writing the first deck, which has to show what `print` prints.)
+(Status: approved by the user ("Do it already"), chosen over cards named "Saída" and a second python block; found while writing the first deck, which has to show what `print` prints. Built and tested.)
 
 An output block shows what a program prints. It is a marked block named output, with no settings:
 ````markdown

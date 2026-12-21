@@ -43,6 +43,24 @@ test('the variable boxes sit to the right of the code on a code slide', async ({
   expect(boxes!.x).toBeGreaterThanOrEqual(code!.x + code!.width);
 });
 
+test('an output block sits under the code, inside the slide, and keeps its empty line', async ({ page }) => {
+  await page.goto('/#/python/basic/variables/types/20');
+
+  const code = await page.locator('.slide-code').first().boundingBox();
+  const output = await page.locator('.slide-output').boundingBox();
+  const footer = await page.locator('.slide-footer').boundingBox();
+  const lines = await page.locator('.slide-output-line').evaluateAll((all) =>
+    all.map((e) => e.getBoundingClientRect().height),
+  );
+
+  expect(output!.y).toBeGreaterThanOrEqual(code!.y + code!.height);
+  expect(output!.y + output!.height).toBeLessThanOrEqual(footer!.y + 0.5);
+  expect(output!.width).toBeGreaterThanOrEqual(340 * (await page.locator('.slide-stage').boundingBox())!.width / 1440 - 1);
+  expect(lines).toHaveLength(3);
+  expect(new Set(lines.map(Math.round)).size).toBe(1); // the empty line is as tall as the others
+  expect(await page.locator('.slide-output-label').textContent()).toBe('Saída');
+});
+
 test('the homepage has the sizes of the spec: top bar 58, panel 270, marker 74', async ({ page }) => {
   await page.goto('/#/');
 

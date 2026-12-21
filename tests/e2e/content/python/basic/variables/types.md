@@ -249,3 +249,19 @@ main:
   n=3
   resultado=6
 ```
+
+# O que o programa mostra
+
+O `print` escreve na tela:
+
+```python
+print("Olá, mundo!")
+print()
+print("Tchau")
+```
+
+:::output
+Olá, mundo!
+
+Tchau
+:::

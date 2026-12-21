@@ -9,6 +9,7 @@ import {
   readCard,
   readCards,
   readMarkedBlock,
+  readOutput,
   readParagraphs,
 } from '../../../src/compiler/deck/readMarkedBlocks';
 import { blockOf, errorFrom, position } from '../../helpers/markdown';
@@ -288,8 +289,93 @@ describe('readCards', () => {
   });
 });
 
+describe('readOutput', () => {
+  const outputOf = (md: string) => readOutput(blockOf(md), 'a.md', md);
+
+  it('reads one line per line, exactly as written', () => {
+    expect(outputOf(':::output\nOlá, mundo!\nNível: 3\n:::')).toEqual({
+      kind: 'output',
+      lines: ['Olá, mundo!', 'Nível: 3'],
+    });
+  });
+
+  it('does not read the lines as Markdown', () => {
+    expect(outputOf(':::output\n* item\n**forte**\n    recuo\n:::').lines).toEqual([
+      '* item',
+      '**forte**',
+      '    recuo',
+    ]);
+  });
+
+  it('keeps a blank line between two lines', () => {
+    expect(outputOf(':::output\nBom dia!\n\nAté amanhã!\n:::').lines).toEqual([
+      'Bom dia!',
+      '',
+      'Até amanhã!',
+    ]);
+  });
+
+  it('ignores blank lines right after the opening marker and right before the closing one', () => {
+    expect(outputOf(':::output\n\nOi\n\n:::').lines).toEqual(['Oi']);
+  });
+
+  it('accepts Windows line endings', () => {
+    expect(outputOf(':::output\r\nOi\r\nTchau\r\n:::').lines).toEqual(['Oi', 'Tchau']);
+  });
+
+  it('accepts exactly 12 lines', () => {
+    const twelve = Array.from({ length: 12 }, (_, index) => `linha ${index + 1}`);
+
+    expect(outputOf(`:::output\n${twelve.join('\n')}\n:::`).lines).toHaveLength(12);
+  });
+
+  it('rejects more than 12 lines, and says how many there are', () => {
+    const thirteen = Array.from({ length: 13 }, (_, index) => `linha ${index + 1}`);
+    const error = errorFrom(() => outputOf(`:::output\n${thirteen.join('\n')}\n:::`));
+
+    expect(error.reason).toBe('An "output" block can have at most 12 lines, and this one has 13.');
+    expect(position(error)).toEqual([1, 1]);
+  });
+
+  it('rejects an empty block, also one with only blank lines', () => {
+    expect(errorFrom(() => outputOf(':::output\n:::')).reason).toBe(
+      'An "output" block needs at least one line.',
+    );
+    expect(errorFrom(() => outputOf(':::output\n\n\n:::')).reason).toBe(
+      'An "output" block needs at least one line.',
+    );
+  });
+
+  it('rejects any setting', () => {
+    const error = errorFrom(() => outputOf(':::output{label="x"}\nOi\n:::'));
+
+    expect(error.reason).toBe(
+      'The setting "label" is not allowed in a "output" block. This block has no settings.',
+    );
+  });
+
+  it('rejects a label written in brackets', () => {
+    const error = errorFrom(() => outputOf(':::output[Saída]\nOi\n:::'));
+
+    expect(error.reason).toBe('A label ([...]) is not allowed in a "output" block.');
+  });
+
+  it('rejects a block that is never closed, at the block', () => {
+    const error = errorFrom(() => outputOf(':::output\nOi'));
+
+    expect(error.reason).toBe(
+      'The "output" block is never closed. Close it with ::: on its own line.',
+    );
+    expect(position(error)).toEqual([1, 1]);
+  });
+});
+
 describe('readMarkedBlock', () => {
   const read = (md: string) => readMarkedBlock(blockOf(md), 'a.md', md);
+
+  it('reads an output block', () => {
+    expect(read(':::output\nOi\n:::').kind).toBe('output');
+  });
 
   it('reads a callout', () => {
     expect(read(callout('Texto.')).kind).toBe('callout');
@@ -307,7 +393,7 @@ describe('readMarkedBlock', () => {
     const error = errorFrom(() => read(':::banner\nTexto.\n:::'));
 
     expect(error.reason).toBe(
-      'The block "banner" is not in the catalog. The blocks are: cards, callout, text.',
+      'The block "banner" is not in the catalog. The blocks are: cards, callout, text, output.',
     );
     expect(position(error)).toEqual([1, 1]);
   });

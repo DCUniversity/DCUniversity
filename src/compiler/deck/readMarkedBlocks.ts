@@ -85,6 +85,36 @@ export function readBigText(
   return { kind: 'text', paragraphs: readParagraphs(node, file) };
 }
 
+// Most lines an output block can have, so it fits under a code block on a slide.
+export const MAX_OUTPUT_LINES = 12;
+
+// An output block: what a program prints, one line per line, read from the source exactly as written.
+// A blank line inside is kept (a program can print one); blank lines at the edges are dropped.
+export function readOutput(
+  node: ContainerDirective,
+  file: string,
+  source: string,
+): Extract<Block, { kind: 'output' }> {
+  checkClosed(node, file, source);
+  checkSettings(node, file, []);
+  checkNoLabel(node, file);
+  const written = source.slice(node.position?.start.offset, node.position?.end.offset).split(/\r?\n/);
+  const lines = written.slice(1, -1);
+  while (lines.length > 0 && lines[0].trim() === '') lines.shift();
+  while (lines.length > 0 && lines[lines.length - 1].trim() === '') lines.pop();
+  if (lines.length === 0) {
+    throw errorAt(file, node, 'An "output" block needs at least one line.');
+  }
+  if (lines.length > MAX_OUTPUT_LINES) {
+    throw errorAt(
+      file,
+      node,
+      `An "output" block can have at most ${MAX_OUTPUT_LINES} lines, and this one has ${lines.length}.`,
+    );
+  }
+  return { kind: 'output', lines };
+}
+
 // One card: its values are the lines between its markers, read from the source exactly as written.
 export function readCard(node: ContainerDirective, file: string, source: string): Card {
   checkClosed(node, file, source);
@@ -120,7 +150,7 @@ export function readCards(
   return { kind: 'cards', cards };
 }
 
-// One marked block (:::name): callout, text or cards. A card outside cards, or any other name, is an error.
+// One marked block (:::name): callout, text, cards or output. A card outside cards, or any other name, is an error.
 export function readMarkedBlock(node: ContainerDirective, file: string, source: string): Block {
   switch (node.name) {
     case 'callout':
@@ -129,13 +159,15 @@ export function readMarkedBlock(node: ContainerDirective, file: string, source: 
       return readBigText(node, file, source);
     case 'cards':
       return readCards(node, file, source);
+    case 'output':
+      return readOutput(node, file, source);
     case 'card':
       throw errorAt(file, node, 'A card must be inside a cards block.');
     default:
       throw errorAt(
         file,
         node,
-        `The block "${node.name}" is not in the catalog. The blocks are: cards, callout, text.`,
+        `The block "${node.name}" is not in the catalog. The blocks are: cards, callout, text, output.`,
       );
   }
 }

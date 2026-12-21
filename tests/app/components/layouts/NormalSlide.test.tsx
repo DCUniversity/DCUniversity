@@ -116,6 +116,28 @@ describe('NormalSlide', () => {
   });
 });
 
+describe('NormalSlide output', () => {
+  it('draws an output block under the code it belongs to', () => {
+    const { container } = render(
+      <NormalSlide
+        title="Título"
+        body={[
+          { kind: 'code', lines: [[]] },
+          { kind: 'output', lines: ['Olá, mundo!'] },
+        ]}
+        footer="Rodapé"
+      />,
+    );
+
+    const body = container.querySelector('.slide-body')!;
+    expect([...body.children].map((element) => element.className)).toEqual([
+      'slide-code',
+      'slide-output',
+    ]);
+    expect(body.querySelector('.slide-output-line')?.textContent).toBe('Olá, mundo!');
+  });
+});
+
 describe('NormalSlide steps', () => {
   const listBlock = {
     kind: 'list' as const,

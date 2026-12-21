@@ -68,6 +68,7 @@ describe('blockSteps', () => {
     expect(blockSteps(paragraph)).toBe(0);
     expect(blockSteps({ kind: 'image', alt: 'a', src: 'b' })).toBe(0);
     expect(blockSteps({ kind: 'large', lines: [] })).toBe(0);
+    expect(blockSteps({ kind: 'output', lines: ['Oi'] })).toBe(0);
   });
 });
 

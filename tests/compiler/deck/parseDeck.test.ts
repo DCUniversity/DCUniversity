@@ -258,6 +258,17 @@ describe('parseDeck', () => {
     ]);
   });
 
+  it('reads an output block that comes after a code block, keeping its blank line', () => {
+    const text = '# Saída\n\n```python\nprint("Oi")\nprint()\nprint("Tchau")\n```\n\n:::output\nOi\n\nTchau\n:::\n';
+
+    const deck = parseDeck(text, 'a.md');
+
+    const slide = deck.slides[0];
+    const body = slide.kind === 'normal' ? slide.body : [];
+    expect(body.map((block) => block.kind)).toEqual(['code', 'output']);
+    expect(body[1]).toEqual({ kind: 'output', lines: ['Oi', '', 'Tchau'] });
+  });
+
   it('reads code with its steps, and large code', () => {
     const deck = parseDeck(read('valid/code.md'), 'valid/code.md');
 
@@ -496,7 +507,7 @@ describe('parseDeck', () => {
     const error = errorOf('broken/block-unknown.md');
 
     expect(error.reason).toBe(
-      'The block "banner" is not in the catalog. The blocks are: cards, callout, text.',
+      'The block "banner" is not in the catalog. The blocks are: cards, callout, text, output.',
     );
     expect(position(error)).toEqual([5, 1]);
   });
