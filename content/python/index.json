@@ -219,4 +219,19 @@
               "Tabelas e linhas montadas com dois laços",
               "Todas as combinações entre duas listas",
               "Cada par uma vez, com range(i + 1, len(...))"
+            ] } ] },
+      { "folder": "text",
+        "title": "Textos",
+        "decks": [
+          { "id": "q8b4jt",
+            "file": "text-as-sequence",
+            "title": "Texto como sequência",
+            "subtitle": "Índices, fatias e três métodos",
+            "authors": "DCUniversity",
+            "summary": [
+              "Um texto como sequência de caracteres, com índices a partir de 0",
+              "len, for e in com texto",
+              "Um texto não se altera: TypeError",
+              "Fatias texto[a:b], que também valem para listas",
+              "Os métodos strip(), lower() e upper()"
             ] } ] } ] } ] }
