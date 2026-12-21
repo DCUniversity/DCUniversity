@@ -91,5 +91,16 @@ Shared rules for all levels are in course-design.md.
 - Recursion and docstrings are left to the intermediate level too (the user).
 - Imports of modules (`math`, `random` and the like) are left to the intermediate level (the user, after comparing with the Curso em Vídeo course, which teaches modules early in its first part). Tuples, dictionaries and exceptions (`try`/`except`) have no deck in Básico either; they belong to a later level that is not designed yet.
 
+## Guided project: caixa eletrônico (Status: draft, theme chosen by the user, who kept it after a comparison with a text adventure and a to-do list; the seven parts approved by the user)
+The guided project grows by one part after each group. It is a single file, because imports are left to the intermediate level. The program keeps its state only while it runs: with no files in Básico, the balance resets on each run, and the document says so. Each part uses only what the student has already learned. As in the rest of the course, the document gives steps and organisation, not the solution (see course-design.md, Projects).
+- Part 1, after "Primeiros passos": the welcome screen. A banner and a menu printed as text (Depositar, Sacar, Extrato, Sair). Nothing works yet. Uses `print`, text, comments.
+- Part 2, after "Variáveis e tipos": the account. The name and a starting balance in variables; the program asks the name and a deposit, converts it, adds it and shows the balance. Uses variables, `input`, conversion, arithmetic.
+- Part 3, after "Decisões": the menu works for one operation. The student picks an option; a withdrawal is refused when the balance is not enough; an invalid option gives a message. Uses `if`/`elif`/`else`, comparisons, `and`/`or`/`not`.
+- Part 4, after "Repetição": the menu repeats until "Sair". A PIN with 3 attempts, after which the account locks. A deposit of zero or less is rejected and asked again. Uses `while`, a counter, `break`, repeat-until-valid.
+- Part 5, after "Listas e for": a transaction list. The statement walks the list and shows each transaction, the number of operations, the biggest deposit and the biggest withdrawal. Uses lists, `for`, `range`, accumulators.
+- Part 6, after "Textos": formatted receipts with f-strings and `:.2f`. The name is cleaned with `strip` and shown with `upper`. The PIN is checked as text: exactly 4 digits. Uses `len`, `in`, f-strings, `strip`, `upper`.
+- Part 7, after "Funções": the program rewritten as `depositar(saldo, valor)`, `sacar(saldo, valor)`, `mostrar_extrato(transacoes)` and `main()`. The behaviour must not change. Uses `def`, `return`, parameters, `main`.
+- My notes: group 7 is a rewrite, not a new feature, so the guided project is a refactor there (the user chose this over adding a transfer between accounts). The final project (not designed yet) could pick the cash machine up at the intermediate level. The cash machine is close to several mini-projects (receipts, menu, Meta de poupança), and the balance resetting on each run may feel odd for a cash machine.
+
 ## Not decided yet
-- The guided project parts for Básico (see course-design.md, Projects).
+- The final project of Básico.
