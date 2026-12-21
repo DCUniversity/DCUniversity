@@ -43,4 +43,28 @@
               "Mudar o valor de uma variável, passo a passo",
               "Trocar o valor de duas variáveis com uma temporária",
               "NameError: usar uma variável antes de criá-la"
+            ] },
+          { "id": "w2k8dz",
+            "file": "types",
+            "title": "Tipos",
+            "subtitle": "int, float e str",
+            "authors": "DCUniversity",
+            "summary": [
+              "Os tipos int, float e str",
+              "Descobrir o tipo com type()",
+              "A diferença entre 5 e \"5\"",
+              "O + com números e com textos",
+              "TypeError: misturar texto e número"
+            ] },
+          { "id": "x8m4tc",
+            "file": "operations",
+            "title": "Operações",
+            "subtitle": "Contas e a ordem delas",
+            "authors": "DCUniversity",
+            "summary": [
+              "Os operadores + - * / // % e **",
+              "A divisão com / sempre dá float",
+              "A divisão inteira e o resto",
+              "A ordem das contas e os parênteses",
+              "ZeroDivisionError: dividir por zero"
             ] } ] } ] } ] }
