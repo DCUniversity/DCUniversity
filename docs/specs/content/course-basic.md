@@ -53,12 +53,12 @@ Shared rules for all levels are in course-design.md.
 - Deck "range": `range(n)`, `range(start, stop)`, `range(start, stop, step)`; `for` with `range` to repeat n times; `for i in range(len(list))` when the position is needed.
   - Mini-project "Duplas de trabalho" (Status: draft, chosen by the user over Boletim com duas listas, Temperatura da semana and Placar por rodadas; it replaced "Plano de parcelas", which the user dropped because it used no list and no step): the code has a list of at least five names fixed in the code. The program forms work pairs in list order (first with second, third with fourth, and so on) and prints them numbered, with `for` and `range(0, len(...), 2)`. If the number of names is odd, the last person is shown as "sem dupla" (with `if`). It then prints the list in reverse, with each name's position, using `range` with a negative step. The pair numbers come from the position, and the program must still work if a name is added to the list. Uses lists, `len`, `range` with start, stop and a positive and a negative step, index arithmetic, `if` and `print`. No input. My notes: the pairing code is trickier than the other candidates, so it may be heavy for a first `range` project.
 - Deck "Padrões com listas": the accumulator over a list; search (is it there? where?); biggest and smallest; counting items that meet a rule; building a new list with only some items.
-  - Mini-project: not decided.
+  - Mini-project "Gastos da semana" (Status: draft, chosen by the user over Temperaturas do mês, Busca na agenda and Notas da turma): the code has a list of seven daily expenses fixed in the code. The student types a daily limit with `input`. The program prints the total (accumulator), the average, the biggest expense and its day, the smallest expense and its day (found by hand, the day is the position plus 1), how many days went over the limit, and a new list, built with `append()`, with the numbers of those days. It must still work if a day is added to the list. Uses lists, `for`, `range` with `len`, accumulator, counter, biggest and smallest, a new list, `input`, conversion, `if` and `print`. My note: the biggest and smallest with their positions are the hardest part, so the program is long.
 - Deck "Loops dentro de loops": a `for` inside a `for`; tracing which values each loop has at each turn; a table made with two loops; a loop over a list inside a loop over another list. No lists of lists.
   - Mini-project: not decided.
 - Not decided: whether the built-ins `sum`, `min` and `max` are shown, and when (the patterns deck makes the student write them by hand first).
 
 ## Not decided yet
 - The exact list of decks in groups 6 and 7.
-- The small project of groups 5 to 7 (group 5: decks 1, 2 and 3 have one).
+- The small project of groups 5 to 7 (group 5: decks 1 to 4 have one).
 - The guided project parts for Básico (see course-design.md, Projects).
