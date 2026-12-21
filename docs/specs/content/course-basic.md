@@ -80,7 +80,7 @@ Shared rules for all levels are in course-design.md.
   - Mini-project: not decided.
 - Default values for parameters, `*args` and `lambda` are left to the intermediate level (the user; default values were briefly put in Básico and then moved out again).
 - Keyword arguments (calling with `name=value`) are not in Básico either, since their main use is with default values (my reading, to confirm).
-- Not decided: recursion and docstrings.
+- Recursion and docstrings are left to the intermediate level too (the user).
 
 ## Not decided yet
 - The small project of group 7 (no deck has one yet).
