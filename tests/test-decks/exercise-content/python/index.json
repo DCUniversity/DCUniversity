@@ -1,0 +1,17 @@
+{ "title": "Python", "levels": [
+  { "folder": "basic",
+    "title": "Básico",
+    "groups": [
+      { "folder": "first",
+        "title": "Primeiro",
+        "decks": [
+          { "id": "ex0001",
+            "file": "one",
+            "title": "Um",
+            "authors": "Autores de teste",
+            "summary": ["Resumo de teste"] },
+          { "id": "ex0002",
+            "file": "two",
+            "title": "Dois",
+            "authors": "Autores de teste",
+            "summary": ["Resumo de teste"] } ] } ] } ] }

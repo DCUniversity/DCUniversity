@@ -17,16 +17,9 @@ import { toProblem } from '../errors/deckProblem.ts';
 import { checkRootFolders, checkSubjectFolders } from './checkFolders.ts';
 import { checkSubjectIndex, checkUniqueIds } from './checkIndex.ts';
 import { imageFinder } from './findImage.ts';
+import { readJson } from './readJson.ts';
 
-// Reads and parses a JSON file. A missing or invalid file fails with a ContentError, naming the path.
-export function readJson(path: string): unknown {
-  if (!existsSync(path)) throw new ContentError(path, 'The file does not exist.');
-  try {
-    return JSON.parse(readFileSync(path, 'utf8'));
-  } catch {
-    throw new ContentError(path, 'The file is not valid JSON.');
-  }
-}
+export { readJson };
 
 // One deck: its index data plus the slides read from its .md file.
 // groupPath is the group folder, relative to contentRoot (e.g. python/basic/variables).
