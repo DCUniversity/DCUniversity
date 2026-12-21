@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && npm run pdf",
+    "build": "tsc --noEmit && npm run pdf && vite build",
     "pdf": "node src/compiler/exercises/cli.ts",
     "preview": "vite preview",
     "test": "vitest run",

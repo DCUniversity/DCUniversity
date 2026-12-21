@@ -18,6 +18,13 @@ How the "Baixar exercícios" button of a deck's end screen gets its file. What t
 
 - **Page breaks: one problem per page, like the sample** (decided by the user, after comparing it with a continuous flow and with exercises flowing and each project on its own page). Every problem, whether an exercise or a project, starts on a new page. A problem that is longer than a page continues on the next page, and the footer is on every page.
 
+- **Changed on 2026-12-21 (Status: draft): the PDFs are made locally and committed to git** (decided by the user, who wants GitHub Pages to ship them; compared with a folder beside the Markdown and with keeping them in dist/). This replaces "made at build time" and "part of the build" above, and the accepted cost "build output, never committed".
+  - Folder: `src/app/public/exercises/<subject>/<level>/<group>/<deck file>.pdf` (the Vite `publicDir`, so `vite build` copies them to the site and the dev server serves them). The address and the end-screen link do not change.
+  - `npm run pdf` writes there by default (`--out` still changes it). `npm run build` still runs it, before `vite build` (`tsc --noEmit && npm run pdf && vite build`), so the build makes fresh PDFs and the site copy includes them. The committed PDFs mean a build that does not run it (a GitHub Pages build that only runs `vite build`) needs no Chromium. Changed after the user asked that the build also makes the PDFs.
+  - The author runs `npm run pdf` after changing an exercise document and commits the PDFs with it.
+  - Stale check: `npm run pdf` also writes `exercises/manifest.json` (the hash of each source document and of the footer text, by PDF path). A test in `npm test` fails when a deck has no PDF or its hash differs, naming the deck and saying to run `npm run pdf`. (PDF bytes cannot be compared, because they hold a creation date.)
+  - `devPdfMiddleware` stays, now reading from `src/app/public`, so a missing PDF is still a 404 and never the page.
+
 ## Look taken from the sample (Status: draft, my reading of the sample the user approved; values estimated by eye, not measured from the file)
 - A4 portrait. Margins as in the sample page replica: about 15 mm at the top, 17 mm at the sides and 29 mm at the bottom (room for the footer).
 - Title of the problem: centered, teal (#006b7d), large, Open Sans semi-bold (see Fonts). Sections (Entrada, Saída, Exemplos, Requisitos, Antes de enviar, Passos): teal, left aligned, same family, a little smaller than the title.
@@ -38,12 +45,12 @@ How the "Baixar exercícios" button of a deck's end screen gets its file. What t
 - Files and tests (names follow file-layout.md): the code lives in `src/compiler/exercises/` (reading, HTML, PDF step), the command in `package.json` as `pdf`, and the tests in `tests/compiler/exercises/`. The reading and the HTML are tested as plain functions. The PDF step is tested with the real Playwright browser, checking that the file is a PDF and has one page per problem for a small test document. Tests that need the browser are the only ones that do.
 
 ## Built (Status: draft, written after the code)
-- `npm run pdf` (and the end of `npm run build`) runs `src/compiler/exercises/cli.ts`. The option `--out <folder>` (default `dist`) changes where the PDFs go, and `CONTENT_DIR` changes where the content is read from, as for the site.
+- `npm run pdf` (and the end of `npm run build`) runs `src/compiler/exercises/cli.ts`. The option `--out <folder>` (default `src/app/public`) changes where the PDFs go, and `CONTENT_DIR` changes where the content is read from, as for the site.
 - With the 25 Básico decks, `npm run pdf` made all the PDFs in about 9 seconds on the author's machine (one run, not a benchmark).
 - Every real exercise document is read in `npm test` (tests/content-check/exercisesRead.test.ts), so an unsupported piece of Markdown fails the tests and not only the build.
 - Not done: the PDFs have no table of contents, bookmarks or document title in the file's metadata, and the check list boxes are drawn with CSS, not as form fields.
 
-- Fix after the first use (Status: draft): in `npm run dev`, an address under `/exercises/` is answered by a small handler of the dev server (`devPdfMiddleware`) from the PDFs that `npm run pdf` made in `dist/`, and with a 404 when the PDF is not there. Before this, the dev server answered such an address with the page itself (status 200), so the link saved a web page under a `.pdf` name that no viewer could open. The earlier text ("leads to a file that does not exist") was wrong about that.
+- Fix after the first use (Status: draft): in `npm run dev`, an address under `/exercises/` is answered by a small handler of the dev server (`devPdfMiddleware`) from the PDFs that `npm run pdf` made in `src/app/public/` (was `dist/` before 2026-12-21), and with a 404 when the PDF is not there. Before this, the dev server answered such an address with the page itself (status 200), so the link saved a web page under a `.pdf` name that no viewer could open. The earlier text ("leads to a file that does not exist") was wrong about that.
 
 ## Not decided yet
 - Nothing else is open in this spec.

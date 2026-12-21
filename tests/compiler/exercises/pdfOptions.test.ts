@@ -7,10 +7,10 @@ const project = resolve('/project');
 const config = { footer: 'Nome do site' };
 
 describe('pdfOptions', () => {
-  it('reads the content from content/, writes into dist/ and uses the site footer', () => {
+  it('reads the content from content/, writes into the public folder and uses the site footer', () => {
     expect(pdfOptions([], {}, project, config)).toEqual({
       contentRoot: resolve(project, 'content'),
-      outDir: resolve(project, 'dist'),
+      outDir: resolve(project, 'src/app/public'),
       footer: 'Nome do site',
     });
   });

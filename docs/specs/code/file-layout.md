@@ -25,7 +25,8 @@ src/
                        the reader, the HTML page, the PDF step, and the command `npm run pdf`
   app/                 the website, in the browser
     main.tsx
-    public/            files copied as-is (favicon); Vite publicDir
+    public/            files copied as-is; Vite publicDir. Holds the exercise PDFs and their
+                       manifest.json (exercises/...), made by `npm run pdf` and committed
     pages/             homepage, deck page, dev error screen
     components/
       home/            homepage pieces: top bar, settings menu, left panel, path of decks (Status: draft)

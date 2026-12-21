@@ -7,6 +7,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { ContentError } from '../../../src/compiler/errors/ContentError';
 import { DeckError } from '../../../src/compiler/errors/DeckError';
 import { buildExercisePdfs } from '../../../src/compiler/exercises/buildExercisePdfs';
+import { MANIFEST_PATH, manifestFor, staleExercisePdfs } from '../../../src/compiler/exercises/exerciseManifest';
 
 const fixture = fileURLToPath(new URL('../../test-decks/exercise-content', import.meta.url));
 const made: string[] = [];
@@ -38,6 +39,14 @@ describe('buildExercisePdfs', () => {
     for (const file of [one, two]) {
       expect(readFileSync(file).subarray(0, 5).toString('latin1')).toBe('%PDF-');
     }
+  }, 120_000);
+
+  it('writes the manifest of the documents the PDFs were made from', async () => {
+    const out = tempFolder();
+    await buildExercisePdfs({ contentRoot: fixture, outDir: out, footer: 'Rodapé' });
+    const manifest = JSON.parse(readFileSync(join(out, MANIFEST_PATH), 'utf8'));
+    expect(manifest).toEqual(manifestFor(fixture, 'Rodapé'));
+    expect(staleExercisePdfs(fixture, out, 'Rodapé')).toEqual([]);
   }, 120_000);
 
   it('puts each problem on its own page', async () => {
