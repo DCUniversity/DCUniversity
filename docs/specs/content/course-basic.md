@@ -70,7 +70,7 @@ Shared rules for all levels are in course-design.md.
 ## Group 7 Funções (Status: draft, five decks chosen by the user over four or three; the user calls functions one of the hardest topics)
 - Deck "Definindo e chamando": why functions exist (repeated code); `def`, the name and the indented body; calling it; a function does nothing until it is called; define before call (`NameError`); a function with no parameters; tracing which line runs after which.
   - Mini-project: not decided.
-- Deck "Parâmetros": parameters versus arguments; one and several parameters; the order matters; the parameter as a variable that exists only inside the function; tracing a call with boxes; default values for parameters (decided by the user: they are in the Básico level, even though they are easy).
+- Deck "Parâmetros": parameters versus arguments; one and several parameters; the order matters; the parameter as a variable that exists only inside the function; tracing a call with boxes.
   - Mini-project: not decided.
 - Deck "return": `return` gives a value back; `return` versus `print` (the classic confusion); using the returned value in a variable or an expression; a function with no `return` gives `None`; `return` ends the function right away.
   - Mini-project: not decided.
@@ -78,8 +78,9 @@ Shared rules for all levels are in course-design.md.
   - Mini-project: not decided.
 - Deck "Dividindo um problema em funções": breaking a bigger problem into small functions; one job per function; rewriting an earlier program (for example a mini-project from group 4 or 5) as functions; the program starts by calling a main function.
   - Mini-project: not decided.
-- `*args` and `lambda` are left to the intermediate level (the user).
-- Not decided: keyword arguments (calling with `name=value`, which default parameters make natural), recursion and docstrings.
+- Default values for parameters, `*args` and `lambda` are left to the intermediate level (the user; default values were briefly put in Básico and then moved out again).
+- Keyword arguments (calling with `name=value`) are not in Básico either, since their main use is with default values (my reading, to confirm).
+- Not decided: recursion and docstrings.
 
 ## Not decided yet
 - The small project of group 7 (no deck has one yet).
