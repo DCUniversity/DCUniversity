@@ -93,4 +93,16 @@
               "A diferença entre = e ==",
               "Comparar textos, e por que texto e número são diferentes",
               "TypeError ao comparar texto com número usando <"
+            ] },
+          { "id": "b9g3lr",
+            "file": "if-else-elif",
+            "title": "if, else e elif",
+            "subtitle": "O programa escolhe um caminho",
+            "authors": "DCUniversity",
+            "summary": [
+              "if: executar um bloco só se a condição for verdadeira",
+              "O recuo e os dois pontos",
+              "else e elif: mais caminhos",
+              "Por que a ordem das condições importa",
+              "SyntaxError e IndentationError mais comuns"
             ] } ] } ] } ] }
