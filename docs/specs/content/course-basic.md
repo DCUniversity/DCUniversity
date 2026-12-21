@@ -39,12 +39,12 @@ Shared rules for all levels are in course-design.md.
 
 ## Group 4 Repetição (Status: draft, three decks chosen by the user over two or four)
 - Deck "while e contador": `while` syntax and condition; the block repeats; tracing with variable boxes; a counter (`i = i + 1`); the stop condition; the infinite loop and how to stop it; off-by-one (`<` versus `<=`).
-  - Mini-project: not decided.
+  - Mini-project "Tabuada" (Status: draft, chosen by the user): the student types a number with `input`, converts it, and prints its times table from 1 to 10 with a counter, in lines like `7 x 3 = 21`. The loop stops exactly after 10 (off-by-one check). Uses `input`, conversion, arithmetic, `while` and a counter.
 - Deck "Acumulador e padrões": accumulator (sum, product); counting how many; repeat an input until it is valid; stop when the user types a special value (sentinel).
   - Mini-project: not decided.
 - Deck "break e continue": `break` to leave the loop; `while True` with `break`; `continue` to skip a turn; when a plain condition is clearer.
-  - Mini-project: not decided.
-- Ideas for mini-projects, not chosen yet (my impressions): "Meta de poupança" (months to reach a goal, fixed deposit, no interest) fits the first deck best; "Adivinhe o número" (fixed secret, hints, attempts count) fits the last deck of the group; "Tabuada", "Contagem regressiva", "Quantos dígitos?" and "Passos até 1" are weaker.
+  - Mini-project "Meta de poupança" (Status: draft, chosen by the user, with an interest rate, in the last deck): the student types a starting amount, a monthly deposit, a monthly interest rate and a goal. Each month: balance = balance * (1 + rate / 100) + deposit. The loop is `while True`, printing the balance each month, and uses `break` when the goal is reached or when a month limit passes (for example 600), so an unreachable goal does not hang the program. Prints the number of months. Uses `input`, conversion, arithmetic, `if`, `and`/`or`, `while True`, `break` and a counter. (Decided by the user over putting it in deck 1; my reason against deck 1 was the extra formula and a subtler infinite-loop case.)
+- Other ideas, not chosen (my impressions): "Adivinhe o número" (fixed secret, hints, attempts count) could fit deck 2 (repeat until valid) but not its accumulator; "Contagem regressiva", "Quantos dígitos?" and "Passos até 1" are weaker. The project of deck 2 is not decided.
 
 ## Not decided yet
 - The exact list of decks in groups 5 to 7.
