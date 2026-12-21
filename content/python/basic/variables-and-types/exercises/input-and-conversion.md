@@ -246,3 +246,67 @@ Altura: 1.8 m
 - A idade em meses é calculada, e não digitada.
 - A idade e a altura foram convertidas antes de serem usadas em contas.
 - Nada que ainda não foi ensinado foi usado (nada de `if`).
+
+# Projeto guiado: Caixa eletrônico, parte 2
+
+Continue o arquivo `caixa.py` da parte 1. Agora o programa conhece a pessoa e a sua conta: pergunta o nome, mostra o saldo inicial e registra um depósito.
+
+## Entrada
+
+A entrada tem duas linhas: o nome da pessoa e o valor do depósito, um número que pode ter ponto decimal.
+
+## Saída
+
+A saída tem o cabeçalho e o menu da parte 1, seguidos das linhas abaixo.
+
+## Exemplos
+
+### Exemplo 1
+
+**Entrada:**
+
+```text
+Ana
+50.5
+```
+
+**Saída:**
+
+```text
+==============================
+CAIXA ELETRÔNICO
+==============================
+1 - Depositar
+2 - Sacar
+3 - Extrato
+4 - Sair
+Qual é o seu nome? Ana
+Olá, Ana! Saldo inicial: 100.0
+Quanto deseja depositar? 50.5
+Depósito feito. Novo saldo: 150.5
+```
+
+## Passos
+
+1. Abra o `caixa.py` e mantenha o cabeçalho e o menu da parte 1 no começo.
+2. Depois do menu, guarde o saldo inicial, 100.0, em uma variável com um nome que diga o que ela guarda.
+3. Peça o nome com `input` e guarde em uma variável.
+4. Mostre uma saudação com o nome e o saldo inicial.
+5. Peça o valor do depósito com `input`. Lembre que o `input` devolve texto: converta antes de usar numa conta.
+6. Some o depósito ao saldo, na mesma variável, e mostre o novo saldo.
+7. Rode o programa com o exemplo e com outros valores.
+
+## Requisitos
+
+1. O saldo fica em uma variável, e o nome em outra.
+2. O depósito é convertido com `float()` antes de ser somado.
+3. O saldo novo é guardado na mesma variável do saldo.
+4. As linhas da saudação e do saldo são montadas como você preferir, desde que a saída seja igual ao exemplo.
+5. Os comentários da parte 1 continuam, e há comentários nos blocos novos.
+
+## Antes de enviar
+
+- O programa roda sem erro com o exemplo.
+- A saída é igual ao exemplo, linha por linha.
+- O saldo inicial aparece escrito uma só vez no código.
+- A parte 1 continua funcionando: cabeçalho e menu estão no lugar.

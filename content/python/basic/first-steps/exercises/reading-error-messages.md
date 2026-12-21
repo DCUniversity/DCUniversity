@@ -143,3 +143,56 @@ Vida: 100
 - Os dois comentários explicam a parte que vem depois deles.
 - Há pelo menos uma linha em branco entre dois blocos.
 - Nada que ainda não foi ensinado foi usado (nada de `input` nem de variáveis).
+
+# Projeto guiado: Caixa eletrônico, parte 1
+
+A partir de agora você vai construir, aos poucos, um programa de caixa eletrônico. Cada grupo do curso acrescenta uma parte. Nesta primeira parte, o programa só mostra a tela de boas-vindas e o menu. Nada funciona ainda.
+
+## Entrada
+
+Este programa não lê nada do teclado.
+
+## Saída
+
+A saída deve ser a tela abaixo, linha por linha.
+
+## Exemplos
+
+### Exemplo 1
+
+**Entrada:** nenhuma
+
+**Saída:**
+
+```text
+==============================
+CAIXA ELETRÔNICO
+==============================
+1 - Depositar
+2 - Sacar
+3 - Extrato
+4 - Sair
+```
+
+## Passos
+
+1. Crie uma pasta para o projeto e, dentro dela, um arquivo chamado `caixa.py`. Todas as partes do projeto continuam **no mesmo arquivo**.
+2. Escreva primeiro o cabeçalho: uma linha de `=`, o título e outra linha de `=`.
+3. Depois do cabeçalho, deixe uma linha em branco no código e escreva as quatro linhas do menu.
+4. Antes de cada bloco, escreva um comentário curto que diga o que ele faz.
+5. Rode o programa e compare a saída com o exemplo, linha por linha.
+6. Guarde o arquivo: nas próximas partes você vai continuar a partir dele.
+
+## Requisitos
+
+1. O programa usa só `print` e comentários.
+2. O cabeçalho tem uma linha de `=` acima e outra abaixo do título.
+3. As quatro opções do menu aparecem na ordem do exemplo.
+4. O código tem um comentário antes de cada bloco, e uma linha em branco entre os blocos.
+
+## Antes de enviar
+
+- O programa roda sem erro.
+- A saída é igual ao exemplo, linha por linha.
+- O arquivo se chama `caixa.py` e está guardado para as próximas partes.
+- Há um comentário antes de cada bloco.

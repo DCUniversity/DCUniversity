@@ -276,3 +276,106 @@ Preço: 35.0
 - Os seis limites de idade (5, 6, 11, 12, 64 e 65) foram testados.
 - Quem entra de graça nunca recebe desconto de terça, nem preço negativo.
 - Nada que ainda não foi ensinado foi usado (nada de listas nem de laços).
+
+# Projeto guiado: Caixa eletrônico, parte 3
+
+Continue o arquivo `caixa.py` da parte 2. Agora o menu funciona, para uma operação por vez: o programa pergunta a opção e executa só essa. O saque só acontece se houver saldo suficiente.
+
+## Entrada
+
+A entrada tem a opção escolhida e, nas opções 1 e 2, o valor da operação.
+
+## Saída
+
+A saída tem o cabeçalho e o menu, a pergunta da opção e o resultado da operação.
+
+## Exemplos
+
+### Exemplo 1
+
+**Entrada:**
+
+```text
+2
+200
+```
+
+**Saída:**
+
+```text
+==============================
+CAIXA ELETRÔNICO
+==============================
+1 - Depositar
+2 - Sacar
+3 - Extrato
+4 - Sair
+Escolha uma opção: 2
+Quanto deseja sacar? 200
+Saldo insuficiente.
+```
+
+### Exemplo 2
+
+**Entrada:**
+
+```text
+2
+30
+```
+
+**Saída:**
+
+```text
+==============================
+CAIXA ELETRÔNICO
+==============================
+1 - Depositar
+2 - Sacar
+3 - Extrato
+4 - Sair
+Escolha uma opção: 2
+Quanto deseja sacar? 30
+Saque feito. Novo saldo: 70.0
+```
+
+### Exemplo 3
+
+**Entrada:** 7
+
+**Saída:**
+
+```text
+==============================
+CAIXA ELETRÔNICO
+==============================
+1 - Depositar
+2 - Sacar
+3 - Extrato
+4 - Sair
+Escolha uma opção: 7
+Opção inválida.
+```
+
+## Passos
+
+1. Mantenha o cabeçalho, o menu e o saldo inicial (100.0) da parte anterior. O nome e o depósito da parte 2 deixam de ser pedidos logo de início: eles passam a fazer parte das opções.
+2. Peça a opção e converta para número.
+3. Use `if`, `elif` e `else` para tratar uma opção por vez: 1 deposita, 2 saca, 3 mostra o saldo, 4 diz "Até logo!" e qualquer outra mostra "Opção inválida."
+4. No saque, compare o valor com o saldo. Só desconte se o saldo for suficiente. Caso contrário, mostre "Saldo insuficiente."
+5. Teste cada opção, e teste os limites do saque: um valor menor, igual e maior que o saldo.
+
+## Requisitos
+
+1. O menu é decidido com `if`, `elif` e `else`.
+2. O saque só altera o saldo quando o valor é menor ou igual ao saldo.
+3. Um valor igual ao saldo é aceito, e deixa o saldo zerado.
+4. A opção 3 mostra o saldo atual, a opção 4 mostra "Até logo!" e qualquer outro valor mostra "Opção inválida."
+5. Os comentários continuam, e os blocos novos também têm comentários.
+
+## Antes de enviar
+
+- O programa roda sem erro para as quatro opções e para uma opção inválida.
+- Um saque igual ao saldo funciona, e um saque maior é recusado.
+- A saída é igual aos exemplos, linha por linha.
+- O saldo nunca fica negativo.

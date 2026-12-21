@@ -29,7 +29,10 @@ function sectionsOf(text: string, level: number): Section[] {
   return sections;
 }
 
-const isMiniProject = (section: Section) => section.title.startsWith('Mini-projeto:');
+// A project is the mini-project of a deck, a part of the guided project, or a final project.
+const PROJECT_PREFIXES = ['Mini-projeto:', 'Projeto guiado:', 'Projeto final:'];
+const isMiniProject = (section: Section) =>
+  PROJECT_PREFIXES.some((prefix) => section.title.startsWith(prefix));
 
 const subjects = (readJson('index.json') as { subjects: string[] }).subjects;
 
@@ -98,7 +101,7 @@ describe('the exercise documents', () => {
     }
   });
 
-  it('give every mini-project the sections Requisitos and Antes de enviar', () => {
+  it('give every project (mini-project, guided project or final project) the sections Requisitos and Antes de enviar', () => {
     for (const deck of decks.filter((d) => existsSync(d.path))) {
       for (const problem of sectionsOf(readFileSync(deck.path, 'utf8'), 1).filter(isMiniProject)) {
         const parts = sectionsOf(`# ${problem.title}\n${problem.body}`, 2).map((part) => part.title);
