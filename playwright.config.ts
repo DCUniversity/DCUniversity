@@ -6,6 +6,8 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   testDir: 'tests/e2e',
   testMatch: '**/*.spec.ts',
+  // The scan of the real lessons has its own command and config (npm run test:overflow).
+  testIgnore: '**/scanContent.spec.ts',
   fullyParallel: true,
   reporter: 'list',
   use: {

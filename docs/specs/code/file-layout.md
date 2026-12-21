@@ -55,6 +55,8 @@ tests/
                             and a fake content tree with index.json and images
   content-check/            checks every real deck in /content, and the content of e2e/
   e2e/                      Playwright browser tests (from task 1.6)
+    overflow/               the overflow scan of the real lessons (see overflow-check.md)
+  overflow/                 Vitest tests of the overflow report code
     content/                the small content the browser tests run on (two test
                             decks that show every animation). It is a content
                             folder like /content, with its own index files.

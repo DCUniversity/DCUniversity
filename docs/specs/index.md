@@ -21,4 +21,5 @@ Read the spec for the area before working on it. List every new spec here.
 
 ## code/: how it is built
 - code/tech-stack.md: read before writing code, or adding, replacing or questioning a library.
+- code/overflow-check.md: read before changing how overflowing slides are found, or the overflow-checker agent.
 - code/file-layout.md: read before creating, moving or renaming files or folders.

@@ -8,7 +8,8 @@
     "pdf": "node src/compiler/exercises/cli.ts",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:overflow": "node tests/e2e/overflow/run.ts"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.3.1",
