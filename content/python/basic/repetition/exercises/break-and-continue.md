@@ -291,3 +291,157 @@ No terceiro exemplo o saldo nunca cresce, então o programa para no mês 600.
 - Um depósito negativo, uma taxa negativa e uma meta zero são recusados.
 - O programa para no mês 600 quando a meta é inalcançável, sem travar.
 - Nada que ainda não foi ensinado foi usado (nada de listas nem de `for`).
+
+# Projeto guiado: Caixa eletrônico, parte 4
+
+Continue o arquivo `caixa.py` da parte 3. Agora o caixa pede um PIN antes de tudo, com no máximo 3 tentativas, e o menu **se repete** até a pessoa escolher "Sair". Depósitos e saques de zero ou menos são recusados.
+
+## Entrada
+
+A entrada tem as tentativas de PIN (o PIN correto é `1234`, lido como texto) e, depois, as opções do menu com os valores de cada operação.
+
+## Saída
+
+A saída tem a pergunta do PIN, o cabeçalho uma vez e, a cada volta, o menu e o resultado da operação.
+
+## Exemplos
+
+### Exemplo 1
+
+**Entrada:**
+
+```text
+1234
+1
+50
+3
+4
+```
+
+**Saída:**
+
+```text
+PIN: 1234
+==============================
+CAIXA ELETRÔNICO
+==============================
+1 - Depositar
+2 - Sacar
+3 - Extrato
+4 - Sair
+Escolha uma opção: 1
+Quanto deseja depositar? 50
+Depósito feito. Novo saldo: 150.0
+1 - Depositar
+2 - Sacar
+3 - Extrato
+4 - Sair
+Escolha uma opção: 3
+Saldo atual: 150.0
+1 - Depositar
+2 - Sacar
+3 - Extrato
+4 - Sair
+Escolha uma opção: 4
+Até logo!
+```
+
+### Exemplo 2
+
+**Entrada:**
+
+```text
+1111
+2222
+3333
+```
+
+**Saída:**
+
+```text
+PIN: 1111
+PIN incorreto.
+PIN: 2222
+PIN incorreto.
+PIN: 3333
+PIN incorreto.
+Cartão bloqueado.
+```
+
+### Exemplo 3
+
+**Entrada:**
+
+```text
+1234
+1
+0
+2
+-5
+2
+100
+4
+```
+
+**Saída:**
+
+```text
+PIN: 1234
+==============================
+CAIXA ELETRÔNICO
+==============================
+1 - Depositar
+2 - Sacar
+3 - Extrato
+4 - Sair
+Escolha uma opção: 1
+Quanto deseja depositar? 0
+Valor inválido.
+1 - Depositar
+2 - Sacar
+3 - Extrato
+4 - Sair
+Escolha uma opção: 2
+Quanto deseja sacar? -5
+Valor inválido.
+1 - Depositar
+2 - Sacar
+3 - Extrato
+4 - Sair
+Escolha uma opção: 2
+Quanto deseja sacar? 100
+Saque feito. Novo saldo: 0.0
+1 - Depositar
+2 - Sacar
+3 - Extrato
+4 - Sair
+Escolha uma opção: 4
+Até logo!
+```
+
+## Passos
+
+1. Antes do menu, peça o PIN em um laço com contador de tentativas. Se acertar, saia do laço com `break`. Se errar as 3 vezes, mostre "Cartão bloqueado." e encerre o programa.
+2. Depois do PIN certo, mostre o cabeçalho **uma vez**.
+3. Coloque o menu e a leitura da opção dentro de um `while True`. O menu aparece a cada volta.
+4. Mantenha o `if`, `elif` e `else` da parte 3 dentro do laço. A opção 4 mostra "Até logo!" e sai do laço com `break`. Qualquer outra opção mostra "Opção inválida." e o laço continua.
+5. No depósito e no saque, recuse valores menores ou iguais a zero com "Valor inválido." Nesse caso, o saldo não muda.
+6. Teste uma sequência com várias operações, o PIN errado três vezes e valores inválidos.
+
+## Requisitos
+
+1. O PIN tem no máximo 3 tentativas, controladas por um contador.
+2. Com 3 erros, o programa mostra "Cartão bloqueado." e termina, sem mostrar o menu.
+3. O menu é repetido em um `while True` e só termina na opção 4.
+4. O saldo continua valendo entre as voltas: ele só é criado uma vez, antes do laço.
+5. Depósito ou saque menor ou igual a zero mostra "Valor inválido." e não altera o saldo.
+6. O saque continua recusado quando o valor é maior que o saldo.
+7. Os comentários continuam, e os blocos novos também têm comentários.
+
+## Antes de enviar
+
+- O programa roda sem erro com os três exemplos.
+- O PIN correto na última tentativa ainda dá acesso.
+- O saldo não volta a 100 a cada volta do menu.
+- A saída é igual aos exemplos, linha por linha.
+- Nada que ainda não foi ensinado foi usado (nada de listas nem de `for`).
