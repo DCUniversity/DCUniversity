@@ -67,4 +67,15 @@
               "A divisão inteira e o resto",
               "A ordem das contas e os parênteses",
               "ZeroDivisionError: dividir por zero"
+            ] },
+          { "id": "y6p3we",
+            "file": "input-and-conversion",
+            "title": "Entrada e conversão",
+            "subtitle": "input, int, float e str",
+            "authors": "DCUniversity",
+            "summary": [
+              "Ler o que a pessoa digita com input",
+              "O input sempre devolve texto",
+              "Converter com int(), float() e str()",
+              "ValueError: um valor que não dá para converter"
             ] } ] } ] } ] }

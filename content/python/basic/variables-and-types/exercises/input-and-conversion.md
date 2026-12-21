@@ -1,0 +1,248 @@
+# Olá com o nome
+
+Escreva um programa que pergunte o nome da pessoa e mostre uma saudação com esse nome.
+
+## Entrada
+
+A entrada tem uma linha, com o nome da pessoa.
+
+## Saída
+
+A saída deve ter uma linha: a saudação, com uma vírgula depois de "Olá" e um ponto de exclamação no fim.
+
+## Exemplos
+
+### Exemplo 1
+
+**Entrada:** Ana
+
+**Saída:**
+
+```text
+Olá, Ana!
+```
+
+### Exemplo 2
+
+**Entrada:** Carlos
+
+**Saída:**
+
+```text
+Olá, Carlos!
+```
+
+Se você usar vírgulas no `print`, o Python coloca um espaço antes do `!`. **Junte os textos com `+`** para controlar os espaços.
+
+# O dobro
+
+Escreva um programa que leia um número inteiro e mostre o dobro dele.
+
+## Entrada
+
+A entrada tem uma linha, com um número inteiro.
+
+## Saída
+
+A saída deve ser uma única linha, só com o número.
+
+## Exemplos
+
+### Exemplo 1
+
+**Entrada:** 21
+
+**Saída:**
+
+```text
+42
+```
+
+### Exemplo 2
+
+**Entrada:** -5
+
+**Saída:**
+
+```text
+-10
+```
+
+O `input` devolve texto. **Converta antes de multiplicar.**
+
+# Área do retângulo
+
+Escreva um programa que leia a base e a altura de um retângulo, em duas linhas, e mostre a área.
+
+## Entrada
+
+A entrada tem duas linhas, com dois números, que podem ter ponto decimal: a base e a altura.
+
+## Saída
+
+A saída deve ser uma única linha, como no exemplo.
+
+## Exemplos
+
+### Exemplo 1
+
+**Entrada:**
+
+```text
+2.5
+4
+```
+
+**Saída:**
+
+```text
+Área: 10.0
+```
+
+### Exemplo 2
+
+**Entrada:**
+
+```text
+3
+5
+```
+
+**Saída:**
+
+```text
+Área: 15.0
+```
+
+Use o tipo de conversão que aceita **números com ponto decimal**.
+
+# A média das notas
+
+Escreva um programa que leia duas notas, em duas linhas, e mostre a média.
+
+## Entrada
+
+A entrada tem duas linhas, com duas notas, que podem ter ponto decimal.
+
+## Saída
+
+A saída deve ser uma única linha, como no exemplo.
+
+## Exemplos
+
+### Exemplo 1
+
+**Entrada:**
+
+```text
+7.5
+9
+```
+
+**Saída:**
+
+```text
+Média: 8.25
+```
+
+Cuidado com a ordem das contas: **a soma vem antes da divisão**.
+
+# Conserte a idade
+
+Este programa deveria mostrar a idade que a pessoa terá no ano que vem, mas dá um erro. Rode o programa, leia a mensagem e conserte o código.
+
+```python
+idade = input("Idade: ")
+print("Ano que vem:", idade + 1)
+```
+
+## Entrada
+
+A entrada tem uma linha, com um número inteiro.
+
+## Saída
+
+Depois de consertado, a saída deve ser uma única linha, como no exemplo.
+
+## Exemplos
+
+### Exemplo 1
+
+**Entrada:** 20
+
+**Saída:**
+
+```text
+Ano que vem: 21
+```
+
+Escreva um comentário com o **tipo do erro** que aparecia antes de consertar.
+
+# Mini-projeto: Cadastro rápido
+
+Escreva um programa que pergunte o nome, a idade e a altura de uma pessoa e mostre um cadastro. O cadastro mostra também a idade em meses.
+
+## Entrada
+
+A entrada tem três linhas: o nome, a idade (um número inteiro) e a altura (um número com ponto decimal).
+
+## Saída
+
+A saída deve ter quatro linhas, como no exemplo.
+
+## Exemplos
+
+### Exemplo 1
+
+**Entrada:**
+
+```text
+Ana
+20
+1.75
+```
+
+**Saída:**
+
+```text
+=== CADASTRO ===
+Nome: Ana
+Idade: 20 anos (240 meses)
+Altura: 1.75 m
+```
+
+### Exemplo 2
+
+**Entrada:**
+
+```text
+Bruno
+33
+1.8
+```
+
+**Saída:**
+
+```text
+=== CADASTRO ===
+Nome: Bruno
+Idade: 33 anos (396 meses)
+Altura: 1.8 m
+```
+
+## Requisitos
+
+1. O programa usa `input` para ler o nome, a idade e a altura, cada um em uma variável.
+2. A idade é convertida com `int()` e a altura com `float()`.
+3. A idade em meses é calculada no código, com uma conta, e guardada em uma variável.
+4. A linha da idade é montada com `str()` e `+`, para que o texto saia exatamente como no exemplo.
+5. A linha do nome e a linha da altura são montadas como você preferir, desde que a saída seja igual ao exemplo.
+6. O código tem comentários que explicam as partes principais.
+
+## Antes de enviar
+
+- O programa roda sem erro com os dois exemplos.
+- A saída é igual ao exemplo, linha por linha, inclusive os espaços.
+- A idade em meses é calculada, e não digitada.
+- A idade e a altura foram convertidas antes de serem usadas em contas.
+- Nada que ainda não foi ensinado foi usado (nada de `if`).
