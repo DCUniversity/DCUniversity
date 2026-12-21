@@ -195,4 +195,16 @@
               "ValueError e TypeError do range",
               "range(len(lista)) para percorrer os índices",
               "Formar pares de itens com passo 2"
+            ] },
+          { "id": "n6s5ep",
+            "file": "list-patterns",
+            "title": "Padrões com listas",
+            "subtitle": "Somar, contar, procurar e achar o maior",
+            "authors": "DCUniversity",
+            "summary": [
+              "Somar e contar os itens de uma lista",
+              "Perguntar com in e procurar uma posição",
+              "O maior e o menor valor, começando no primeiro item",
+              "Montar uma lista nova com append()",
+              "Lista vazia: conferir o tamanho antes de usar o primeiro item"
             ] } ] } ] } ] }
