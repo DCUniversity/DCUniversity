@@ -78,4 +78,19 @@
               "O input sempre devolve texto",
               "Converter com int(), float() e str()",
               "ValueError: um valor que não dá para converter"
+            ] } ] },
+      { "folder": "decisions",
+        "title": "Decisões",
+        "decks": [
+          { "id": "z4n7qh",
+            "file": "comparisons",
+            "title": "Comparações",
+            "subtitle": "True, False e os seis comparadores",
+            "authors": "DCUniversity",
+            "summary": [
+              "Os valores True e False, do tipo bool",
+              "Os comparadores ==, !=, <, >, <= e >=",
+              "A diferença entre = e ==",
+              "Comparar textos, e por que texto e número são diferentes",
+              "TypeError ao comparar texto com número usando <"
             ] } ] } ] } ] }
