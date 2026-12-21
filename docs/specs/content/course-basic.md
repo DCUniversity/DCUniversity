@@ -69,7 +69,7 @@ Shared rules for all levels are in course-design.md.
 
 ## Group 7 Funções (Status: draft, five decks chosen by the user over four or three; the user calls functions one of the hardest topics)
 - Deck "Definindo e chamando": why functions exist (repeated code); `def`, the name and the indented body; calling it; a function does nothing until it is called; define before call (`NameError`); a function with no parameters; tracing which line runs after which.
-  - Mini-project: not decided.
+  - Mini-project "Recibo da lanchonete" (Status: draft, chosen by the user over Ficha de personagem com funções, Menu repetido and Letra com refrão): a receipt printed with small functions with no parameters: a header, a separator line, the items and a footer. The program prints two receipts by calling the same functions again, and one change in a function changes both receipts. Requirements, sketch: `cabecalho()`, `itens()` and `rodape()` with no parameters; `separador()` called at least three times; all functions defined before the first call; comments explain each function. Uses `def`, calling, `print` and comments. No `input` (decided by the user: this deck only teaches functions, so the receipt is fixed text). The functions of this deck have no parameters and no `return`, so input would only be possible inside a function that prints right away, or through variables outside that the functions read, which would teach reading global variables before the scope deck.
 - Deck "Parâmetros": parameters versus arguments; one and several parameters; the order matters; the parameter as a variable that exists only inside the function; tracing a call with boxes.
   - Mini-project: not decided.
 - Deck "return": `return` gives a value back; `return` versus `print` (the classic confusion); using the returned value in a variable or an expression; a function with no `return` gives `None`; `return` ends the function right away.
@@ -81,7 +81,8 @@ Shared rules for all levels are in course-design.md.
 - Default values for parameters, `*args` and `lambda` are left to the intermediate level (the user; default values were briefly put in Básico and then moved out again).
 - Keyword arguments (calling with `name=value`) are not in Básico either, since their main use is with default values (my reading, to confirm).
 - Recursion and docstrings are left to the intermediate level too (the user).
+- Imports of modules (`math`, `random` and the like) are left to the intermediate level (the user, after comparing with the Curso em Vídeo course, which teaches modules early in its first part). Tuples, dictionaries and exceptions (`try`/`except`) have no deck in Básico either; they belong to a later level that is not designed yet.
 
 ## Not decided yet
-- The small project of group 7 (no deck has one yet).
+- The small project of group 7 (deck 1 has one; decks 2 to 5 have none yet).
 - The guided project parts for Básico (see course-design.md, Projects).
