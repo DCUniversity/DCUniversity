@@ -12,7 +12,7 @@ src/
   types/               slide data types, shared by compiler and app
   compiler/            the Markdown reader, run at build time as a Vite plugin
                        (Node only): reads /content, turns decks and indexes
-                       into slide data, runs all content checks. Four folders
+                       into slide data, runs all content checks. Five folders
                        (Status: draft, chosen by the user; tests/compiler mirrors them):
       errors/          the error types (ContentError, DeckError, PyValueError) and deckProblem
       content/         what is read from /content and given to the site: the loading, the
@@ -21,6 +21,8 @@ src/
                        block, and the code colors
       python/          Python values and the animation blocks: the value reader, marks,
                        nesting, step lines, and the animations that use them
+      exercises/       the exercise documents (Status: draft, see ../content/exercises-pdf.md):
+                       the reader, the HTML page, the PDF step, and the command `npm run pdf`
   app/                 the website, in the browser
     main.tsx
     public/            files copied as-is (favicon); Vite publicDir

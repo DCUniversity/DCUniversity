@@ -21,7 +21,7 @@ Status: approved
 
 ## End screen
 - Going forward from the last step of the last slide opens an end screen.
-- It has a home button and a restart button, which goes back to the cover, and a button to the next deck. Its layout is in ../design/slides.md (Status: draft, chosen by the user). A button to download exercises will be added later (see ../../roadmap/1-slides-site.md).
+- It has a home button and a restart button, which goes back to the cover, and a button to the next deck. Its layout is in ../design/slides.md (Status: draft, chosen by the user). "Baixar exercícios" is a link to the PDF of the deck's exercises, at `exercises/<subject>/<level>/<group>/<deck file>.pdf` next to the site, with the `download` attribute set to the name the student sees (the deck title in lower case without accents, hyphens between words, then `-exercicios.pdf`). (Status: draft, see ../content/exercises-pdf.md.) In `npm run dev` the PDFs are not made, so the link leads to a missing file until `npm run pdf` has run.
 - A finished deck reopens on its last slide, with the control icons showing.
 
 ## Theme
