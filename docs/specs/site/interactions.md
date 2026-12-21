@@ -36,6 +36,14 @@ Status: approved
 - Reset clears only the progress (key dcu.progress). The theme, the last view and the name stay. The homepage then shows 0% everywhere at once.
 - Name (chosen by the user): the "Seu nome" field is saved as the student types, with no save button, under dcu.name (see ../site/saved-data.md). It is not used anywhere yet.
 - Only the homepage has it. The slides and the end screen do not.
+- Debug mode (asked by the user, 2026-12-21): the panel has a "Modo debug" switch under the name. Its only effect is to turn off the deck lock below. It is saved under dcu.debug (see saved-data.md), is off at first, and stays when the progress is reset.
+
+## Deck lock (Status: draft, asked by the user 2026-12-21)
+- Inside a group, a deck opens only when the deck before it in the same group is done ("done" as in ../design/homepage.md: its last slide was reached). The first deck of every group is always open, so groups stay free to jump to (chosen by the user over a lock across the whole course). This replaces the earlier rule that any deck opens at any time.
+- Homepage: a locked deck has a dimmed marker with a lock icon in place of its number, and it is not a link. The deck whose turn it is keeps the accent outline.
+- Address: the address of a locked deck (a pasted or typed link, with or without a slide number) shows the homepage instead, with the address changed to #/. Nothing says why; the lock is visible on the homepage.
+- Debug mode on: no deck is locked, on the homepage or by address.
+- Done decks stay done, so a deck is locked only while the deck before it is not done. Resetting the progress locks them again (except the first of each group).
 
 ## Addresses
 - Each slide has its own address, with #: #/python/basic/variables/types/7 (subject, level, group, deck, slide number).

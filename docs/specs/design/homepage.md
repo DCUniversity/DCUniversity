@@ -32,7 +32,7 @@ One tab per subject, the current one marked in the accent color. The settings bu
 - Shows the decks of the group chosen in the left panel, from top to bottom, under the group name.
 - The decks are in one straight, centered column. No zigzag, and no lines connecting them.
 - Each deck is a round marker with its name below.
-- A done deck has an accent-filled marker with a check mark. Other markers show the deck's number in the group. The first deck not done has an accent outline.
+- A done deck has an accent-filled marker with a check mark. Other markers show the deck's number in the group. The first deck not done has an accent outline. A locked deck (see ../site/interactions.md, Deck lock; Status: draft) has a dimmed marker with a lock icon instead of the number and is not a link.
 - Clicking a deck opens it.
 
 ### Footer

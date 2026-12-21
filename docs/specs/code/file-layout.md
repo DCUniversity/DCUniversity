@@ -36,7 +36,7 @@ src/
     navigation/        where the student is in a deck (slide and step), moving forward and back (Status: draft)
     progress/          saved progress
     home/              homepage logic: percentages, the deck to do next, the last view (Status: draft)
-    settings/          the saved student name (Status: draft)
+    settings/          the saved student name and debug mode (Status: draft)
     theme/             light or dark: the rule, saving it, the hook that applies it (Status: draft)
     storage.ts         the browser's localStorage, or nothing when it is blocked
     styles/            theme

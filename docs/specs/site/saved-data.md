@@ -15,5 +15,6 @@ Returning opens the last slide from its first step. If the deck now has fewer sl
 ## Other saved values
 - The theme the student chose by hand (see interactions.md).
 - The student's name (Status: draft, 2026-12-21), under the key dcu.name, as plain text: trimmed, at most 40 characters, and a missing or empty value means no name. Saved as the student types. Not used anywhere yet, and not erased by resetting the progress (see interactions.md, Settings).
+- Debug mode (Status: draft, 2026-12-21), under the key dcu.debug, as the text "1" when on; anything else, or no value, means off. Not erased by resetting the progress.
 - Resetting the progress (Status: draft) empties the key dcu.progress only (saves `{}`), so every deck is at 0% and opens on its cover.
 - The subject and group the student last had open (see ../design/homepage.md). (Status: draft) Saved under the key dcu.view as `{ "subject": "python", "level": "basic", "group": "variables" }`, the folder names. When the saved subject, level or group no longer exists, the homepage opens the first group of the saved subject, or of the first subject.
