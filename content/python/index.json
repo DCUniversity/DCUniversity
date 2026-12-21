@@ -234,4 +234,16 @@
               "Um texto não se altera: TypeError",
               "Fatias texto[a:b], que também valem para listas",
               "Os métodos strip(), lower() e upper()"
+            ] },
+          { "id": "r5m2xv",
+            "file": "f-strings",
+            "title": "f-strings",
+            "subtitle": "Frases com valores dentro",
+            "authors": "DCUniversity",
+            "summary": [
+              "f\"...\" e os valores entre chaves",
+              "Contas e métodos dentro das chaves",
+              "Casas decimais com :.2f",
+              "Aspas e chaves dentro de um f-string",
+              "SyntaxError, NameError e ValueError em f-strings"
             ] } ] } ] } ] }
