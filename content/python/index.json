@@ -309,4 +309,16 @@
               "UnboundLocalError e a forma certa: parâmetro e return",
               "Funções chamando funções",
               "A pilha de chamadas e o traceback"
+            ] },
+          { "id": "x6j1pb",
+            "file": "splitting-into-functions",
+            "title": "Dividindo um problema em funções",
+            "subtitle": "Um trabalho por função",
+            "authors": "DCUniversity",
+            "summary": [
+              "Achar os trechos repetidos e as tarefas com nome claro",
+              "Uma função faz uma coisa só",
+              "Funções de cálculo devolvem; só a main usa input e print",
+              "Testar uma função sozinha",
+              "Funções que respondem True ou False e o return fora do laço"
             ] } ] } ] } ] }
