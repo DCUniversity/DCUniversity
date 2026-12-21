@@ -220,6 +220,45 @@
               "Todas as combinações entre duas listas",
               "Cada par uma vez, com range(i + 1, len(...))"
             ] } ] },
+      { "folder": "dictionaries",
+        "title": "Dicionários",
+        "decks": [
+          { "id": "d5n7xk",
+            "file": "dictionaries",
+            "title": "Dicionários",
+            "subtitle": "Valores com nome",
+            "authors": "DCUniversity",
+            "summary": [
+              "Por que dar um nome a cada valor, em vez de usar a posição",
+              "Chave e valor: criar, ler, trocar e apagar um par",
+              "KeyError: uma chave que não existe",
+              "in para perguntar se a chave existe, e len() para contar os pares",
+              "Um dicionário vazio e valores de vários tipos"
+            ] },
+          { "id": "e9r2vm",
+            "file": "for-over-dictionaries",
+            "title": "for sobre dicionários",
+            "subtitle": "Chaves, valores e pares",
+            "authors": "DCUniversity",
+            "summary": [
+              "O for percorre as chaves, na ordem em que foram criadas",
+              "values() e items(): só os valores, ou chave e valor juntos",
+              "get() para ler uma chave sem dar erro",
+              "Trocar valores no for, e por que não acrescentar chaves",
+              "Somar, contar e achar o maior sobre um dicionário"
+            ] },
+          { "id": "f3w6gh",
+            "file": "dictionary-patterns",
+            "title": "Padrões com dicionários",
+            "subtitle": "Contar, somar por chave e consultar",
+            "authors": "DCUniversity",
+            "summary": [
+              "Contar quantas vezes cada coisa aparece, com get()",
+              "Contar as letras de um texto",
+              "Somar valores por chave",
+              "Achar a chave com o maior valor",
+              "Uma tabela de consulta no lugar de um if com muitos elif"
+            ] } ] },
       { "folder": "text",
         "title": "Textos",
         "decks": [
