@@ -67,7 +67,19 @@ Shared rules for all levels are in course-design.md.
   - Mini-project "Verificador de senha" (Status: draft, chosen by the user over Analisador de frases, Língua do P and Estatísticas do texto; the rules are invented for the exercise): the student types a password. The program checks it against the rules: at least 8 characters; at least one digit; at least one capital letter; no spaces. It prints each failed rule and a verdict at the end ("Senha fraca" or similar). Requirements, sketch: `len()` for the length rule; a `for` over the text with a counter or a flag for digits, using `in "0123456789"`; capital letters detected by comparing with an alphabet text written in the code; the space rule detected with `in`; the limit case of exactly 8 characters gives the right result. Uses `input`, `len`, `for` over a text, `in`, a counter or flag, `if`, `and`, `or`, `not` and `print`. My notes: it covers only counting and searching of the deck, so reversing, the palindrome check and building a new text are left to the deck's exercises; the student writes an alphabet text of 26 capitals just to detect capitals.
 - String methods (decided by the user over only `lower()` and `upper()`, over no methods and over a larger set): only `lower()`, `upper()` and `strip()` are shown in the Básico level. `replace`, `split`, `find`, `count` and the others are left out. Note: group 3's "Ingresso do cinema" asks s/n answers before these methods are taught, so it compares the exact typed text.
 
+## Group 7 Funções (Status: draft, five decks chosen by the user over four or three; the user calls functions one of the hardest topics)
+- Deck "Definindo e chamando": why functions exist (repeated code); `def`, the name and the indented body; calling it; a function does nothing until it is called; define before call (`NameError`); a function with no parameters; tracing which line runs after which.
+  - Mini-project: not decided.
+- Deck "Parâmetros": parameters versus arguments; one and several parameters; the order matters; the parameter as a variable that exists only inside the function; tracing a call with boxes.
+  - Mini-project: not decided.
+- Deck "return": `return` gives a value back; `return` versus `print` (the classic confusion); using the returned value in a variable or an expression; a function with no `return` gives `None`; `return` ends the function right away.
+  - Mini-project: not decided.
+- Deck "Escopo e pilha de chamadas": local variables; a local name does not exist outside the function; a local and a global with the same name; functions calling functions; the call stack traced turn by turn with boxes.
+  - Mini-project: not decided.
+- Deck "Dividindo um problema em funções": breaking a bigger problem into small functions; one job per function; rewriting an earlier program (for example a mini-project from group 4 or 5) as functions; the program starts by calling a main function.
+  - Mini-project: not decided.
+- Not decided: default parameters, keyword arguments, `*args`, recursion, `lambda` and docstrings (left out of the five decks for now).
+
 ## Not decided yet
-- The exact list of decks in group 7.
-- The small project of group 7 (group 6 is complete).
+- The small project of group 7 (no deck has one yet).
 - The guided project parts for Básico (see course-design.md, Projects).
