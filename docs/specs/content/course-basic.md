@@ -46,7 +46,20 @@ Shared rules for all levels are in course-design.md.
   - Mini-project "Meta de poupança" (Status: draft, chosen by the user, with an interest rate, in the last deck): the student types a starting amount, a monthly deposit, a monthly interest rate and a goal. Each month: balance = balance * (1 + rate / 100) + deposit. The loop is `while True`, printing the balance each month, and uses `break` when the goal is reached or when a month limit passes (for example 600), so an unreachable goal does not hang the program. Prints the number of months. Uses `input`, conversion, arithmetic, `if`, `and`/`or`, `while True`, `break` and a counter. (Decided by the user over putting it in deck 1; my reason against deck 1 was the extra formula and a subtler infinite-loop case.)
 - Other ideas, not chosen (my impressions): "Adivinhe o número" (fixed secret, hints, attempts count) covers least of deck 2; "Contagem regressiva", "Quantos dígitos?" and "Passos até 1" are weaker.
 
+## Group 5 Listas e for (Status: draft, five decks chosen by the user over three or four)
+- Deck "Listas": create a list; index from 0; negative index; `len()`; change an item; `append()`; `IndexError`; a list traced as a row of numbered boxes; why a list instead of many variables.
+  - Mini-project: not decided.
+- Deck "for sobre listas": `for item in list`; the loop variable taking each value in turn, traced with boxes; the same job done with `while` and with `for`.
+  - Mini-project: not decided.
+- Deck "range": `range(n)`, `range(start, stop)`, `range(start, stop, step)`; `for` with `range` to repeat n times; `for i in range(len(list))` when the position is needed.
+  - Mini-project: not decided.
+- Deck "Padrões com listas": the accumulator over a list; search (is it there? where?); biggest and smallest; counting items that meet a rule; building a new list with only some items.
+  - Mini-project: not decided.
+- Deck "Loops dentro de loops": a `for` inside a `for`; tracing which values each loop has at each turn; a table made with two loops; a loop over a list inside a loop over another list. No lists of lists.
+  - Mini-project: not decided.
+- Not decided: whether the built-ins `sum`, `min` and `max` are shown, and when (the patterns deck makes the student write them by hand first).
+
 ## Not decided yet
-- The exact list of decks in groups 5 to 7.
-- The small project of groups 4 to 7 (group 4 has candidates above).
+- The exact list of decks in groups 6 and 7.
+- The small project of groups 5 to 7 (group 5 has no candidates yet).
 - The guided project parts for Básico (see course-design.md, Projects).
