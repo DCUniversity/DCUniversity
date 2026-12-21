@@ -207,4 +207,16 @@
               "O maior e o menor valor, começando no primeiro item",
               "Montar uma lista nova com append()",
               "Lista vazia: conferir o tamanho antes de usar o primeiro item"
+            ] },
+          { "id": "p3z9fw",
+            "file": "nested-loops",
+            "title": "Loops dentro de loops",
+            "subtitle": "Um for dentro de outro for",
+            "authors": "DCUniversity",
+            "summary": [
+              "Um for dentro de outro: o interno roda inteiro a cada volta",
+              "Contar quantas vezes o bloco roda",
+              "Tabelas e linhas montadas com dois laços",
+              "Todas as combinações entre duas listas",
+              "Cada par uma vez, com range(i + 1, len(...))"
             ] } ] } ] } ] }
