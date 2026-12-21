@@ -60,7 +60,7 @@ Shared rules for all levels are in course-design.md.
 
 ## Group 6 Textos (Status: draft, three decks chosen by the user over two or one)
 - Deck "Texto como sequência": a text is a sequence of characters; index and negative index (the same idea as lists); `len()`; `for` over a text; the `in` operator for a character or a piece of text; joining with `+` and repeating with `*`; a text cannot be changed in place (`TypeError`); slices `[start:stop]`, which also work on lists; the only string methods of the Básico level, `lower()`, `upper()` and `strip()`, in one short slide (the idea of a method is already known from `append()` in group 5).
-  - Mini-project: not decided.
+  - Mini-project "Formatador de CPF" (Status: draft, chosen by the user over Moldura de texto, Gerador de login and Texto em escada): the student types 11 digits as text (a test number, never a real CPF). The program removes the spaces around it with `strip()` and checks with `len()` that there are exactly 11 characters (otherwise it prints a message and does not format). It prints the CPF formatted with dots and dash, built with slices and `+` (for example 123.456.789-09), and a masked version that shows only the last two digits, built with `*` and a slice (for example ***.***.***-09). It also prints the first and last digits with index 0 and -1. Comments explain each part. The CPF is kept as text and never converted to a number. Uses `input`, a text as a sequence, index and negative index, `len`, slices, `+`, `*`, `strip`, `if` and `print`. My notes: the student has to understand a number that is not a number; there is no loop over the text; only the length is checked, not the CPF validity rules.
 - Deck "f-strings": `f"..."` with `{variable}` inside; expressions inside the braces; formatting numbers such as `{price:.2f}`; why an f-string is easier than commas or `+`; quotes inside an f-string.
   - Mini-project: not decided.
 - Deck "Padrões com textos": count a letter or the vowels; reverse a text; check a palindrome; build a new text with a loop; the patterns of group 5 now over characters, using `lower()` where the case should be ignored.
@@ -69,5 +69,5 @@ Shared rules for all levels are in course-design.md.
 
 ## Not decided yet
 - The exact list of decks in group 7.
-- The small project of groups 6 and 7 (group 6 has none yet).
+- The small project of groups 6 and 7 (group 6: only deck 1 has one).
 - The guided project parts for Básico (see course-design.md, Projects).
