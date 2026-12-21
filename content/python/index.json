@@ -105,4 +105,16 @@
               "else e elif: mais caminhos",
               "Por que a ordem das condições importa",
               "SyntaxError e IndentationError mais comuns"
+            ] },
+          { "id": "c2h6mt",
+            "file": "and-or-not",
+            "title": "and, or e not",
+            "subtitle": "Combinando condições",
+            "authors": "DCUniversity",
+            "summary": [
+              "and: as duas condições têm de ser verdadeiras",
+              "or: basta uma ser verdadeira",
+              "not: inverter uma condição",
+              "A ordem entre eles e o uso de parênteses",
+              "Testar os limites com > e >="
             ] } ] } ] } ] }
