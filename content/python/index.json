@@ -258,4 +258,19 @@
               "Inverter um texto e reconhecer um palíndromo",
               "Uma marca que vira True quando algo é encontrado",
               "Criar a marca antes do laço"
+            ] } ] },
+      { "folder": "functions",
+        "title": "Funções",
+        "decks": [
+          { "id": "t2d8kn",
+            "file": "defining-and-calling",
+            "title": "Definindo e chamando",
+            "subtitle": "Dar nome a um trecho de código",
+            "authors": "DCUniversity",
+            "summary": [
+              "Por que usar funções: escrever uma vez e usar várias",
+              "def, o corpo recuado e a chamada com parênteses",
+              "A ordem em que as linhas rodam numa chamada",
+              "NameError: chamar antes de definir ou errar o nome",
+              "Esquecer os parênteses e funções que chamam funções"
             ] } ] } ] } ] }
