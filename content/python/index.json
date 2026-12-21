@@ -171,4 +171,16 @@
               "len(), trocar um item e append()",
               "Uma lista vazia e tipos misturados",
               "IndexError: um índice que não existe"
+            ] },
+          { "id": "j7c3ym",
+            "file": "for-over-lists",
+            "title": "for sobre listas",
+            "subtitle": "Uma volta para cada item",
+            "authors": "DCUniversity",
+            "summary": [
+              "O for e a variável do laço, que guarda um item de cada vez",
+              "O acumulador e o contador dentro do for",
+              "for com if para tratar cada item",
+              "O mesmo trabalho feito com for e com while",
+              "Montar uma lista nova com append()"
             ] } ] } ] } ] }
