@@ -58,7 +58,16 @@ Shared rules for all levels are in course-design.md.
   - Mini-project "Campeonato" (Status: draft, chosen by the user over Cardápio de combos, Números primos and Tabuada completa): the code has a list of at least four teams fixed in the code. With two nested loops, the program prints every match between two different teams, each pair once, numbered with a counter: an outer `for` with `range(len(...))` and an inner loop whose start depends on the outer variable (`range(i + 1, len(...))`). At the end it prints the number of matches and compares it with the formula n * (n - 1) / 2. A second version starts the inner loop at 0, so the student sees the repeated and self matches and the count that changes. It must still work if a team is added. Uses lists, nested `for`, `range` with `len`, counter, arithmetic and `print`. No input. My note: the inner range depending on the outer variable is the hardest idea of the deck, so the project is demanding.
 - Not decided: whether the built-ins `sum`, `min` and `max` are shown, and when (the patterns deck makes the student write them by hand first).
 
+## Group 6 Textos (Status: draft, three decks chosen by the user over two or one)
+- Deck "Texto como sequência": a text is a sequence of characters; index and negative index (the same idea as lists); `len()`; `for` over a text; the `in` operator for a character or a piece of text; joining with `+` and repeating with `*`; a text cannot be changed in place (`TypeError`); slices `[start:stop]`, which also work on lists.
+  - Mini-project: not decided.
+- Deck "f-strings": `f"..."` with `{variable}` inside; expressions inside the braces; formatting numbers such as `{price:.2f}`; why an f-string is easier than commas or `+`; quotes inside an f-string.
+  - Mini-project: not decided.
+- Deck "Padrões com textos": count a letter or the vowels; reverse a text; check a palindrome; build a new text with a loop; the patterns of group 5 now over characters.
+  - Mini-project: not decided.
+- Not decided: which string methods, if any, are shown (for example `lower()`, needed by a palindrome check). The user said string methods are not very useful for most of the level.
+
 ## Not decided yet
-- The exact list of decks in groups 6 and 7.
-- The small project of groups 6 and 7 (group 5 is complete).
+- The exact list of decks in group 7.
+- The small project of groups 6 and 7 (group 6 has none yet).
 - The guided project parts for Básico (see course-design.md, Projects).
