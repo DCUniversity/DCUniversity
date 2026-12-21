@@ -246,4 +246,16 @@
               "Casas decimais com :.2f",
               "Aspas e chaves dentro de um f-string",
               "SyntaxError, NameError e ValueError em f-strings"
+            ] },
+          { "id": "s9c7ha",
+            "file": "text-patterns",
+            "title": "Padrões com textos",
+            "subtitle": "Contar, montar, inverter e checar",
+            "authors": "DCUniversity",
+            "summary": [
+              "Contar letras e vogais, ignorando maiúsculas com lower()",
+              "Montar um texto novo, começando em \"\"",
+              "Inverter um texto e reconhecer um palíndromo",
+              "Uma marca que vira True quando algo é encontrado",
+              "Criar a marca antes do laço"
             ] } ] } ] } ] }
