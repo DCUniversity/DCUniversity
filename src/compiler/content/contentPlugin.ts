@@ -1,4 +1,6 @@
+import { join } from 'node:path';
 import { normalizePath, type Plugin } from 'vite';
+import { devPdfMiddleware } from '../exercises/devPdfMiddleware.ts';
 import { contentModule } from './contentModule.ts';
 import { initHighlighter } from '../deck/highlightCode.ts';
 import { loadContent } from './loadContent.ts';
@@ -35,6 +37,8 @@ export function contentPlugin(
 
     // Dev server: when a file in content/ changes, rebuild the content and reload the page.
     configureServer(server) {
+      // The exercise PDFs of `npm run pdf` (in dist/), or a 404; never the page in their place.
+      server.middlewares.use(devPdfMiddleware(join(server.config.root, 'dist')));
       server.watcher.add(contentRoot);
       // Windows paths use \ here and / in the watcher: compare them in one form.
       const root = normalizePath(contentRoot);

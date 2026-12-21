@@ -43,5 +43,7 @@ How the "Baixar exercícios" button of a deck's end screen gets its file. What t
 - Every real exercise document is read in `npm test` (tests/content-check/exercisesRead.test.ts), so an unsupported piece of Markdown fails the tests and not only the build.
 - Not done: the PDFs have no table of contents, bookmarks or document title in the file's metadata, and the check list boxes are drawn with CSS, not as form fields.
 
+- Fix after the first use (Status: draft): in `npm run dev`, an address under `/exercises/` is answered by a small handler of the dev server (`devPdfMiddleware`) from the PDFs that `npm run pdf` made in `dist/`, and with a 404 when the PDF is not there. Before this, the dev server answered such an address with the page itself (status 200), so the link saved a web page under a `.pdf` name that no viewer could open. The earlier text ("leads to a file that does not exist") was wrong about that.
+
 ## Not decided yet
 - Nothing else is open in this spec.
