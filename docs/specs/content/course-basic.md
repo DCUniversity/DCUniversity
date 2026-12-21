@@ -50,7 +50,7 @@ Shared rules for all levels are in course-design.md.
 - Deck "Listas": create a list; index from 0; negative index; `len()`; change an item; `append()`; `IndexError`; a list traced as a row of numbered boxes; why a list instead of many variables.
   - Mini-project "Fila de atendimento" (Status: draft, chosen by the user over Notas das provas, Inventário do personagem and Lista de compras): the code starts with a queue of four names. The program prints who is first and who is last (indexes 0 and -1), how many people are waiting (`len()`), then asks for a new name with `input`, adds it at the end with `append()`, and prints the queue, the new size and the new person's position (from `len()`). One person gives up, so their name is replaced by "vago" using its index. Uses lists, indexes, negative index, `len`, `append`, `input` and `print`. No loop over the list (it comes in deck 2). My note: replacing a name with "vago" is a little forced, since there is no remove yet.
 - Deck "for sobre listas": `for item in list`; the loop variable taking each value in turn, traced with boxes; the same job done with `while` and with `for`.
-  - Mini-project: not decided.
+  - Mini-project "Conceitos da turma" (Status: draft, chosen by the user over Chamada da turma, Conversor de preços and Fila de atendimento parte 2): the code has a list of at least five grades fixed in the code. The program goes through it with `for` and prints each grade with its letter, using the ranges of "Conceito da disciplina" with `if`, `elif` and `else`. Then the student writes the same output again with `while` and an index, and both versions must print the same lines. Uses lists, `for`, `while` with an index, `if`/`elif`/`else` and `print`. My note: the grades theme already appeared in groups 3 and 4, and writing the program twice may feel repetitive.
 - Deck "range": `range(n)`, `range(start, stop)`, `range(start, stop, step)`; `for` with `range` to repeat n times; `for i in range(len(list))` when the position is needed.
   - Mini-project: not decided.
 - Deck "Padrões com listas": the accumulator over a list; search (is it there? where?); biggest and smallest; counting items that meet a rule; building a new list with only some items.
@@ -61,5 +61,5 @@ Shared rules for all levels are in course-design.md.
 
 ## Not decided yet
 - The exact list of decks in groups 6 and 7.
-- The small project of groups 5 to 7 (group 5: only deck 1 has one).
+- The small project of groups 5 to 7 (group 5: decks 1 and 2 have one).
 - The guided project parts for Básico (see course-design.md, Projects).
