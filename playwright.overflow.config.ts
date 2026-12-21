@@ -17,7 +17,7 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
   webServer: {
-    command: 'npx vite --port 5199 --strictPort',
+    command: 'npx vite --port 5199 --strictPort --bypass-lock',
     url: 'http://localhost:5199',
     reuseExistingServer: false,
     env: { CONTENT_DIR: process.env.CONTENT_DIR ?? 'content' },

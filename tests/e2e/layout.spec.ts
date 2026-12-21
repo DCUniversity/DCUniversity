@@ -43,7 +43,27 @@ test('the variable boxes sit to the right of the code on a code slide', async ({
   expect(boxes!.x).toBeGreaterThanOrEqual(code!.x + code!.width);
 });
 
-test('an output block sits under the code, inside the slide, and keeps its empty line', async ({ page }) => {
+test('an output block sits to the right of its code when there is room, level with its top', async ({ page }) => {
+  await page.goto('/#/python/basic/variables/types/20');
+
+  const code = await page.locator('.slide-code').first().boundingBox();
+  const output = await page.locator('.slide-output').boundingBox();
+
+  expect(output!.x - (code!.x + code!.width)).toBeCloseTo(60, 0);
+  expect(output!.y).toBeCloseTo(code!.y, 0);
+});
+
+test('an output block drops below its code, 20 px under it, when they do not fit side by side', async ({ page }) => {
+  await page.goto('/#/python/basic/overflow/fits/2');
+
+  const code = await page.locator('.slide-code').first().boundingBox();
+  const output = await page.locator('.slide-output').boundingBox();
+
+  expect(output!.y - (code!.y + code!.height)).toBeCloseTo(20, 0);
+  expect(output!.x).toBeCloseTo(code!.x, 0);
+});
+
+test('an output block stays inside the slide, above the footer, and keeps its empty line', async ({ page }) => {
   await page.goto('/#/python/basic/variables/types/20');
 
   const code = await page.locator('.slide-code').first().boundingBox();
@@ -53,7 +73,7 @@ test('an output block sits under the code, inside the slide, and keeps its empty
     all.map((e) => e.getBoundingClientRect().height),
   );
 
-  expect(output!.y).toBeGreaterThanOrEqual(code!.y + code!.height);
+  expect(output!.x).toBeGreaterThanOrEqual(code!.x + code!.width);
   expect(output!.y + output!.height).toBeLessThanOrEqual(footer!.y + 0.5);
   expect(output!.width).toBeGreaterThanOrEqual(340 * (await page.locator('.slide-stage').boundingBox())!.width / 1440 - 1);
   expect(lines).toHaveLength(3);

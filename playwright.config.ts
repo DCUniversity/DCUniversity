@@ -16,7 +16,7 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
   webServer: {
-    command: 'npx vite --port 5198 --strictPort',
+    command: 'npx vite --port 5198 --strictPort --bypass-lock',
     url: 'http://localhost:5198',
     reuseExistingServer: false,
     // The small content of the browser tests, not the real lessons.

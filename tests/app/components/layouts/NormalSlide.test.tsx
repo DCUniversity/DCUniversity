@@ -130,11 +130,59 @@ describe('NormalSlide output', () => {
     );
 
     const body = container.querySelector('.slide-body')!;
-    expect([...body.children].map((element) => element.className)).toEqual([
+    // The code and its output are one pair, so they can sit side by side.
+    expect([...body.children].map((element) => element.className)).toEqual(['slide-code-output']);
+    const pair = body.querySelector('.slide-code-output')!;
+    expect([...pair.children].map((element) => element.className)).toEqual([
       'slide-code',
       'slide-output',
     ]);
     expect(body.querySelector('.slide-output-line')?.textContent).toBe('Olá, mundo!');
+  });
+
+  it('also pairs an output with a large code block, and each code with its own output', () => {
+    const { container } = render(
+      <NormalSlide
+        title="Título"
+        body={[
+          { kind: 'large', lines: [[]] },
+          { kind: 'output', lines: ['1'] },
+          { kind: 'code', lines: [[]] },
+          { kind: 'output', lines: ['2'] },
+        ]}
+        footer="Rodapé"
+      />,
+    );
+
+    const pairs = container.querySelectorAll('.slide-body > .slide-code-output');
+    expect(pairs).toHaveLength(2);
+    expect(pairs[0].querySelector('.slide-output-line')?.textContent).toBe('1');
+    expect(pairs[1].querySelector('.slide-output-line')?.textContent).toBe('2');
+  });
+
+  it('leaves an output that does not follow code in the body, as it was', () => {
+    const { container } = render(
+      <NormalSlide
+        title="Título"
+        body={[paragraph('Texto.'), { kind: 'output', lines: ['x'] }]}
+        footer="Rodapé"
+      />,
+    );
+
+    const body = container.querySelector('.slide-body')!;
+    expect([...body.children].map((element) => element.className)).toEqual([
+      'slide-paragraph',
+      'slide-output',
+    ]);
+  });
+
+  it('keeps a code block alone when no output follows it', () => {
+    const { container } = render(
+      <NormalSlide title="Título" body={[{ kind: 'code', lines: [[]] }]} footer="Rodapé" />,
+    );
+
+    expect(container.querySelector('.slide-code-output')).toBeNull();
+    expect(container.querySelector('.slide-body > .slide-code')).not.toBeNull();
   });
 });
 

@@ -223,6 +223,18 @@
   color: var(--callout);
 }
 
+/* A code block and its output: side by side (60 apart), the output below (20 under) when they do not fit */
+.slide-code-output {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px 60px;
+}
+
+.slide-code-output .slide-output {
+  margin-top: 0;
+}
+
 /* Output block: what a program prints (docs/specs/design/slides.md, Output blocks) */
 .slide-output {
   box-sizing: border-box;

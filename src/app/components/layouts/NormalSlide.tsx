@@ -55,6 +55,8 @@ function BodyBlock({ block, step }: { block: Block; step?: number }) {
   }
 }
 
+const isCode = (block: Block | undefined) => block?.kind === 'code' || block?.kind === 'large';
+
 // A normal slide: title, description under it, then the body (its blocks, in order). `step` is how
 // many steps of the slide are done; the blocks use them top to bottom, each finishing before the
 // next starts. Without `step`, the whole slide is shown.
@@ -97,7 +99,21 @@ export function NormalSlide(props: {
             <Runs runs={props.description} />
           </p>
         )}
-        {props.body.map(drawBlock)}
+        {props.body.map((block, index) => {
+          const next = props.body[index + 1];
+          // An output goes with the code right before it (drawn together with it, below).
+          if (block.kind === 'output' && isCode(props.body[index - 1])) return null;
+          if (isCode(block) && next?.kind === 'output') {
+            // The code and its output, side by side when there is room (docs/specs/design/slides.md).
+            return (
+              <div key={index} className="slide-code-output">
+                {drawBlock(block, index)}
+                {drawBlock(next, index + 1)}
+              </div>
+            );
+          }
+          return drawBlock(block, index);
+        })}
       </div>
       <Footer text={props.footer} />
     </div>

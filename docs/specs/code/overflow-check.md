@@ -51,6 +51,8 @@ Do this:
 - The scan itself is the test (`npm run test:overflow`), run against the real content: one test per deck, which fails when the deck overflows or cannot be scanned.
 - A browser check that a slide with a known overflow is found and a fitting one is not: two fixture decks (group `overflow`, decks `fits` and `overflows`) in tests/e2e/content/, scanned by `tests/e2e/overflow/scan.spec.ts`, run by `npm run test:e2e`. The default browser config ignores `scanContent.spec.ts` (the real-content scan).
 
+- Both browser configs start their server with `--bypass-lock`, because Vite refuses a second server for the project while `npm run dev` is running; the ports (5198, 5199) are never the dev one (5173).
+
 ## How it is built
 - `tests/e2e/overflow/measure.ts`: runs inside the page and returns the offenders. Only leaf elements are checked for "outside" and "footer", because a container can be bigger than what it shows; "hidden or scrolling" is checked on every element whose overflow is not visible.
 - `tests/e2e/overflow/scan.ts`: lists the decks from the index files, and goes through one deck with the right arrow, waiting 0.4 s after each move, with reduced motion on.
