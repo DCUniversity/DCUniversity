@@ -16,4 +16,16 @@
               "O print, o texto entre aspas e várias coisas em um print",
               "Comentários com #",
               "Por que o Python é exato e como organizar o código"
+            ] },
+          { "id": "q7d2ka",
+            "file": "reading-error-messages",
+            "title": "Lendo mensagens de erro",
+            "subtitle": "O erro é uma informação",
+            "authors": "DCUniversity",
+            "summary": [
+              "Onde a mensagem aparece e o que ela contém",
+              "Erro de sintaxe: aspas e parênteses sem par",
+              "Erro de nome: nome escrito errado ou texto sem aspas",
+              "Ler a mensagem da última linha para cima",
+              "Uma rotina para consertar um erro"
             ] } ] } ] } ] }
