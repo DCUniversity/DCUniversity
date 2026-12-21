@@ -59,13 +59,13 @@ Shared rules for all levels are in course-design.md.
 - Not decided: whether the built-ins `sum`, `min` and `max` are shown, and when (the patterns deck makes the student write them by hand first).
 
 ## Group 6 Textos (Status: draft, three decks chosen by the user over two or one)
-- Deck "Texto como sequência": a text is a sequence of characters; index and negative index (the same idea as lists); `len()`; `for` over a text; the `in` operator for a character or a piece of text; joining with `+` and repeating with `*`; a text cannot be changed in place (`TypeError`); slices `[start:stop]`, which also work on lists.
+- Deck "Texto como sequência": a text is a sequence of characters; index and negative index (the same idea as lists); `len()`; `for` over a text; the `in` operator for a character or a piece of text; joining with `+` and repeating with `*`; a text cannot be changed in place (`TypeError`); slices `[start:stop]`, which also work on lists; the only string methods of the Básico level, `lower()`, `upper()` and `strip()`, in one short slide (the idea of a method is already known from `append()` in group 5).
   - Mini-project: not decided.
 - Deck "f-strings": `f"..."` with `{variable}` inside; expressions inside the braces; formatting numbers such as `{price:.2f}`; why an f-string is easier than commas or `+`; quotes inside an f-string.
   - Mini-project: not decided.
-- Deck "Padrões com textos": count a letter or the vowels; reverse a text; check a palindrome; build a new text with a loop; the patterns of group 5 now over characters.
+- Deck "Padrões com textos": count a letter or the vowels; reverse a text; check a palindrome; build a new text with a loop; the patterns of group 5 now over characters, using `lower()` where the case should be ignored.
   - Mini-project: not decided.
-- Not decided: which string methods, if any, are shown (for example `lower()`, needed by a palindrome check). The user said string methods are not very useful for most of the level.
+- String methods (decided by the user over only `lower()` and `upper()`, over no methods and over a larger set): only `lower()`, `upper()` and `strip()` are shown in the Básico level. `replace`, `split`, `find`, `count` and the others are left out. Note: group 3's "Ingresso do cinema" asks s/n answers before these methods are taught, so it compares the exact typed text.
 
 ## Not decided yet
 - The exact list of decks in group 7.
