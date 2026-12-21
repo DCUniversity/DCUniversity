@@ -117,4 +117,19 @@
               "not: inverter uma condição",
               "A ordem entre eles e o uso de parênteses",
               "Testar os limites com > e >="
+            ] } ] },
+      { "folder": "repetition",
+        "title": "Repetição",
+        "decks": [
+          { "id": "d3j7nu",
+            "file": "while-and-counter",
+            "title": "while e contador",
+            "subtitle": "Repetir enquanto a condição for verdadeira",
+            "authors": "DCUniversity",
+            "summary": [
+              "O while e como ele testa a condição a cada volta",
+              "O contador que faz o laço terminar",
+              "O laço infinito e como interrompê-lo",
+              "Contar para frente, para trás e de dois em dois",
+              "O erro de um a mais ou um a menos: < e <="
             ] } ] } ] } ] }
