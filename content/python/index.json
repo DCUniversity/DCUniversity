@@ -273,4 +273,16 @@
               "A ordem em que as linhas rodam numa chamada",
               "NameError: chamar antes de definir ou errar o nome",
               "Esquecer os parênteses e funções que chamam funções"
+            ] },
+          { "id": "u4f6lq",
+            "file": "parameters",
+            "title": "Parâmetros",
+            "subtitle": "Entregar valores para a função",
+            "authors": "DCUniversity",
+            "summary": [
+              "Parâmetros e argumentos",
+              "Um ou vários parâmetros, ligados pela posição",
+              "O parâmetro como variável que existe só na chamada",
+              "TypeError: argumentos a menos ou a mais",
+              "Contas dentro da função e listas como argumento"
             ] } ] } ] } ] }
