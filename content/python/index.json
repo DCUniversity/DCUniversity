@@ -132,4 +132,28 @@
               "O laço infinito e como interrompê-lo",
               "Contar para frente, para trás e de dois em dois",
               "O erro de um a mais ou um a menos: < e <="
+            ] },
+          { "id": "e5k1pv",
+            "file": "accumulator-and-patterns",
+            "title": "Acumulador e padrões",
+            "subtitle": "Somar, contar e parar no valor certo",
+            "authors": "DCUniversity",
+            "summary": [
+              "O acumulador: somar e multiplicar dentro do laço",
+              "O contador de quantas vezes algo aconteceu",
+              "Ler valores até um valor de parada",
+              "Evitar a divisão por zero na média",
+              "Repetir a pergunta até a resposta ser válida"
+            ] },
+          { "id": "f8w2sg",
+            "file": "break-and-continue",
+            "title": "break e continue",
+            "subtitle": "Sair do laço e pular uma volta",
+            "authors": "DCUniversity",
+            "summary": [
+              "O while True e o break para sair do laço",
+              "Ler até uma palavra de saída com uma leitura só",
+              "Validar uma resposta com break",
+              "O continue para pular uma volta",
+              "Um limite de repetições como trava de segurança"
             ] } ] } ] } ] }
