@@ -156,4 +156,19 @@
               "Validar uma resposta com break",
               "O continue para pular uma volta",
               "Um limite de repetições como trava de segurança"
+            ] } ] },
+      { "folder": "lists-and-for",
+        "title": "Listas e for",
+        "decks": [
+          { "id": "h4t6bk",
+            "file": "lists",
+            "title": "Listas",
+            "subtitle": "Vários valores em uma variável",
+            "authors": "DCUniversity",
+            "summary": [
+              "O que é uma lista e por que usá-la",
+              "Índices a partir de 0 e índices negativos",
+              "len(), trocar um item e append()",
+              "Uma lista vazia e tipos misturados",
+              "IndexError: um índice que não existe"
             ] } ] } ] } ] }
