@@ -21,6 +21,7 @@ A body can hold:
 - row of cards: each card has values inside, and optionally a name under it and a smaller code name below
 - code lines, large and centered, with the normal Python syntax colors and no line numbers
 - code block with line numbers and Python syntax colors
+- output block: what a program prints, shown in a plain box with no colors (see Output blocks)
 - big centered text (it must be marked, since the first paragraph is the description)
 - highlighted question line: large text with a code part in a highlight color
 - analogies, drawn by animations from the catalog. They are optional and never required to explain a topic. The catalog is in animation-catalog.md.
@@ -111,7 +112,7 @@ Tables are standard Markdown tables, read with the remark-gfm add-on:
 Large code, code steps and animations are fenced blocks named large, steps, variables, list, dict and stack. Their content is read exactly as written, never as Markdown. If the content itself contains ```, the block uses a longer fence (````).
 
 ## Marked blocks
-Everything in a slide body that is not standard Markdown uses one style: a marked block with an opening and a closing marker (:::name ... :::), and settings in braces when needed. This covers cards, callouts, big centered text and the highlighted question line. A block name that is not in the catalog is an error. Lists, bold, italics, code blocks and images stay standard Markdown.
+Everything in a slide body that is not standard Markdown uses one style: a marked block with an opening and a closing marker (:::name ... :::), and settings in braces when needed. This covers cards, callouts, big centered text, the highlighted question line and output. A block name that is not in the catalog is an error. Lists, bold, italics, code blocks and images stay standard Markdown.
 Block and setting names are in English, without accents. The content stays in Portuguese.
 
 Marked blocks are read with the remark-directive add-on.
@@ -163,6 +164,27 @@ legume_top = 'Abóbora'
 ````
 A slide whose only text is meant to be big must use a text block, because the first paragraph is always the description.
 A text block holds one or more paragraphs, with the usual inline formatting. Anything else inside it, such as a list, code block or image, is an error. An empty text block is an error.
+
+## Output blocks
+(Status: draft, chosen by the user over cards named "Saída" and a second python block; found while writing the first deck, which has to show what `print` prints.)
+
+An output block shows what a program prints. It is a marked block named output, with no settings:
+````markdown
+```python
+print("Olá, mundo!")
+```
+
+:::output
+Olá, mundo!
+:::
+````
+- Its lines are read from the file exactly as written, never as Markdown and never colored (the same way as the values of a card). A `*` or a `#` at the start of a line is just text.
+- Blank lines inside the block are kept, because a program can print an empty line. Blank lines right after the opening marker and right before the closing marker are ignored.
+- An output block with no line is an error. A line that begins with ::: cannot be part of the output, since it would close or open a block.
+- At most 12 lines (Status: draft, set by me from the room under a code block on a 810 px slide; more is an error that says how many lines it has).
+- An output block has no steps. It may come after a code block, a list, a paragraph or another block, and any number of output blocks may be in one slide.
+- The rules for every marked block apply (closing marker, no unknown settings, no label in brackets). The error for a block name that is not in the catalog lists the blocks: cards, callout, text, output.
+- The label "Saída" drawn on the box belongs to the design spec (../design/slides.md).
 
 ## Footer
 Every slide, including the cover, shows one site-wide text at the bottom left: "DCU Computational University". It is not written in the code or the decks. It comes from the footer value in the site configuration (src/config.json, see ../site/configuration.md), so it can change in one place.

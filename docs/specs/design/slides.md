@@ -87,6 +87,13 @@ Centered, no outer border. A 2 px line under each row; the header is in the acce
 ### Code blocks
 No background of their own. Line numbers on the left. The lit line has the lit line color behind it, with corner radius 6. When a step has variables, their boxes sit to the right of the code. (Chosen)
 
+### Output blocks
+(Status: draft, chosen by the user as a new block; the look is my proposal, to be checked by eye.)
+- A box with the surface background and a corner radius of 8, in the body area, below what comes before it (a code block, usually), 20 below it. It is not wider than the code above it needs to be: it is as wide as its longest line plus 26 px of padding at each side, and at least 340 px.
+- The text is in the code font, size 28, line height 40 (as in code blocks), in the body color, with no syntax colors and no line numbers. Lines are kept as written, with the spaces, and a line that is too long for the slide wraps.
+- The label "Saída" is drawn at the top left of the box, in the code font, size 20, in the accent color (as the card name is), on its own line above the text, with 8 px between the label and the first line. The label is drawn by the engine; it is not written in the deck.
+- An empty line in the output is drawn as an empty line of the same height.
+
 ### Values in animations
 (Status: draft, step 5a)
 - A value is drawn as it was written in the deck (its source text, quotes and all), in the code font. Nothing is calculated or normalized.
