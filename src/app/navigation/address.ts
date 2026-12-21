@@ -1,4 +1,4 @@
-import type { Content, DeckEntry } from '../../types/content';
+import type { Content, DeckEntry, Group } from '../../types/content';
 
 // Where a deck lives: its folders and file name, as in the content folder.
 export interface DeckPath {
@@ -41,6 +41,8 @@ export function parseAddress(hash: string): Address | undefined {
 
 export interface FoundDeck {
   deck: DeckEntry;
+  group: Group; // the group the deck is in
+  index: number; // the place of the deck in its group, from 0
   path: DeckPath;
   slide?: number;
   // The next deck of the same group, for the end screen. The last deck of a group has none.
@@ -61,5 +63,5 @@ export function findDeck(content: Content, address: Address): FoundDeck | undefi
     title: following.title,
     href: formatAddress({ ...path, deck: following.file }),
   };
-  return { deck: group.decks[index], path, slide: address.slide, next };
+  return { deck: group.decks[index], group, index, path, slide: address.slide, next };
 }

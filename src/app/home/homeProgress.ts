@@ -31,6 +31,14 @@ export function isDone(deck: DeckEntry, progress: Progress): boolean {
   return progress[deck.id]?.done ?? false;
 }
 
+// Whether the deck at `index` of a group is locked (docs/specs/site/interactions.md, Deck lock):
+// it is while the deck right before it in the group is not done. The first deck is never locked,
+// and nothing is locked in debug mode.
+export function isLocked(group: Group, index: number, progress: Progress, debug: boolean): boolean {
+  if (debug || index === 0) return false;
+  return !isDone(group.decks[index - 1], progress);
+}
+
 // The first deck of a group that is not done (the one the student should do next), or undefined
 // when every deck is done or the group has none.
 export function currentDeckIndex(group: Group, progress: Progress): number | undefined {

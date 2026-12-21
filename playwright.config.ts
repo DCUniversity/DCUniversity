@@ -13,6 +13,12 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:5198',
     viewport: { width: 1440, height: 810 },
+    // Debug mode on, so the tests can open any deck (the deck lock has its own test, lock.spec.ts,
+    // which starts with nothing saved).
+    storageState: {
+      cookies: [],
+      origins: [{ origin: 'http://localhost:5198', localStorage: [{ name: 'dcu.debug', value: '1' }] }],
+    },
   },
   projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
   webServer: {

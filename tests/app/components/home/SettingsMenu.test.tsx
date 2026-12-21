@@ -13,12 +13,20 @@ function fakeStorage(name?: string) {
   };
 }
 
-function setup(name?: string) {
+function setup(name?: string, debug = false) {
   const storage = fakeStorage(name);
   const onResetProgress = vi.fn();
-  const view = render(<SettingsMenu storage={storage} onResetProgress={onResetProgress} />);
+  const onDebugChange = vi.fn();
+  const view = render(
+    <SettingsMenu
+      storage={storage}
+      onResetProgress={onResetProgress}
+      debug={debug}
+      onDebugChange={onDebugChange}
+    />,
+  );
   const open = () => fireEvent.click(screen.getByRole('button', { name: 'Configurações' }));
-  return { ...view, storage, onResetProgress, open };
+  return { ...view, storage, onResetProgress, onDebugChange, open };
 }
 
 describe('SettingsMenu', () => {
@@ -98,8 +106,28 @@ describe('SettingsMenu', () => {
     expect(screen.queryByText('Tem certeza? Isso apaga todo o progresso.')).toBeNull();
   });
 
+  it('has a "Modo debug" switch that shows the current state', () => {
+    const off = setup();
+    off.open();
+    expect((screen.getByLabelText('Modo debug') as HTMLInputElement).checked).toBe(false);
+    off.unmount();
+
+    const on = setup(undefined, true);
+    on.open();
+    expect((screen.getByLabelText('Modo debug') as HTMLInputElement).checked).toBe(true);
+  });
+
+  it('tells the page when the debug switch is turned on or off', () => {
+    const { open, onDebugChange } = setup();
+    open();
+    fireEvent.click(screen.getByLabelText('Modo debug'));
+    expect(onDebugChange).toHaveBeenLastCalledWith(true);
+  });
+
   it('works with no storage', () => {
-    render(<SettingsMenu storage={null} onResetProgress={() => {}} />);
+    render(
+      <SettingsMenu storage={null} onResetProgress={() => {}} debug={false} onDebugChange={() => {}} />,
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Configurações' }));
     fireEvent.change(screen.getByLabelText('Seu nome'), { target: { value: 'Ana' } });
     expect((screen.getByLabelText('Seu nome') as HTMLInputElement).value).toBe('Ana');

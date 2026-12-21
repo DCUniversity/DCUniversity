@@ -4,14 +4,18 @@ import { loadName, NAME_MAX, saveName } from '../../settings/name';
 import { noStorage, type Store } from '../../storage';
 
 // The settings button of the homepage top bar and its dropdown panel
-// (docs/specs/site/interactions.md, Settings): the student's name and "Zerar progresso", which asks
-// first. A click outside the panel, or Esc, closes it.
+// (docs/specs/site/interactions.md, Settings): the student's name, the "Modo debug" switch and
+// "Zerar progresso", which asks first. A click outside the panel, or Esc, closes it.
 export function SettingsMenu({
   storage,
   onResetProgress,
+  debug,
+  onDebugChange,
 }: {
   storage: Store | null;
   onResetProgress: () => void;
+  debug: boolean; // debug mode is on (it turns off the deck lock)
+  onDebugChange: (on: boolean) => void;
 }) {
   const store = storage ?? noStorage;
   const [open, setOpen] = useState(false);
@@ -67,6 +71,15 @@ export function SettingsMenu({
               saveName(store, event.target.value);
             }}
           />
+          <label className="settings-switch" htmlFor="settings-debug">
+            <input
+              id="settings-debug"
+              type="checkbox"
+              checked={debug}
+              onChange={(event) => onDebugChange(event.target.checked)}
+            />
+            Modo debug
+          </label>
           <div className="settings-reset">
             {asking ? (
               <>

@@ -43,9 +43,11 @@ const types = '#/python/basic/variables/types';
 const heading = () => screen.getByRole('heading').textContent;
 const frame = (container: HTMLElement) => container.querySelector('.slide-frame')!;
 
-// Each test starts on a clean address with nothing saved.
+// Each test starts on a clean address with nothing saved, except debug mode (so any deck opens;
+// the lock has its own tests at the end).
 beforeEach(() => {
   window.localStorage.clear();
+  window.localStorage.setItem('dcu.debug', '1');
   window.history.replaceState(null, '', '/');
 });
 
@@ -197,5 +199,95 @@ describe('App', () => {
     });
 
     expect(heading()).toBe('Tipos dois');
+  });
+});
+
+describe('App deck lock', () => {
+  const names = '#/python/basic/variables/names';
+
+  beforeEach(() => {
+    window.localStorage.removeItem('dcu.debug');
+  });
+
+  it('shows the homepage, and changes the address to #/, for the address of a locked deck', () => {
+    window.location.hash = names;
+
+    const { container } = render(<App content={content} footer="Rodapé" />);
+
+    expect(container.querySelector('.home')).not.toBeNull();
+    expect(window.location.hash).toBe('#/');
+  });
+
+  it('does the same when the locked address has a slide number', () => {
+    window.location.hash = `${names}/2`;
+
+    const { container } = render(<App content={content} footer="Rodapé" />);
+
+    expect(container.querySelector('.home')).not.toBeNull();
+    expect(window.location.hash).toBe('#/');
+  });
+
+  it('shows the first deck of a group without anything done', () => {
+    window.location.hash = types;
+
+    render(<App content={content} footer="Rodapé" />);
+
+    expect(heading()).toBe('Tipos');
+  });
+
+  it('opens the second deck once the first one is done', () => {
+    window.localStorage.setItem(
+      'dcu.progress',
+      JSON.stringify({ 'id-types': { slide: 2, seen: [1, 2], done: true } }),
+    );
+    window.location.hash = names;
+
+    render(<App content={content} footer="Rodapé" />);
+
+    expect(heading()).toBe('Nomes');
+  });
+
+  it('opens a locked deck in debug mode', () => {
+    window.localStorage.setItem('dcu.debug', '1');
+    window.location.hash = names;
+
+    render(<App content={content} footer="Rodapé" />);
+
+    expect(heading()).toBe('Nomes');
+  });
+
+  it('shows the locked deck on the homepage without a link', () => {
+    const { container } = render(<App content={content} footer="Rodapé" />);
+
+    const links = [...container.querySelectorAll('a.home-deck')].map((a) => a.getAttribute('href'));
+    expect(links).toEqual([types]);
+    expect(container.querySelectorAll('.home-marker-locked')).toHaveLength(1);
+  });
+
+  it('turns the lock off from the debug switch in the settings, and saves it', () => {
+    const { container } = render(<App content={content} footer="Rodapé" />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Configurações' }));
+    fireEvent.click(screen.getByLabelText('Modo debug'));
+
+    expect(window.localStorage.getItem('dcu.debug')).toBe('1');
+    expect(container.querySelectorAll('a.home-deck')).toHaveLength(2);
+
+    fireEvent.click(screen.getByLabelText('Modo debug'));
+
+    expect(window.localStorage.getItem('dcu.debug')).toBe('0');
+    expect(container.querySelectorAll('a.home-deck')).toHaveLength(1);
+  });
+
+  it('keeps debug mode when the progress is reset', () => {
+    window.localStorage.setItem('dcu.debug', '1');
+    const { container } = render(<App content={content} footer="Rodapé" />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Configurações' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Zerar progresso' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Zerar' }));
+
+    expect(window.localStorage.getItem('dcu.debug')).toBe('1');
+    expect(container.querySelectorAll('a.home-deck')).toHaveLength(2);
   });
 });

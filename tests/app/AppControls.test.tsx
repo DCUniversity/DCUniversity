@@ -39,6 +39,7 @@ const heading = () => screen.getByRole('heading').textContent;
 
 beforeEach(() => {
   window.localStorage.clear();
+  window.localStorage.setItem('dcu.debug', '1'); // these tests open any deck, so the lock is off
   window.history.replaceState(null, '', '/');
   document.documentElement.removeAttribute('data-theme');
 });

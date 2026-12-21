@@ -3,6 +3,7 @@ import {
   currentDeckIndex,
   groupPercent,
   isDone,
+  isLocked,
   levelPercent,
   percent,
 } from '../../../src/app/home/homeProgress';
@@ -116,5 +117,38 @@ describe('currentDeckIndex', () => {
 
     expect(currentDeckIndex(group(decks), state)).toBeUndefined();
     expect(currentDeckIndex(group([]), {})).toBeUndefined();
+  });
+});
+
+describe('isLocked', () => {
+  const decks = [deck('a', 3), deck('b', 3), deck('c', 3)];
+
+  it('never locks the first deck of a group', () => {
+    expect(isLocked(group(decks), 0, {}, false)).toBe(false);
+  });
+
+  it('locks a deck while the deck before it is not done', () => {
+    const state = progress({ a: { seen: [1, 2], done: false } });
+
+    expect(isLocked(group(decks), 1, state, false)).toBe(true);
+    expect(isLocked(group(decks), 1, {}, false)).toBe(true);
+  });
+
+  it('opens a deck when the deck before it is done', () => {
+    const state = progress({ a: { seen: [3], done: true } });
+
+    expect(isLocked(group(decks), 1, state, false)).toBe(false);
+  });
+
+  it('looks only at the deck right before, not at all the earlier ones', () => {
+    const state = progress({ a: { seen: [3], done: true } });
+
+    expect(isLocked(group(decks), 2, state, false)).toBe(true);
+    expect(isLocked(group(decks), 2, progress({ b: { seen: [3], done: true } }), false)).toBe(false);
+  });
+
+  it('locks nothing in debug mode', () => {
+    expect(isLocked(group(decks), 1, {}, true)).toBe(false);
+    expect(isLocked(group(decks), 2, {}, true)).toBe(false);
   });
 });

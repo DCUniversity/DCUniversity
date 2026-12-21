@@ -121,6 +121,16 @@
   border-radius: 6px;
 }
 
+.settings-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .settings-reset {
   margin-top: 16px;
   padding-top: 16px;
@@ -298,6 +308,12 @@
   color: var(--background);
   background: var(--accent);
   border-color: var(--accent);
+}
+
+/* A locked deck (site/interactions.md, Deck lock): dimmed, with a lock, and not a link. */
+.home-deck-locked {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .home-deck-name {

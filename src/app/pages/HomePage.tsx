@@ -6,6 +6,7 @@ import { TopBar } from '../components/home/TopBar';
 import { loadView, resolveView, saveView, savedViewOf, type View } from '../home/lastView';
 import { SettingsMenu } from '../components/home/SettingsMenu';
 import { loadProgress, resetProgress } from '../progress/progress';
+import { loadDebug, saveDebug } from '../settings/debug';
 import { noStorage, type Store } from '../storage';
 import type { Theme } from '../theme/theme';
 
@@ -32,6 +33,7 @@ export function HomePage({
     resolveView(content, loadView(store)),
   );
   const [progress, setProgress] = useState(() => loadProgress(store));
+  const [debug, setDebug] = useState(() => loadDebug(store));
 
   const show = (next: View | undefined) => {
     setView(next);
@@ -57,6 +59,11 @@ export function HomePage({
               resetProgress(store);
               setProgress({});
             }}
+            debug={debug}
+            onDebugChange={(on) => {
+              saveDebug(store, on);
+              setDebug(on);
+            }}
           />
         }
       />
@@ -77,6 +84,7 @@ export function HomePage({
             level={view.level.folder}
             group={view.group}
             progress={progress}
+            debug={debug}
           />
         ) : (
           <main className="home-path">

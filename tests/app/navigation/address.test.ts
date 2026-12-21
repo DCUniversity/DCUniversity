@@ -105,6 +105,14 @@ describe('findDeck', () => {
     expect(found?.slide).toBe(4);
   });
 
+  it('gives the group of the deck and the place of the deck in it', () => {
+    const found = findDeck(content, { ...path, deck: 'names' });
+
+    expect(found?.group.folder).toBe('variables');
+    expect(found?.index).toBe(1);
+    expect(findDeck(content, path)?.index).toBe(0);
+  });
+
   it('has no slide when the address has none', () => {
     expect(findDeck(content, path)?.slide).toBeUndefined();
   });

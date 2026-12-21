@@ -22,8 +22,9 @@ const group: Group = {
 const finished = (...ids: string[]): Progress =>
   Object.fromEntries(ids.map((id) => [`id-${id}`, { slide: 1, seen: [1], done: true }]));
 
-const show = (progress: Progress = {}, shown: Group = group) =>
-  render(<DeckPath subject="python" level="basic" group={shown} progress={progress} />);
+// `debug` turns the lock off, for the tests that are not about it.
+const show = (progress: Progress = {}, shown: Group = group, debug = false) =>
+  render(<DeckPath subject="python" level="basic" group={shown} progress={progress} debug={debug} />);
 
 describe('DeckPath', () => {
   it('shows the title of the group as the main heading', () => {
@@ -40,7 +41,7 @@ describe('DeckPath', () => {
   });
 
   it('opens a deck from its marker, at the address of the deck', () => {
-    const { container } = show();
+    const { container } = show({}, group, true);
 
     const links = [...container.querySelectorAll('a.home-deck')].map((a) => a.getAttribute('href'));
     expect(links).toEqual([
@@ -51,7 +52,7 @@ describe('DeckPath', () => {
   });
 
   it('shows the number of the deck in the group on a marker that is not done', () => {
-    const { container } = show();
+    const { container } = show({}, group, true);
 
     const numbers = [...container.querySelectorAll('.home-marker')].map((e) => e.textContent);
     expect(numbers).toEqual(['1', '2', '3']);
@@ -79,6 +80,42 @@ describe('DeckPath', () => {
     const { container } = show(finished('types', 'names', 'more'));
 
     expect(container.querySelectorAll('.home-marker-current')).toHaveLength(0);
+  });
+
+  it('locks a deck whose previous deck is not done: a lock icon, no number, and no link', () => {
+    const { container } = show(finished('types'));
+
+    const decks = [...container.querySelectorAll('.home-decks > .home-deck')];
+    expect(decks.map((e) => e.tagName)).toEqual(['A', 'A', 'DIV']);
+    const locked = decks[2];
+    expect(locked.classList.contains('home-deck-locked')).toBe(true);
+    expect(locked.getAttribute('href')).toBeNull();
+    expect(locked.querySelector('.home-marker-locked svg')).not.toBeNull();
+    expect(locked.querySelector('.home-marker')?.textContent).toBe('');
+    expect(locked.querySelector('.home-deck-name')?.textContent).toBe('Mais');
+  });
+
+  it('keeps the first deck open and locks every later deck when nothing is done', () => {
+    const { container } = show();
+
+    expect(container.querySelectorAll('.home-decks > a.home-deck')).toHaveLength(1);
+    expect(container.querySelectorAll('.home-marker-locked')).toHaveLength(2);
+  });
+
+  it('opens a deck again once the deck before it is done', () => {
+    const { container } = show(finished('types', 'names'));
+
+    expect(container.querySelectorAll('.home-marker-locked')).toHaveLength(0);
+    expect(container.querySelectorAll('.home-decks > a.home-deck')).toHaveLength(3);
+  });
+
+  it('locks nothing in debug mode', () => {
+    const { container } = render(
+      <DeckPath subject="python" level="basic" group={group} progress={{}} debug />,
+    );
+
+    expect(container.querySelectorAll('.home-marker-locked')).toHaveLength(0);
+    expect(container.querySelectorAll('.home-decks > a.home-deck')).toHaveLength(3);
   });
 
   it('shows only the title for a group with no decks', () => {

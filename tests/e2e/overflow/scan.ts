@@ -43,7 +43,11 @@ export async function scanDeck(page: Page, deck: string): Promise<DeckScan> {
 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await page.evaluate(() => window.localStorage.clear());
+  // Nothing saved, except debug mode: the scan opens every deck, so the deck lock must be off.
+  await page.evaluate(() => {
+    window.localStorage.clear();
+    window.localStorage.setItem('dcu.debug', '1');
+  });
   await page.goto(`/#/${deck}`);
   try {
     await page.locator('.slide-frame').waitFor({ timeout: 15000 });
