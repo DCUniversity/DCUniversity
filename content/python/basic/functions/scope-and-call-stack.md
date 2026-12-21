@@ -151,6 +151,10 @@ def somar(n):
 somar(5)
 ```
 
+# O erro dessa tentativa
+
+Ao executar o programa do slide anterior, o Python mostra este erro. A última linha diz o problema: a variável local `total` foi lida antes de receber um valor.
+
 :::output
 Traceback (most recent call last):
   File "programa.py", line 6, in <module>

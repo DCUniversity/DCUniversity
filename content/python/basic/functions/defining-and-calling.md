@@ -177,9 +177,9 @@ print("Fim")
 Fim
 :::
 
-# Erros de escrita no def
+# Erros de escrita no def: os dois pontos
 
-Os mesmos erros de sempre aparecem: esquecer os dois pontos ou o recuo.
+Os mesmos erros de sempre aparecem. O primeiro é esquecer os dois pontos.
 
 ```python
 def saudacao()
@@ -192,6 +192,10 @@ def saudacao()
                   ^
 SyntaxError: expected ':'
 :::
+
+# Erros de escrita no def: o recuo
+
+O segundo é esquecer o recuo do bloco.
 
 ```python
 def saudacao():

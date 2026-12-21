@@ -249,23 +249,23 @@ numero=0
 
 # Calculando a média
 
-A média é a soma dividida pela quantidade. O programa conta quantos valores foram digitados.
+A média é a soma dividida pela quantidade de valores. Digite -1 para parar.
 
 ```python
 soma = 0
 quantidade = 0
-nota = float(input("Nota (-1 para parar): "))
+nota = float(input("Nota: "))
 while nota != -1:
     soma = soma + nota
     quantidade = quantidade + 1
-    nota = float(input("Nota (-1 para parar): "))
+    nota = float(input("Nota: "))
 print("Média:", soma / quantidade)
 ```
 
 :::output
-Nota (-1 para parar): 7
-Nota (-1 para parar): 9
-Nota (-1 para parar): -1
+Nota: 7
+Nota: 9
+Nota: -1
 Média: 8.0
 :::
 

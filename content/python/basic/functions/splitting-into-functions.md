@@ -1,6 +1,6 @@
 # Um programa grande em um bloco só
 
-Este programa lê três notas, valida cada uma, calcula a média e diz a situação. Funciona, mas tudo está misturado, e é difícil achar onde cada coisa acontece.
+Este programa lê três notas, valida cada uma, calcula a média e diz a situação, tudo misturado. Primeiro, a leitura:
 
 ```python
 nota1 = float(input("Nota 1: "))
@@ -15,6 +15,13 @@ nota3 = float(input("Nota 3: "))
 while nota3 < 0 or nota3 > 10:
     print("Nota inválida.")
     nota3 = float(input("Nota 3: "))
+```
+
+# O mesmo bloco, a segunda parte
+
+Logo depois da leitura, no mesmo bloco, vêm a média e a situação:
+
+```python
 media = (nota1 + nota2 + nota3) / 3
 print(f"Média: {media:.1f}")
 if media >= 6:
@@ -89,9 +96,7 @@ def main():
 main()
 ```
 
-# O programa completo
-
-As funções ficam em cima, a `main` depois, e uma chamada no fim. Mesmo comportamento do programa de bloco único.
+# O programa completo: as funções
 
 ```python
 def ler_nota(numero):
@@ -108,7 +113,13 @@ def situacao(media):
     if media >= 6:
         return "Aprovado"
     return "Reprovado"
+```
 
+# O programa completo: a main
+
+Depois das funções vêm a `main` e uma chamada no fim. Mesmo comportamento do programa de bloco único.
+
+```python
 def main():
     n1 = ler_nota(1)
     n2 = ler_nota(2)

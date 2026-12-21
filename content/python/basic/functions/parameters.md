@@ -73,7 +73,7 @@ nome='Bia'
 
 # Um parâmetro é uma variável da função
 
-O parâmetro existe **só durante a chamada**. A cada chamada, ele recebe um valor novo. Fora da função, o nome não existe.
+O parâmetro existe **só durante a chamada**. Fora da função, o nome não existe.
 
 ```python
 def saudar(nome):
@@ -232,9 +232,9 @@ item("Pão", 6, 0.75)
 Cada chamada cria os três parâmetros e a variável `subtotal`, e as descarta ao terminar.
 
 ```python
-def item(produto, quantidade, preco):
-    subtotal = quantidade * preco
-    print(f"{quantidade} x {produto}: R$ {subtotal:.2f}")
+def item(nome, qtd, preco):
+    subtotal = qtd * preco
+    print(nome, subtotal)
 
 item("Café", 2, 4.5)
 ```
@@ -245,13 +245,13 @@ item("Café", 2, 4.5)
 5:
 
 2:
-produto='Café'
-quantidade=2
+nome='Café'
+qtd=2
 preco=4.5
 
 3:
-produto='Café'
-quantidade=2
+nome='Café'
+qtd=2
 preco=4.5
 subtotal=9.0
 ```

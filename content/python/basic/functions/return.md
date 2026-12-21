@@ -87,7 +87,7 @@ São duas coisas diferentes, e a confusão é comum.
 
 # O que acontece sem return
 
-Uma função sem `return` devolve um valor especial chamado `None` ("nada"). Guardar esse resultado e usá-lo dá erro.
+Sem `return`, a função devolve `None` ("nada"). Usar esse valor dá erro.
 
 ```python
 def dobro(n):
@@ -95,14 +95,29 @@ def dobro(n):
 
 r = dobro(4)
 print(r)
-print(r + 1)
 ```
 
 :::output
 8
 None
+:::
+
+# Usar o None em uma conta
+
+O `None` não é um número. Somar algo a ele dá erro.
+
+```python
+def dobro(n):
+    print(n * 2)
+
+r = dobro(4)
+print(r + 1)
+```
+
+:::output
+8
 Traceback (most recent call last):
-  File "programa.py", line 6, in <module>
+  File "programa.py", line 5, in <module>
     print(r + 1)
           ~~^~~
 TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'
@@ -211,7 +226,7 @@ O dobro é 12
 
 # O padrão main
 
-As funções de apoio ficam em cima; a `main` conta a história do programa; uma única linha, no fim, a chama.
+As funções de apoio ficam em cima, a `main` conta a história e uma linha, no fim, a chama.
 
 ```python
 def dobro(n):
@@ -227,10 +242,6 @@ main()
 1. As funções pequenas, que fazem uma coisa cada
 2. A `main`, que usa `input`, chama as funções e mostra os resultados
 3. A chamada `main()`, uma vez, na última linha
-
-:::callout{type="note"}
-As variáveis criadas dentro da `main` (como `numero`) são locais, existem só ali dentro. O próximo deck explica o que isso quer dizer.
-:::
 
 # Por que devolver e não mostrar
 

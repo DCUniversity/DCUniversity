@@ -235,7 +235,7 @@ print(nomes)
 
 # Cuidado com o len
 
-O `range(len(nomes) + 1)` passa um índice do fim da lista. É o mesmo erro de contar um a mais que vimos no `while`.
+O `range(len(nomes) + 1)` passa do fim da lista: é contar um a mais, como no `while`.
 
 ```python
 nomes = ["Ana", "Bia", "Caio"]
