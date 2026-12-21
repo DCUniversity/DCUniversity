@@ -52,7 +52,7 @@ Shared rules for all levels are in course-design.md.
 - Deck "for sobre listas": `for item in list`; the loop variable taking each value in turn, traced with boxes; the same job done with `while` and with `for`.
   - Mini-project "Conceitos da turma" (Status: draft, chosen by the user over Chamada da turma, Conversor de preços and Fila de atendimento parte 2): the code has a list of at least five grades fixed in the code. The program goes through it with `for` and prints each grade with its letter, using the ranges of "Conceito da disciplina" with `if`, `elif` and `else`. Then the student writes the same output again with `while` and an index, and both versions must print the same lines. Uses lists, `for`, `while` with an index, `if`/`elif`/`else` and `print`. My note: the grades theme already appeared in groups 3 and 4, and writing the program twice may feel repetitive.
 - Deck "range": `range(n)`, `range(start, stop)`, `range(start, stop, step)`; `for` with `range` to repeat n times; `for i in range(len(list))` when the position is needed.
-  - Mini-project: not decided.
+  - Mini-project "Plano de parcelas" (Status: draft, chosen by the user over Boletim com duas listas, Tabela de conversão and Contagem em saltos): the student types a price and a number of installments with `input` and converts them. The program prints, for each month, the installment and what is still owed, using `for` with `range(1, n + 1)`, where the loop variable is the month number. The installment is the price divided by the number of installments, and the remaining balance is updated on each turn. Zero or negative installments are rejected with a message before the loop. Uses `input`, conversion, arithmetic, `range` with start and stop, `if`, a variable updated in the loop and `print`. My notes: no list and no step are used; the remaining balance may show a decimal-precision artifact such as 0.30000000000000004 before f-strings (group 6); it is close to "Meta de poupança" of group 4.
 - Deck "Padrões com listas": the accumulator over a list; search (is it there? where?); biggest and smallest; counting items that meet a rule; building a new list with only some items.
   - Mini-project: not decided.
 - Deck "Loops dentro de loops": a `for` inside a `for`; tracing which values each loop has at each turn; a table made with two loops; a loop over a list inside a loop over another list. No lists of lists.
@@ -61,5 +61,5 @@ Shared rules for all levels are in course-design.md.
 
 ## Not decided yet
 - The exact list of decks in groups 6 and 7.
-- The small project of groups 5 to 7 (group 5: decks 1 and 2 have one).
+- The small project of groups 5 to 7 (group 5: decks 1, 2 and 3 have one).
 - The guided project parts for Básico (see course-design.md, Projects).
