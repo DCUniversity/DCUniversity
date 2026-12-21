@@ -183,4 +183,16 @@
               "for com if para tratar cada item",
               "O mesmo trabalho feito com for e com while",
               "Montar uma lista nova com append()"
+            ] },
+          { "id": "k2v8dr",
+            "file": "range",
+            "title": "range",
+            "subtitle": "Repetir n vezes e percorrer índices",
+            "authors": "DCUniversity",
+            "summary": [
+              "range(n), range(início, fim) e range(início, fim, passo)",
+              "O fim que não entra e o passo negativo",
+              "ValueError e TypeError do range",
+              "range(len(lista)) para percorrer os índices",
+              "Formar pares de itens com passo 2"
             ] } ] } ] } ] }
