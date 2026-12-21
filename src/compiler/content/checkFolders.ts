@@ -47,7 +47,7 @@ export function checkRootFolders(contentRoot: string, subjects: string[]): void 
 }
 
 // The folders and deck files of one subject must all be listed in its index.
-// "images" folders are skipped in the subject and in each group.
+// "images" folders are skipped in the subject and in each group, and "exercises" folders in each group.
 export function checkSubjectFolders(contentRoot: string, folder: string, index: SubjectIndex): void {
   checkUnlisted(contentRoot, folder, index.levels.map((level) => level.folder), 'folder', ['images']);
   for (const level of index.levels) {
@@ -57,7 +57,7 @@ export function checkSubjectFolders(contentRoot: string, folder: string, index: 
     for (const group of level.groups) {
       const groupPath = `${levelPath}/${group.folder}`;
       checkUnlisted(contentRoot, groupPath, group.decks.map((deck) => deck.file), 'deck');
-      checkUnlisted(contentRoot, groupPath, [], 'folder', ['images']);
+      checkUnlisted(contentRoot, groupPath, [], 'folder', ['images', 'exercises']);
     }
   }
 }

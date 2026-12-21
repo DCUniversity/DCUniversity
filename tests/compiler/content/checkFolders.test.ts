@@ -121,6 +121,13 @@ describe('checkSubjectFolders', () => {
     expect(() => checkSubjectFolders(tree, 'python', index)).not.toThrow();
   });
 
+  it('accepts an exercises folder inside a group, with .md files that are not decks', () => {
+    const tree = root('content-tree-with-exercises');
+    const index = readJson(`${tree}/python/index.json`) as SubjectIndex;
+
+    expect(() => checkSubjectFolders(tree, 'python', index)).not.toThrow();
+  });
+
   it('rejects a level folder that is not listed', () => {
     const index = subject([level('basic', [variables, loops])]);
 
@@ -146,7 +153,7 @@ describe('checkSubjectFolders', () => {
     expect(error.file).toBe('python/basic/variables/extra.md');
   });
 
-  it('rejects a folder inside a group, other than images', () => {
+  it('rejects a folder inside a group, other than images and exercises', () => {
     const index = subject([level('basic', [variables, loops]), level('advanced', [])]);
 
     const error = contentErrorFrom(() => checkSubjectFolders(folders, 'python', index));

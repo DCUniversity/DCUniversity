@@ -10,6 +10,8 @@ Images live in two places:
 
 Neither is a level, group or deck, and the index tests must ignore both.
 
+Exercise documents (Status: draft, my assumption while the user was away: the user said I could assume things) live in content/<subject>/<level>/<group>/exercises/<deck file>.md, one Markdown file per deck, with the same file name as the deck. A group's "exercises" folder is ignored by the index tests, like "images". The format of these files and how they become the downloaded document are in course-design.md.
+
 ## Index files (JSON)
 Titles are in Portuguese. Folder and file names are in English, and so are addresses (e.g. basic/variables/types). The order of each list is the website order.
 
