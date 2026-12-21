@@ -285,4 +285,16 @@
               "O parâmetro como variável que existe só na chamada",
               "TypeError: argumentos a menos ou a mais",
               "Contas dentro da função e listas como argumento"
+            ] },
+          { "id": "v7y3gz",
+            "file": "return",
+            "title": "return",
+            "subtitle": "Devolver um valor",
+            "authors": "DCUniversity",
+            "summary": [
+              "return devolve um valor, e a chamada passa a valer esse valor",
+              "A diferença entre print e return",
+              "None e o TypeError de uma função sem return",
+              "Devolver True ou False para responder uma pergunta",
+              "O padrão main: funções em cima e uma chamada no fim"
             ] } ] } ] } ] }
