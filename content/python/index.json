@@ -28,4 +28,19 @@
               "Erro de nome: nome escrito errado ou texto sem aspas",
               "Ler a mensagem da última linha para cima",
               "Uma rotina para consertar um erro"
+            ] } ] },
+      { "folder": "variables-and-types",
+        "title": "Variáveis e tipos",
+        "decks": [
+          { "id": "v5r9bn",
+            "file": "variables",
+            "title": "Variáveis",
+            "subtitle": "Dar nome a um valor",
+            "authors": "DCUniversity",
+            "summary": [
+              "O que é uma variável e como criá-la com =",
+              "Regras e bons nomes para variáveis",
+              "Mudar o valor de uma variável, passo a passo",
+              "Trocar o valor de duas variáveis com uma temporária",
+              "NameError: usar uma variável antes de criá-la"
             ] } ] } ] } ] }
