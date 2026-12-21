@@ -37,7 +37,16 @@ Shared rules for all levels are in course-design.md.
 - `and`, `or` and `not` come after `if`, because they have no use before it.
 - Errors appear inside the deck of the topic that causes them. There is no errors deck in group 3.
 
+## Group 4 Repetição (Status: draft, three decks chosen by the user over two or four)
+- Deck "while e contador": `while` syntax and condition; the block repeats; tracing with variable boxes; a counter (`i = i + 1`); the stop condition; the infinite loop and how to stop it; off-by-one (`<` versus `<=`).
+  - Mini-project: not decided.
+- Deck "Acumulador e padrões": accumulator (sum, product); counting how many; repeat an input until it is valid; stop when the user types a special value (sentinel).
+  - Mini-project: not decided.
+- Deck "break e continue": `break` to leave the loop; `while True` with `break`; `continue` to skip a turn; when a plain condition is clearer.
+  - Mini-project: not decided.
+- Ideas for mini-projects, not chosen yet (my impressions): "Meta de poupança" (months to reach a goal, fixed deposit, no interest) fits the first deck best; "Adivinhe o número" (fixed secret, hints, attempts count) fits the last deck of the group; "Tabuada", "Contagem regressiva", "Quantos dígitos?" and "Passos até 1" are weaker.
+
 ## Not decided yet
-- The exact list of decks in groups 4 to 7.
-- The small project of groups 2 to 7.
+- The exact list of decks in groups 5 to 7.
+- The small project of groups 4 to 7 (group 4 has candidates above).
 - The guided project parts for Básico (see course-design.md, Projects).
