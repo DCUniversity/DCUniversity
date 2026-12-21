@@ -27,6 +27,7 @@ export function DeckPage({
   footer,
   storage = browserStorage(),
   next,
+  exercises,
   initialSlide,
   onSlideChange,
   theme = 'light',
@@ -37,6 +38,7 @@ export function DeckPage({
   footer: string;
   storage?: Store | null;
   next?: { title: string; href: string }; // the next deck, for the end screen
+  exercises?: { href: string; fileName: string }; // the exercises PDF, for the end screen
   initialSlide?: number; // from an address: the slide to open (0 is the cover); else the saved one
   onSlideChange?: (slide: number) => void; // told the slide on opening and after each move
   theme?: Theme;
@@ -113,6 +115,7 @@ export function DeckPage({
           title={deck.title}
           summary={deck.summary}
           next={next}
+          exercises={exercises}
           footer={footer}
           onRestart={() => setPosition(COVER)}
         />

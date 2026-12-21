@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Content } from '../types/content';
+import { exerciseDownloadName, exercisePdfPath } from '../types/exerciseFile';
 import { MotionRoot } from './animations/motionConfig';
 import { findDeck, formatAddress, parseAddress } from './navigation/address';
 import { DeckPage } from './pages/DeckPage';
@@ -81,6 +82,10 @@ export function App({
         onToggleTheme={toggleTheme}
         onHome={goHome}
         next={found.next}
+        exercises={{
+          href: `./${exercisePdfPath(found.path)}`,
+          fileName: exerciseDownloadName(found.deck.title),
+        }}
         initialSlide={found.slide}
         onSlideChange={onSlideChange}
       />

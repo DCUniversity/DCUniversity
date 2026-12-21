@@ -54,18 +54,36 @@ describe('EndScreen', () => {
     expect(screen.queryByRole('link', { name: /Próximo/ })).toBeNull();
   });
 
-  it('has a reserved exercises button that does nothing yet', () => {
+  it('links "Baixar exercícios" to the PDF, with the name to save it as', () => {
+    render(
+      <EndScreen
+        {...base}
+        exercises={{ href: './exercises/python/basic/x/types.pdf', fileName: 'tipos-exercicios.pdf' }}
+      />,
+    );
+
+    const link = screen.getByRole('link', { name: 'Baixar exercícios' });
+    expect(link.getAttribute('href')).toBe('./exercises/python/basic/x/types.pdf');
+    expect(link.getAttribute('download')).toBe('tipos-exercicios.pdf');
+    expect(link.className).toContain('end-button-outline');
+  });
+
+  it('leaves out the exercises link when the deck has no exercises', () => {
+    render(<EndScreen {...base} />);
+
+    expect(screen.queryByRole('link', { name: 'Baixar exercícios' })).toBeNull();
+  });
+
+  it('does not move the deck when the exercises link is clicked', () => {
     const onSlideClick = vi.fn();
     render(
       <div onClick={onSlideClick}>
-        <EndScreen {...base} />
+        <EndScreen {...base} exercises={{ href: './x.pdf', fileName: 'x.pdf' }} />
       </div>,
     );
 
-    const button = screen.getByRole('button', { name: 'Baixar exercícios' });
-    fireEvent.click(button);
+    fireEvent.click(screen.getByRole('link', { name: 'Baixar exercícios' }));
 
-    expect(button.getAttribute('type')).toBe('button');
     expect(onSlideClick).not.toHaveBeenCalled();
   });
 

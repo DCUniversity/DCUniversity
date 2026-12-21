@@ -26,6 +26,7 @@ export function EndScreen({
   title,
   summary,
   next,
+  exercises,
   onRestart,
   homeHref = './',
   footer,
@@ -33,6 +34,8 @@ export function EndScreen({
   title: string; // the deck title, as on the cover
   summary: string[]; // what the deck covered (from the index)
   next?: { title: string; href: string }; // the next deck, when there is one
+  // The PDF of the deck's exercises (docs/specs/content/exercises-pdf.md) and the name to save it as.
+  exercises?: { href: string; fileName: string };
   onRestart: () => void;
   homeHref?: string;
   footer: string;
@@ -55,10 +58,15 @@ export function EndScreen({
             Próximo: {next.title}
           </a>
         )}
-        {/* Reserved for the exercises (not designed yet): it does nothing for now. */}
-        <button className="end-button end-button-outline" type="button">
-          Baixar exercícios
-        </button>
+        {exercises && (
+          <a
+            className="end-button end-button-outline"
+            href={exercises.href}
+            download={exercises.fileName}
+          >
+            Baixar exercícios
+          </a>
+        )}
         <button className="end-button end-button-outline" type="button" onClick={onRestart}>
           Recomeçar
         </button>

@@ -117,6 +117,23 @@ describe('DeckPage', () => {
     ]);
   });
 
+  it('links the end screen to the exercises when they are given', () => {
+    const view = render(
+      <DeckPage
+        deck={deck}
+        footer="Rodapé"
+        storage={fakeStorage()}
+        exercises={{ href: './exercises/a/b/c/d.pdf', fileName: 'tipos-exercicios.pdf' }}
+      />,
+    );
+    const frame = view.container.querySelector('.slide-frame')!;
+    for (let click = 0; click < clicksToEnd; click += 1) fireEvent.click(frame);
+
+    const link = screen.getByRole('link', { name: 'Baixar exercícios' });
+    expect(link.getAttribute('href')).toBe('./exercises/a/b/c/d.pdf');
+    expect(link.getAttribute('download')).toBe('tipos-exercicios.pdf');
+  });
+
   it('links the end screen to the next deck when one is given', () => {
     const view = render(
       <DeckPage
