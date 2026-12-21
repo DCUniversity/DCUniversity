@@ -48,7 +48,7 @@ Shared rules for all levels are in course-design.md.
 
 ## Group 5 Listas e for (Status: draft, five decks chosen by the user over three or four)
 - Deck "Listas": create a list; index from 0; negative index; `len()`; change an item; `append()`; `IndexError`; a list traced as a row of numbered boxes; why a list instead of many variables.
-  - Mini-project: not decided.
+  - Mini-project "Fila de atendimento" (Status: draft, chosen by the user over Notas das provas, Inventário do personagem and Lista de compras): the code starts with a queue of four names. The program prints who is first and who is last (indexes 0 and -1), how many people are waiting (`len()`), then asks for a new name with `input`, adds it at the end with `append()`, and prints the queue, the new size and the new person's position (from `len()`). One person gives up, so their name is replaced by "vago" using its index. Uses lists, indexes, negative index, `len`, `append`, `input` and `print`. No loop over the list (it comes in deck 2). My note: replacing a name with "vago" is a little forced, since there is no remove yet.
 - Deck "for sobre listas": `for item in list`; the loop variable taking each value in turn, traced with boxes; the same job done with `while` and with `for`.
   - Mini-project: not decided.
 - Deck "range": `range(n)`, `range(start, stop)`, `range(start, stop, step)`; `for` with `range` to repeat n times; `for i in range(len(list))` when the position is needed.
@@ -61,5 +61,5 @@ Shared rules for all levels are in course-design.md.
 
 ## Not decided yet
 - The exact list of decks in groups 6 and 7.
-- The small project of groups 5 to 7 (group 5 has no candidates yet).
+- The small project of groups 5 to 7 (group 5: only deck 1 has one).
 - The guided project parts for Básico (see course-design.md, Projects).
