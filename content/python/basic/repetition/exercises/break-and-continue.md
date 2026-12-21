@@ -419,20 +419,11 @@ Escolha uma opção: 4
 Até logo!
 ```
 
-## Passos
-
-1. Antes do menu, peça o PIN em um laço com contador de tentativas. Se acertar, saia do laço com `break`. Se errar as 3 vezes, mostre "Cartão bloqueado." e encerre o programa.
-2. Depois do PIN certo, mostre o cabeçalho **uma vez**.
-3. Coloque o menu e a leitura da opção dentro de um `while True`. O menu aparece a cada volta.
-4. Mantenha o `if`, `elif` e `else` da parte 3 dentro do laço. A opção 4 mostra "Até logo!" e sai do laço com `break`. Qualquer outra opção mostra "Opção inválida." e o laço continua.
-5. No depósito e no saque, recuse valores menores ou iguais a zero com "Valor inválido." Nesse caso, o saldo não muda.
-6. Teste uma sequência com várias operações, o PIN errado três vezes e valores inválidos.
-
 ## Requisitos
 
-1. O PIN tem no máximo 3 tentativas, controladas por um contador.
+1. O PIN é pedido antes de tudo, com a mensagem `PIN: `, e tem no máximo 3 tentativas, controladas por um contador. O cabeçalho aparece **uma vez**, depois do PIN certo.
 2. Com 3 erros, o programa mostra "Cartão bloqueado." e termina, sem mostrar o menu.
-3. O menu é repetido em um `while True` e só termina na opção 4.
+3. O menu é repetido em um `while True` e só termina na opção 4, que mostra "Até logo!". Qualquer outra opção inválida mostra "Opção inválida." e o laço continua.
 4. O saldo continua valendo entre as voltas: ele só é criado uma vez, antes do laço.
 5. Depósito ou saque menor ou igual a zero mostra "Valor inválido." e não altera o saldo.
 6. O saque continua recusado quando o valor é maior que o saldo.

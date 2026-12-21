@@ -318,20 +318,10 @@ Escolha uma opção: 4
 Até logo!
 ```
 
-## Passos
-
-1. Crie, antes do laço do menu, uma lista vazia chamada `movimentos`.
-2. A cada depósito feito, acrescente o valor à lista com `append()`. A cada saque feito, acrescente o valor **negativo** (`-valor`). Depósitos e saques recusados não entram na lista.
-3. Na opção 3, mostre "EXTRATO". Se a lista estiver vazia, mostre "Nenhum movimento." e vá direto para o saldo.
-4. Se houver movimentos, percorra a lista com `for`. Valor positivo é depósito, e negativo é saque: mostre o saque sem o sinal.
-5. No mesmo `for`, acompanhe o maior depósito e o maior saque, com variáveis que começam em 0.
-6. Depois do `for`, mostre quantos movimentos há (`len()`), o maior depósito e o maior saque. Em seguida, em qualquer caso, mostre "Saldo atual:" e o saldo.
-7. Teste: nenhum movimento, só depósitos, só saques e uma mistura.
-
 ## Requisitos
 
-1. Os movimentos ficam em uma lista, e o sinal separa depósito de saque.
-2. O extrato percorre a lista com `for`, e a contagem vem de `len()`.
+1. Os movimentos ficam em uma lista chamada `movimentos`, criada vazia antes do laço do menu. Cada depósito feito entra com o valor, e cada saque feito entra com o valor **negativo**, e o sinal separa depósito de saque. Operações recusadas não entram.
+2. O extrato (opção 3) mostra "EXTRATO", percorre a lista com `for` e mostra o saque sem o sinal; a contagem vem de `len()`, e o "Saldo atual:" aparece em qualquer caso.
 3. O maior depósito e o maior saque são achados com o padrão do maior, sem `max()`.
 4. Sem movimentos, o extrato mostra "Nenhum movimento." e o saldo, sem erro.
 5. Operações recusadas não aparecem no extrato.

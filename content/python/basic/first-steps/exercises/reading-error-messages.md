@@ -174,21 +174,13 @@ CAIXA ELETRÔNICO
 4 - Sair
 ```
 
-## Passos
-
-1. Crie uma pasta para o projeto e, dentro dela, um arquivo chamado `caixa.py`. Todas as partes do projeto continuam **no mesmo arquivo**.
-2. Escreva primeiro o cabeçalho: uma linha de `=`, o título e outra linha de `=`.
-3. Depois do cabeçalho, deixe uma linha em branco no código e escreva as quatro linhas do menu.
-4. Antes de cada bloco, escreva um comentário curto que diga o que ele faz.
-5. Rode o programa e compare a saída com o exemplo, linha por linha.
-6. Guarde o arquivo: nas próximas partes você vai continuar a partir dele.
-
 ## Requisitos
 
-1. O programa usa só `print` e comentários.
-2. O cabeçalho tem uma linha de `=` acima e outra abaixo do título.
-3. As quatro opções do menu aparecem na ordem do exemplo.
-4. O código tem um comentário antes de cada bloco, e uma linha em branco entre os blocos.
+1. O programa fica em um arquivo chamado `caixa.py`, em uma pasta do projeto. Todas as partes do projeto continuam **no mesmo arquivo**, então guarde-o.
+2. O programa usa só `print` e comentários.
+3. O cabeçalho tem uma linha de `=` acima e outra abaixo do título.
+4. As quatro opções do menu aparecem na ordem do exemplo.
+5. O código tem um comentário antes de cada bloco, e uma linha em branco entre os blocos.
 
 ## Antes de enviar
 

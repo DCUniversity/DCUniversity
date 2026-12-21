@@ -269,9 +269,9 @@ Senha fraca
 - Uma senha só com espaços mostra as falhas certas, sem erro.
 - Nada que ainda não foi ensinado foi usado (nada de `isdigit`, `isupper` nem `split`).
 
-# Projeto guiado: Caixa eletrônico, parte 6
+# Projeto guiado: Caixa eletrônico, parte 7
 
-Continue o arquivo `caixa.py` da parte 5. Agora o caixa pergunta o nome da pessoa, que é limpo e posto em maiúsculas; a pessoa **cria** o próprio PIN, que precisa ter 4 dígitos e é guardado como texto; e todas as mensagens com valores passam a usar f-strings, com dinheiro mostrado com duas casas decimais.
+Continue o arquivo `caixa.py` da parte 6. Agora o caixa pergunta o nome da pessoa, que é limpo e posto em maiúsculas; a pessoa **cria** o próprio PIN, que precisa ter 4 dígitos e é guardado como texto; e todas as mensagens com valores passam a usar f-strings, com dinheiro mostrado com duas casas decimais. As duas contas fixas da parte 6 saem: o dicionário `contas` começa vazio, e a conta da pessoa nasce quando ela cria o PIN.
 
 ## Entrada
 
@@ -279,7 +279,7 @@ A entrada tem o nome, as tentativas de criar o PIN, as tentativas de entrar com 
 
 ## Saída
 
-A saída tem tudo da parte 5, com as mudanças descritas nos passos.
+A saída tem tudo da parte 6, com as mudanças descritas acima e nos requisitos.
 
 ## Exemplos
 
@@ -378,24 +378,15 @@ PIN incorreto.
 Cartão bloqueado.
 ```
 
-## Passos
-
-1. No começo do programa, peça o nome, tire os espaços das pontas com `strip()` e ponha em maiúsculas com `upper()`.
-2. Peça que a pessoa crie um PIN, em um `while True`. O PIN é válido se tem exatamente 4 caracteres e todos são dígitos. Use um `for` e uma marca para conferir os dígitos. Se for inválido, mostre "PIN inválido." e peça de novo.
-3. O PIN criado é guardado como **texto**, e nunca vira número: um PIN como `0042` perderia os zeros.
-4. A entrada com PIN continua com 3 tentativas, agora comparando com o PIN criado.
-5. Depois do cabeçalho, mostre `Cliente:` e o nome limpo, e termine com "Até logo," e o nome.
-6. Troque todas as mensagens com valores por f-strings. O dinheiro usa `R$` e `:.2f`, inclusive no extrato.
-7. Teste um nome com espaços e maiúsculas misturadas, um PIN com letra, um PIN curto, um PIN começando em 0 e os valores com centavos.
-
 ## Requisitos
 
-1. O nome é limpo com `strip()` e `upper()` antes de ser usado.
-2. O PIN criado só é aceito com 4 caracteres, todos dígitos, e fica como texto.
-3. O PIN digitado é comparado, como texto, com o PIN criado.
-4. Todas as mensagens com valores usam f-strings.
-5. O dinheiro é mostrado sempre com duas casas decimais, depois de `R$`.
-6. Os comentários continuam, e os blocos novos também têm comentários.
+1. O nome é pedido no começo, limpo com `strip()` e `upper()` antes de ser usado. Depois do cabeçalho o programa mostra `Cliente:` e o nome limpo, e a despedida é "Até logo," e o nome.
+2. O PIN é criado em um `while True` e só é aceito com 4 caracteres, todos dígitos (um `for` com uma marca confere os dígitos); senão mostra "PIN inválido." e pede de novo. Ele fica como **texto**, e nunca vira número: um PIN como `0042` perderia os zeros.
+3. O PIN criado vira uma chave do dicionário `contas`, com o saldo inicial 100.0. O dicionário começa vazio.
+4. O PIN digitado é procurado, como texto, em `contas` (com `in`), com 3 tentativas, e o saldo é lido e gravado em `contas[pin]`.
+5. Todas as mensagens com valores usam f-strings.
+6. O dinheiro é mostrado sempre com duas casas decimais, depois de `R$`, inclusive no extrato.
+7. Os comentários continuam, e os blocos novos também têm comentários.
 
 ## Antes de enviar
 

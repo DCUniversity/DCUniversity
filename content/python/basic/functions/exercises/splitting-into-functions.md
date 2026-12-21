@@ -300,17 +300,17 @@ Senha fraca
 - Cada função de regra pode ser testada sozinha, com `print(tem_digito("abc7"))`.
 - Nada que ainda não foi ensinado foi usado (nada de `isdigit`, `isupper` nem `any`).
 
-# Projeto guiado: Caixa eletrônico, parte 7
+# Projeto guiado: Caixa eletrônico, parte 8
 
-Reescreva o arquivo `caixa.py` da parte 6 com funções, **sem mudar o comportamento**: para as mesmas entradas, a saída deve ser a mesma, linha por linha. As funções são `depositar(saldo, valor)`, `sacar(saldo, valor)`, `mostrar_extrato(movimentos, saldo)` e `main()`.
+Reescreva o arquivo `caixa.py` da parte 7 com funções, **sem mudar o comportamento**: para as mesmas entradas, a saída deve ser a mesma, linha por linha. As funções são `depositar(saldo, valor)`, `sacar(saldo, valor)`, `mostrar_extrato(movimentos, saldo)` e `main()`.
 
 ## Entrada
 
-A entrada é a mesma da parte 6: o nome, o PIN a criar, o PIN de entrada e as opções do menu com os valores.
+A entrada é a mesma da parte 7: o nome, o PIN a criar, o PIN de entrada e as opções do menu com os valores.
 
 ## Saída
 
-A saída é a mesma da parte 6.
+A saída é a mesma da parte 7.
 
 ## Exemplos
 
@@ -408,21 +408,11 @@ PIN incorreto.
 Cartão bloqueado.
 ```
 
-## Passos
-
-1. Antes de mexer, rode a parte 6 com os exemplos e guarde as saídas. Elas são o seu teste.
-2. Liste os trabalhos do programa: criar o PIN, entrar com o PIN, depositar, sacar, mostrar o extrato, mostrar o menu e conduzir tudo.
-3. Escreva `depositar(saldo, valor)`: devolve o novo saldo. A validação do valor (maior que zero) e a mensagem ficam em um lugar só, de sua escolha, desde que a saída não mude.
-4. Escreva `sacar(saldo, valor)`: devolve o novo saldo, ou o mesmo saldo se o saque não puder ser feito.
-5. Escreva `mostrar_extrato(movimentos, saldo)`: percorre a lista e mostra o extrato.
-6. Leve a conversa com a pessoa (todos os `input` do menu) para a `main`, e chame `main()` uma vez, no fim.
-7. Rode de novo os exemplos e compare com as saídas guardadas no passo 1.
-
 ## Requisitos
 
-1. As funções `depositar`, `sacar`, `mostrar_extrato` e `main` existem, com os parâmetros pedidos.
-2. `depositar` e `sacar` não leem do teclado, e o saldo volta a quem chamou com `return`, sem variável global.
-3. O comportamento é idêntico ao da parte 6, inclusive as mensagens.
+1. As funções `depositar`, `sacar`, `mostrar_extrato` e `main` existem, com os parâmetros pedidos. `depositar` devolve o novo saldo, e `sacar` devolve o novo saldo ou o mesmo saldo se o saque não puder ser feito. `mostrar_extrato` percorre a lista e mostra o extrato.
+2. `depositar` e `sacar` não leem do teclado, e o saldo volta a quem chamou com `return`, sem variável global. A conversa com a pessoa (os `input`) fica na `main`, que lê e grava o saldo da conta em `contas[pin]`.
+3. O comportamento é idêntico ao da parte 7, inclusive as mensagens.
 4. A lista de movimentos continua sendo atualizada a cada depósito ou saque feito.
 5. `main()` é chamada uma única vez, na última linha.
 6. Os comentários continuam, e cada função nova tem um comentário que diz o que ela devolve.
@@ -430,7 +420,7 @@ Cartão bloqueado.
 ## Antes de enviar
 
 - O programa roda sem erro com os dois exemplos.
-- A saída é igual à da parte 6 para as mesmas entradas.
+- A saída é igual à da parte 7 para as mesmas entradas. Antes de mexer, rode a parte 7 com os exemplos e guarde as saídas: elas são o seu teste.
 - Nenhuma função usa uma variável global para guardar o saldo.
 - Um saque maior que o saldo e um depósito de zero ou menos continuam sendo recusados.
 - Nada que ainda não foi ensinado foi usado (nada de variáveis globais alteradas dentro de funções).

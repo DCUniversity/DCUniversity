@@ -286,16 +286,6 @@ Quanto deseja depositar? 50.5
 Depósito feito. Novo saldo: 150.5
 ```
 
-## Passos
-
-1. Abra o `caixa.py` e mantenha o cabeçalho e o menu da parte 1 no começo.
-2. Depois do menu, guarde o saldo inicial, 100.0, em uma variável com um nome que diga o que ela guarda.
-3. Peça o nome com `input` e guarde em uma variável.
-4. Mostre uma saudação com o nome e o saldo inicial.
-5. Peça o valor do depósito com `input`. Lembre que o `input` devolve texto: converta antes de usar numa conta.
-6. Some o depósito ao saldo, na mesma variável, e mostre o novo saldo.
-7. Rode o programa com o exemplo e com outros valores.
-
 ## Requisitos
 
 1. O saldo fica em uma variável, e o nome em outra.
@@ -303,6 +293,7 @@ Depósito feito. Novo saldo: 150.5
 3. O saldo novo é guardado na mesma variável do saldo.
 4. As linhas da saudação e do saldo são montadas como você preferir, desde que a saída seja igual ao exemplo.
 5. Os comentários da parte 1 continuam, e há comentários nos blocos novos.
+6. O cabeçalho e o menu da parte 1 continuam no começo do arquivo `caixa.py`, e o saldo inicial é 100.0.
 
 ## Antes de enviar
 

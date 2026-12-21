@@ -357,21 +357,15 @@ Escolha uma opção: 7
 Opção inválida.
 ```
 
-## Passos
-
-1. Mantenha o cabeçalho, o menu e o saldo inicial (100.0) da parte anterior. O nome e o depósito da parte 2 deixam de ser pedidos logo de início: eles passam a fazer parte das opções.
-2. Peça a opção e converta para número.
-3. Use `if`, `elif` e `else` para tratar uma opção por vez: 1 deposita, 2 saca, 3 mostra o saldo, 4 diz "Até logo!" e qualquer outra mostra "Opção inválida."
-4. No saque, compare o valor com o saldo. Só desconte se o saldo for suficiente. Caso contrário, mostre "Saldo insuficiente."
-5. Teste cada opção, e teste os limites do saque: um valor menor, igual e maior que o saldo.
-
 ## Requisitos
 
-1. O menu é decidido com `if`, `elif` e `else`.
-2. O saque só altera o saldo quando o valor é menor ou igual ao saldo.
-3. Um valor igual ao saldo é aceito, e deixa o saldo zerado.
-4. A opção 3 mostra o saldo atual, a opção 4 mostra "Até logo!" e qualquer outro valor mostra "Opção inválida."
-5. Os comentários continuam, e os blocos novos também têm comentários.
+1. O cabeçalho, o menu e o saldo inicial (100.0) da parte anterior continuam. O nome e o depósito da parte 2 deixam de ser pedidos logo de início: eles passam a fazer parte das opções.
+2. A opção é lida com `input` e convertida para número.
+3. O menu é decidido com `if`, `elif` e `else`.
+4. O saque só altera o saldo quando o valor é menor ou igual ao saldo; senão mostra "Saldo insuficiente."
+5. Um valor igual ao saldo é aceito, e deixa o saldo zerado.
+6. A opção 3 mostra o saldo atual, a opção 4 mostra "Até logo!" e qualquer outro valor mostra "Opção inválida."
+7. Os comentários continuam, e os blocos novos também têm comentários.
 
 ## Antes de enviar
 
