@@ -8,7 +8,7 @@ DCUniversity is a free, open teaching environment. Content is in Portuguese. It 
 # How the slides work
 The website is an engine that reads a Markdown-based slide format and renders animated slides. Slides are never hand-built. Once the site exists, your job is only to write the Markdown the site understands.
 
-- Hierarchy: **Subject** (folder, e.g. python) > **Level** (folder, e.g. basic) > **Group** (folder) > **Deck** (one .md file, one topic, roughly 10-25 slides) > **Slide** (one idea).
+- Hierarchy: **Subject** (folder, e.g. python) > **Level** (folder, e.g. basic) > **Group** (folder) > **Deck** (one .md file, one topic) > **Slide** (one idea).
 
 - The homepage shows one subject at a time: its levels and groups, and the decks of the chosen group.
 - Click-to-advance navigation. Syntax highlighting always. Code is shown, not run.
@@ -39,8 +39,8 @@ The website is an engine that reads a Markdown-based slide format and renders an
 - When a comparison rates anything on a scale (low/medium/high, very high, etc.), such as compatibility, performance, size, accuracy, documentation or AI coverage, state what each rating is based on: a measurement, a cited source, or Claude's own impression. Mark unverified ratings as such, and never present an impression as a measured fact. Prefer concrete facts (sizes, supported versions, documented behaviours) over scale ratings.
 - Before writing anything to CLAUDE.md, show the user the exact text to be added and wait for approval.
 - Before writing anything anywhere else (code, specs, content), show the user the plan first and wait for approval.
-- Commits: you may commit and push on your own, one commit at a time (one finished sub-step per commit). Never mix unrelated work in one commit. After committing and pushing, show the user the commit message and its file list in your reply.
-- History: this replaces an earlier rule that every commit message and file list had to be approved before committing, and that pushing was forbidden. The rule changed during task 1.6, at step 3c (building the website).
+- Commits: you may commit and push on your own, one commit at a time (one finished sub-step per commit). Never mix unrelated work in one commit. Before committing, tell the user in your reply which files are being changed. After committing and pushing, show the commit hash, message and file list.
+- History: this replaces an earlier rule that every commit message and file list had to be approved before committing, and that pushing was forbidden (changed during task 1.6, at step 3c). On 2026-12-21 the user asked to be told which files are being changed before each commit.
 - Whenever a question can be answered by picking from choices (yes/no, choosing between stacks or other options, etc.), ask it with the AskUserQuestion tool. Use plain text only for questions that need an elaborate answer.
 - Text written before an AskUserQuestion box may not be visible to the user, so put everything needed to decide inside the box: each option's example, advantages and disadvantages go in its preview.
 

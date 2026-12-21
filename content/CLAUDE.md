@@ -15,7 +15,7 @@ Everything in this folder is lesson content, written in Portuguese (pt-BR). Fold
 - Go back to the previous idea before adding the next one.
 
 ## Rules for a deck
-- One deck is one topic, roughly 10 to 25 slides. One slide is one idea.
+- One deck is one topic. One slide is one idea.
 - Slides are only the Markdown the site understands. Never build a slide by hand, never use Markdown that slide-format.md does not allow.
 - Animations only from the catalog. Use one only when it explains better than text.
 - Code is shown, not run. Only Python code blocks for now.
