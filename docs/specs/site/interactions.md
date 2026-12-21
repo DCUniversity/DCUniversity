@@ -30,6 +30,13 @@ Status: approved
 - A manual choice is saved in the browser, under the key dcu.theme, as the word light or dark. (Status: draft)
 - How it works (Status: draft): the page carries data-theme="light" or "dark" on its root element, set by script before the first draw, and the CSS reads that attribute (not the media query). The computer's setting is read once, when the site opens.
 
+## Settings (Status: draft, started 2026-12-21)
+- The homepage top bar has a settings button (a gear icon, "Configurações") at the right, next to the theme button. It opens a small dropdown panel under the button (chosen by the user over a modal and a separate page). A click outside the panel, or Esc, closes it. The panel has a "Seu nome" field and a "Zerar progresso" button. More options can be added to it later.
+- Reset (chosen by the user): the first click on "Zerar progresso" changes the button into a question ("Tem certeza? Isso apaga todo o progresso.") with "Zerar" and "Cancelar". "Zerar" erases the saved progress of every deck; "Cancelar", Esc or closing the panel goes back to the plain button. No browser pop-up.
+- Reset clears only the progress (key dcu.progress). The theme, the last view and the name stay. The homepage then shows 0% everywhere at once.
+- Name (chosen by the user): the "Seu nome" field is saved as the student types, with no save button, under dcu.name (see ../site/saved-data.md). It is not used anywhere yet.
+- Only the homepage has it. The slides and the end screen do not.
+
 ## Addresses
 - Each slide has its own address, with #: #/python/basic/variables/types/7 (subject, level, group, deck, slide number).
 - The deck is named by its folders and file name, not by its id (chosen by the user over the id alone and over path plus id). Renaming a file, group or level breaks links already sent; that is accepted.

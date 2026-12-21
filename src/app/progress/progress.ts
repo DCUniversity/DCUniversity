@@ -78,3 +78,9 @@ export function seenCount(entry: DeckProgress | undefined, total: number): numbe
   if (entry.done) return total;
   return entry.seen.filter((slide) => slide >= 1 && slide <= total).length;
 }
+
+// Erases the progress of every deck (docs/specs/site/saved-data.md). Only the progress: the theme,
+// the last view and the name stay.
+export function resetProgress(storage: Pick<Storage, 'setItem'>): void {
+  saveProgress(storage, {});
+}

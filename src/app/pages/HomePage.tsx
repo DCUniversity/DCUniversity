@@ -4,7 +4,8 @@ import { DeckPath } from '../components/home/DeckPath';
 import { LeftPanel } from '../components/home/LeftPanel';
 import { TopBar } from '../components/home/TopBar';
 import { loadView, resolveView, saveView, savedViewOf, type View } from '../home/lastView';
-import { loadProgress } from '../progress/progress';
+import { SettingsMenu } from '../components/home/SettingsMenu';
+import { loadProgress, resetProgress } from '../progress/progress';
 import { noStorage, type Store } from '../storage';
 import type { Theme } from '../theme/theme';
 
@@ -30,7 +31,7 @@ export function HomePage({
   const [view, setView] = useState<View | undefined>(() =>
     resolveView(content, loadView(store)),
   );
-  const [progress] = useState(() => loadProgress(store));
+  const [progress, setProgress] = useState(() => loadProgress(store));
 
   const show = (next: View | undefined) => {
     setView(next);
@@ -49,6 +50,15 @@ export function HomePage({
           show(resolveView(content, { subject: folder, level: '', group: '' }))
         }
         onToggleTheme={onToggleTheme}
+        settings={
+          <SettingsMenu
+            storage={storage}
+            onResetProgress={() => {
+              resetProgress(store);
+              setProgress({});
+            }}
+          />
+        }
       />
       <div className="home-body">
         {view && (

@@ -1,4 +1,5 @@
 import { Moon, Sun } from 'lucide-react';
+import type { ReactNode } from 'react';
 import type { Theme } from '../../theme/theme';
 
 // The top bar of the homepage (docs/specs/design/homepage.md): the short name in bold at the left,
@@ -11,6 +12,7 @@ export function TopBar({
   theme,
   onSelectSubject,
   onToggleTheme,
+  settings,
 }: {
   shortName: string;
   subjects: { folder: string; title: string }[];
@@ -18,6 +20,7 @@ export function TopBar({
   theme: Theme;
   onSelectSubject: (folder: string) => void;
   onToggleTheme: () => void;
+  settings?: ReactNode; // the settings button and panel, shown before the theme button
 }) {
   const toDark = theme === 'light';
   return (
@@ -39,6 +42,7 @@ export function TopBar({
           );
         })}
       </nav>
+      {settings}
       <button
         type="button"
         className="home-theme-button"

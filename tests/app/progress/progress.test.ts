@@ -4,6 +4,7 @@ import {
   openingSlide,
   PROGRESS_KEY,
   recordVisit,
+  resetProgress,
   saveProgress,
   seenCount,
   type Progress,
@@ -187,5 +188,13 @@ describe('seenCount', () => {
 
   it('does not count a seen slide that no longer exists', () => {
     expect(seenCount({ slide: 8, seen: [1, 8], done: false }, 5)).toBe(1);
+  });
+});
+
+describe('resetProgress', () => {
+  it('empties the saved progress and nothing else', () => {
+    const storage = fakeStorage(JSON.stringify({ a: { slide: 2, seen: [1, 2], done: false } }));
+    resetProgress(storage);
+    expect(loadProgress(storage)).toEqual({});
   });
 });

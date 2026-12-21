@@ -61,6 +61,18 @@ describe('TopBar', () => {
     expect(onSelectSubject).toHaveBeenCalledWith('math');
   });
 
+  it('shows the settings slot just before the theme button, at the right', () => {
+    const { container } = setup({ settings: <div className="settings">menu</div> });
+
+    const children = [...container.querySelector('.home-topbar')!.children];
+    expect(children.map((child) => child.className)).toEqual([
+      'home-name',
+      'home-tabs',
+      'settings',
+      'home-theme-button',
+    ]);
+  });
+
   it('has the theme button at the right, showing where a click goes', () => {
     const light = setup({ theme: 'light' });
     expect(light.container.querySelector('.home-topbar > .home-theme-button .lucide-moon')).not.toBeNull();

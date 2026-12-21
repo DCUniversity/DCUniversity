@@ -106,6 +106,26 @@ describe('HomePage', () => {
     expect(container.querySelector('.home-level-head .home-percent')?.textContent).toBe('33%');
   });
 
+  it('resets the progress from the settings panel: percentages return to 0 and the name stays', () => {
+    const storage = fakeStorage();
+    storage.setItem(
+      PROGRESS_KEY,
+      JSON.stringify({ 'id-types': { slide: 2, seen: [1, 2], done: true } }),
+    );
+    storage.setItem('dcu.name', 'Ana');
+    const { container } = setup({ storage });
+    expect(container.querySelector('.home-marker-done')).not.toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Configurações' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Zerar progresso' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Zerar' }));
+
+    expect(container.querySelector('.home-marker-done')).toBeNull();
+    expect(container.querySelector('.home-group-current .home-percent')?.textContent).toBe('0%');
+    expect(storage.getItem(PROGRESS_KEY)).toBe('{}');
+    expect(storage.getItem('dcu.name')).toBe('Ana');
+  });
+
   it('shows the decks of another group when it is clicked, and remembers it', () => {
     const { container, storage } = setup();
 

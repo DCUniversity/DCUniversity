@@ -19,7 +19,7 @@ The site opens on the subject and group the student last had open (saved in the 
 ## Subject screen
 
 ### Top bar
-One tab per subject, the current one marked in the accent color. The theme button is at the right.
+One tab per subject, the current one marked in the accent color. The settings button (gear) and the theme button are at the right, in that order. The settings panel is in ../site/interactions.md (Status: draft).
 
 ### Left panel
 - Only on the subject screen. Fixed, and shows only the chosen subject.
