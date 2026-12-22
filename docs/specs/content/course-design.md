@@ -5,6 +5,7 @@ Decided with the user in task 1.7, after reading how other courses teach Python 
 ## Map of the course specs
 - course-design.md (this file): shared rules for all levels.
 - course-basic.md: the Básico level (groups, decks, mini-projects). Status: draft, group 1 approved.
+- course-intermediate.md: the Intermediário level (theme: APIs). Status: draft, being decided.
 - Later levels: one file each, written when the level is reached.
 
 ## Audience
