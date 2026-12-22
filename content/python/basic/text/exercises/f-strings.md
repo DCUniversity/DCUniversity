@@ -42,6 +42,46 @@ Caio
 Caio tem 7 anos. Daqui a 10 anos terá 17.
 ```
 
+## Começo
+
+Leia o nome e a idade com input(), sem mensagem dentro dos parênteses, e mostre a frase com um f-string.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+Maria Clara
+0
+```
+
+**Saída:**
+
+```text
+Maria Clara tem 0 anos. Daqui a 10 anos terá 10.
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+Zé
+95
+```
+
+**Saída:**
+
+```text
+Zé tem 95 anos. Daqui a 10 anos terá 105.
+```
+
+## Verificações
+
+- usa `f-string`
+
 # Preço do pacote
 
 Escreva um programa que leia o preço de um produto (com ponto decimal) e a quantidade (inteira) e mostre o total com duas casas decimais, no formato `Total: R$ 22.50`.
@@ -88,6 +128,57 @@ Total: R$ 10.00
 
 O total é um `float`, e o formato `.2f` mostra sempre duas casas, até em `10.00`.
 
+## Começo
+
+Leia o preço e a quantidade com input(), sem mensagem dentro dos parênteses, e mostre o total com duas casas decimais.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+0.1
+3
+```
+
+**Saída:**
+
+```text
+Total: R$ 0.30
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+19.99
+0
+```
+
+**Saída:**
+
+```text
+Total: R$ 0.00
+```
+
+### Teste 3
+
+**Entrada:**
+
+```text
+2.5
+100
+```
+
+**Saída:**
+
+```text
+Total: R$ 250.00
+```
+
 # Linha de recibo
 
 Escreva um programa que leia o nome de um produto, uma quantidade (inteira) e um preço unitário e mostre uma linha de recibo no formato `Pão x 3 = R$ 10.50`.
@@ -116,6 +207,44 @@ Pão
 
 ```text
 Pão x 3 = R$ 10.50
+```
+
+## Começo
+
+Leia o produto, a quantidade e o preço com input(), sem mensagem dentro dos parênteses, e mostre a linha do recibo.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+Leite integral
+1
+4.99
+```
+
+**Saída:**
+
+```text
+Leite integral x 1 = R$ 4.99
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+Ovo
+12
+0.75
+```
+
+**Saída:**
+
+```text
+Ovo x 12 = R$ 9.00
 ```
 
 # Média formatada
@@ -164,6 +293,60 @@ Média: 7.33
 Média: 10.00
 ```
 
+## Começo
+
+Leia as três notas com input(), sem mensagem dentro dos parênteses, e mostre a média com duas casas decimais.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+0
+0
+0
+```
+
+**Saída:**
+
+```text
+Média: 0.00
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+9.5
+8.25
+7
+```
+
+**Saída:**
+
+```text
+Média: 8.25
+```
+
+### Teste 3
+
+**Entrada:**
+
+```text
+6
+7
+7
+```
+
+**Saída:**
+
+```text
+Média: 6.67
+```
+
 # Qual é o erro?
 
 O programa abaixo deveria mostrar "Olá, Ana!", mas mostra `Olá, {nome}!`. Descubra o que falta e corrija.
@@ -192,6 +375,17 @@ A saída do programa corrigido.
 ```text
 Olá, Ana!
 ```
+
+## Começo
+
+```python
+nome = "Ana"
+print("Olá, {nome}!")
+```
+
+## Verificações
+
+- usa `f-string`
 
 # Mini-projeto: Formatador de CPF com f-strings
 

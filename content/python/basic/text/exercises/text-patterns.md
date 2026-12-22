@@ -42,6 +42,42 @@ A
 3
 ```
 
+## Começo
+
+Leia o texto e a letra com input(), sem mensagem dentro dos parênteses, e conte a letra sem diferenciar maiúsculas.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+BANANA
+b
+```
+
+**Saída:**
+
+```text
+1
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+xyz
+a
+```
+
+**Saída:**
+
+```text
+0
+```
+
 # Quantas vogais?
 
 Escreva um programa que leia uma palavra e mostre quantas vogais (a, e, i, o, u) ela tem, sem diferenciar maiúsculas de minúsculas. Não é preciso tratar vogais com acento.
@@ -69,6 +105,32 @@ A saída é um número, em uma linha.
 ### Exemplo 2
 
 **Entrada:** rhythm
+
+**Saída:**
+
+```text
+0
+```
+
+## Começo
+
+Leia a palavra com input(), sem mensagem dentro dos parênteses, e conte as vogais.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** AEIOU
+
+**Saída:**
+
+```text
+5
+```
+
+### Teste 2
+
+**Entrada:** b
 
 **Saída:**
 
@@ -109,6 +171,37 @@ asac
 ```text
 ?meb odut ,alO
 ```
+
+## Começo
+
+Leia o texto com input(), sem mensagem dentro dos parênteses, e monte o texto invertido com um for e um texto novo.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** a
+
+**Saída:**
+
+```text
+a
+```
+
+### Teste 2
+
+**Entrada:** ab c
+
+**Saída:**
+
+```text
+c ba
+```
+
+## Verificações
+
+- usa `for`
+- não usa `fatia`
 
 # Palíndromo?
 
@@ -156,6 +249,42 @@ Sim
 
 Uma palavra de uma letra só é igual ao seu inverso.
 
+## Começo
+
+Leia a palavra com input(), sem mensagem dentro dos parênteses, e compare-a com o inverso, sem diferenciar maiúsculas.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** ab
+
+**Saída:**
+
+```text
+Não
+```
+
+### Teste 2
+
+**Entrada:** Reviver
+
+**Saída:**
+
+```text
+Sim
+```
+
+### Teste 3
+
+**Entrada:** Ovo
+
+**Saída:**
+
+```text
+Sim
+```
+
 # Sem espaços
 
 Escreva um programa que leia uma frase e mostre a frase sem nenhum espaço, e também quantos espaços foram tirados.
@@ -190,6 +319,38 @@ umdoistres
 ```text
 pronto
 0
+```
+
+## Começo
+
+Leia a frase com input(), sem mensagem dentro dos parênteses, e mostre a frase sem espaços e quantos espaços saíram.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+  a  
+```
+
+**Saída:**
+
+```text
+a
+4
+```
+
+### Teste 2
+
+**Entrada:** a b c d
+
+**Saída:**
+
+```text
+abcd
+3
 ```
 
 # Mini-projeto: Verificador de senha

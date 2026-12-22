@@ -34,6 +34,34 @@ a
 a
 ```
 
+## Começo
+
+Leia a palavra com input(), sem mensagem dentro dos parênteses, e mostre a primeira e a última letra.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** Ação
+
+**Saída:**
+
+```text
+A
+o
+```
+
+### Teste 2
+
+**Entrada:** ab
+
+**Saída:**
+
+```text
+a
+b
+```
+
 # Soletrando
 
 Escreva um programa que leia uma palavra e mostre cada letra em uma linha, seguida do número da posição (a partir de 1). Use `for` e `range(len(...))`.
@@ -60,6 +88,40 @@ A saída tem uma linha para cada letra, no formato `posição letra`.
 3 s
 4 a
 ```
+
+## Começo
+
+Leia a palavra com input(), sem mensagem dentro dos parênteses, e mostre cada letra com sua posição, usando for e range(len(...)).
+
+## Testes
+
+### Teste 1
+
+**Entrada:** a
+
+**Saída:**
+
+```text
+1 a
+```
+
+### Teste 2
+
+**Entrada:** Olá
+
+**Saída:**
+
+```text
+1 O
+2 l
+3 á
+```
+
+## Verificações
+
+- usa `for`
+- usa `range()`
+- usa `len()`
 
 # Início e fim
 
@@ -98,6 +160,38 @@ cd
 ```
 
 No segundo exemplo, o texto tem um espaço. Os caracteres são `ab cd`, e os dois últimos são `cd`.
+
+## Começo
+
+Leia o texto com input(), sem mensagem dentro dos parênteses, e mostre o começo e o fim com fatias.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** abcd
+
+**Saída:**
+
+```text
+ab
+cd
+```
+
+### Teste 2
+
+**Entrada:** 1234567
+
+**Saída:**
+
+```text
+12
+67
+```
+
+## Verificações
+
+- usa `fatia`
 
 # Tem espaço?
 
@@ -139,6 +233,41 @@ Sem espaço
 
 No segundo exemplo, os espaços ficam só nas pontas, e o `strip()` os tira.
 
+## Começo
+
+Leia o texto com input(), sem mensagem dentro dos parênteses, tire os espaços das pontas com strip() e procure um espaço com in.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+ a b 
+```
+
+**Saída:**
+
+```text
+Tem espaço
+```
+
+### Teste 2
+
+**Entrada:** x
+
+**Saída:**
+
+```text
+Sem espaço
+```
+
+## Verificações
+
+- usa `.strip()`
+- usa `in`
+
 # Cabeçalho
 
 Escreva um programa que leia um título e mostre três linhas: uma linha de `=` com o mesmo número de caracteres do título, o título em maiúsculas e outra linha de `=`.
@@ -175,6 +304,36 @@ RELATÓRIO
 ==
 OI
 ==
+```
+
+## Começo
+
+Leia o título com input(), sem mensagem dentro dos parênteses, e mostre o cabeçalho.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** a
+
+**Saída:**
+
+```text
+=
+A
+=
+```
+
+### Teste 2
+
+**Entrada:** Bom dia
+
+**Saída:**
+
+```text
+=======
+BOM DIA
+=======
 ```
 
 # Mini-projeto: Formatador de CPF
