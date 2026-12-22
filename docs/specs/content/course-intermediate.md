@@ -18,6 +18,10 @@ The second level of the Python subject. Shared rules (audience, projects, exerci
 
 - **Decorators: a light deck inside the group that builds the API** (the user suggested teaching decorators; then chose the light version over a full group where the student writes their own). The deck shows that a function can be passed to another function, that `@app.get("/produtos")` above a `def` means `app.get("/produtos")(produtos)`, and that FastAPI keeps a table from address to function. The student reads decorators but does not write one, so `*args`/`**kwargs` are not needed.
 
+- **The library for calling APIs is `requests`** (the user left the choice to me: "the easiest to teach"). My reasons: `requests.get(url, params=..., timeout=5)` and `resposta.json()` are as short as a call can be; it is the library most Python tutorials and answers use (my impression, not measured); it has been stable for years (first release 2011). `httpx` has almost the same calls and a default timeout, but it adds nothing a beginner needs here. The standard library (`urllib.request`) needs more code for the same call (opening, reading bytes, decoding, then `json.loads`). The student installs it with `pip install requests`.
+- **The API the student calls is a small project of ours, run on the student's own computer** (the user). So the lessons do not depend on someone else's server staying online or free. My reading, to confirm when the decks are planned: the course gives the student a small FastAPI program (one file) that they run with `fastapi dev`, and the "Usando APIs" group calls it at `http://127.0.0.1:8000`. That means FastAPI is installed and run (as a ready program, not explained) before the "Construindo APIs" group teaches it. How the file reaches the student (for example a download on the end screen, like the exercises PDF) is not decided.
+- **Tuples only if needed** (the user): no group or deck for tuples. A tuple is shown only where an API lesson needs one, and explained there.
+
 ## Not in this level
 - Recursion: the advanced level (the user: it has no immediate use except in very specific scenarios).
 - `*args`, `lambda` and docstrings: out of this level's scope (the user; for `lambda`: "I don't see a use for it now"). Which later level takes them is not decided.
@@ -28,8 +32,7 @@ The second level of the Python subject. Shared rules (audience, projects, exerci
 
 ## Not decided yet
 - The groups and decks, in order (a draft flow was shown to the user on 2026-12-22 and is being revised).
-- Tuples: whether they stay (only if the API lessons use them).
-- The theme of the guided project.
-- How the student uses a web API without depending on someone else's server: the API to use (a public one, or the one built in this level) and what happens when it goes offline.
-- The library for calling APIs (for example `requests`, `httpx` or the standard library). It needs a comparison with the user before any lesson is written (see CLAUDE.md, how to discuss and decide). The course does not teach installing Python (course-design.md); whether it teaches `pip install` is open.
+- The theme of the guided project (it must use `sum`, `min` and `max`).
+- How the student gets the small API program of ours (see above), and what it serves (its theme could match the guided project).
+- The course does not teach installing Python (course-design.md); `pip install` is taught in the imports group (draft flow).
 - The mini-projects of the level.
