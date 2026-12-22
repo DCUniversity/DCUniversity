@@ -57,6 +57,11 @@ Cada pedaço entre vírgulas é um valor do `print`. **Confira se o seu código 
 
 Mostre o placar com um único print, com os valores separados por vírgula.
 
+## Verificações
+
+- usa `print()` exatamente 1 vez
+- print com vários valores
+
 # Duas saudações
 
 Escreva um programa com dois blocos de código. Cada bloco mostra uma saudação e começa com um comentário que explica o que ele faz. Os dois blocos devem estar separados por uma linha em branco no código.
@@ -87,3 +92,8 @@ A saída não mostra se o código está bem organizado, **então olhe o código*
 ## Começo
 
 Escreva os dois blocos, cada um com um comentário e um print, separados por uma linha em branco.
+
+## Verificações
+
+- tem 2 comentários
+- tem linha em branco
