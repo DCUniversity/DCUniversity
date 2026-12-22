@@ -4,7 +4,7 @@ import type { ExerciseCheck } from '../../types/exercise';
 // written in the document as one list item, with X in backticks. verificador.py runs each kind.
 
 // The statements and words X can be, besides a call written with its parentheses.
-const WORDS = ['if', 'elif', 'else', 'while', 'for', 'break', 'continue', 'return', 'del', 'not', 'in', 'while True', 'f-string', 'fatia'];
+const WORDS = ['if', 'elif', 'else', 'while', 'for', 'break', 'continue', 'return', 'del', 'not', 'in', 'and', 'or', 'while True', 'f-string', 'fatia'];
 const CALL = /^\.?[A-Za-z_][A-Za-z0-9_]*\(\)$/;
 
 export const CHECK_LIST =

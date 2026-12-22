@@ -10,6 +10,8 @@ describe('parseCheck', () => {
     expect(parseCheck('usa `f-string`')).toMatchObject({ kind: 'uses', target: 'f-string' });
     expect(parseCheck('usa `fatia`')).toMatchObject({ kind: 'uses', target: 'fatia' });
     expect(parseCheck('usa `while True`')).toMatchObject({ kind: 'uses', target: 'while True' });
+    expect(parseCheck('usa `and`')).toMatchObject({ kind: 'uses', target: 'and' });
+    expect(parseCheck('usa `or`')).toMatchObject({ kind: 'uses', target: 'or' });
   });
 
   it('reads "não usa X"', () => {

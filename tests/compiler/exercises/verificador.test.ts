@@ -161,6 +161,12 @@ describe('verificador.py code checks', () => {
     passes('usa `not`', 'print(not False)', 'True\n');
   });
 
+  it('usa and and or', () => {
+    passes('usa `or`', 'print(1 > 2 or 2 > 1)', 'True\n');
+    fails('usa `or`', 'print(1 > 2 and 2 > 1)', 'False\n');
+    passes('usa `and`', 'print(1 > 2 and 2 > 1)', 'False\n');
+  });
+
   it('usa a call and a method', () => {
     passes('usa `range()`', 'for i in range(1):\n    pass');
     fails('usa `range()`', 'for i in [0]:\n    pass');

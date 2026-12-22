@@ -88,7 +88,7 @@ def _seu_codigo(arquivo):
     return texto
 
 
-_PALAVRAS = {"if", "elif", "else", "while", "for", "break", "continue", "return", "del", "not"}
+_PALAVRAS = {"if", "elif", "else", "while", "for", "break", "continue", "return", "del", "not", "and", "or"}
 
 
 def _contar(arvore, fichas, alvo):
