@@ -28,6 +28,15 @@ A saída tem cinco linhas.
 
 O `range` termina antes do fim. Para chegar ao 5, o fim é 6.
 
+## Começo
+
+Mostre de 1 a 5 com for e range.
+
+## Verificações
+
+- usa `for`
+- usa `range()`
+
 # Até o número digitado
 
 Escreva um programa que leia um número inteiro positivo n e mostre os números de 1 até n, um por linha.
@@ -62,6 +71,37 @@ A saída tem n linhas.
 
 ```text
 1
+```
+
+## Começo
+
+Leia n com input(), sem mensagem dentro dos parênteses, e mostre de 1 até n.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 5
+
+**Saída:**
+
+```text
+1
+2
+3
+4
+5
+```
+
+### Teste 2
+
+**Entrada:** 2
+
+**Saída:**
+
+```text
+1
+2
 ```
 
 # Os pares de 0 a 20
@@ -99,6 +139,14 @@ A saída tem onze linhas.
 ```
 
 O fim do `range` é 21, para o 20 entrar.
+
+## Começo
+
+Mostre os pares de 0 a 20 com for e um range de três valores.
+
+## Verificações
+
+- usa `range()` com 3 valores
 
 # Contagem regressiva
 
@@ -138,6 +186,43 @@ Fogo!
 Fogo!
 ```
 
+## Começo
+
+Leia n com input(), sem mensagem dentro dos parênteses, e conte de n até 1 com um range de passo negativo.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 5
+
+**Saída:**
+
+```text
+5
+4
+3
+2
+1
+Fogo!
+```
+
+### Teste 2
+
+**Entrada:** 2
+
+**Saída:**
+
+```text
+2
+1
+Fogo!
+```
+
+## Verificações
+
+- usa `range()` com 3 valores
+
 # Posição de cada item
 
 Escreva um programa que tenha a lista `["pão", "leite", "café"]` e mostre cada item com sua posição, começando em 1. Use `range(len(...))`.
@@ -165,6 +250,15 @@ A saída tem uma linha para cada item, no formato `posição item`.
 ```
 
 A posição mostrada é `i + 1`, e o item é `lista[i]`.
+
+## Começo
+
+Passe pelos índices da lista com range(len(...)) e mostre a posição e o item.
+
+## Verificações
+
+- usa `range()`
+- usa `len()`
 
 # Mini-projeto: Duplas de trabalho
 

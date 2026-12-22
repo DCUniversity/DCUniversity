@@ -24,6 +24,14 @@ Olá, Bia
 Olá, Caio
 ```
 
+## Começo
+
+Passe pela lista de nomes com for e mostre a saudação de cada um.
+
+## Verificações
+
+- usa `for`
+
 # Soma dos itens
 
 Escreva um programa que tenha a lista `[12, 7, 30, 1]` e mostre a soma dos itens. Use `for` e um acumulador.
@@ -49,6 +57,15 @@ A saída é uma única linha, com a soma.
 ```
 
 Comece o acumulador em 0 **antes** do laço. Dentro do laço, ele não pode ser zerado.
+
+## Começo
+
+Some os itens da lista com for e um acumulador, e mostre a soma.
+
+## Verificações
+
+- usa `for`
+- não usa `sum()`
 
 # Contando os pares
 
@@ -102,6 +119,52 @@ A saída é uma única linha, com a contagem.
 
 Um número é par quando o resto da divisão por 2 é 0. Use `%`.
 
+## Começo
+
+Leia os cinco números com input(), sem mensagem dentro dos parênteses, guarde-os em uma lista e conte os pares com for.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+0
+-2
+-3
+10
+11
+```
+
+**Saída:**
+
+```text
+3
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+2
+4
+6
+8
+10
+```
+
+**Saída:**
+
+```text
+5
+```
+
+## Verificações
+
+- usa `for`
+
 # Só as notas altas
 
 Escreva um programa que tenha a lista `[7.5, 4, 9, 5.5, 6]`. Com `for`, monte uma lista nova só com as notas que são 6 ou mais, usando `append()`, e mostre a lista nova.
@@ -127,6 +190,15 @@ A saída é a lista nova, em uma linha.
 ```
 
 A lista nova começa vazia, antes do laço.
+
+## Começo
+
+Passe pelas notas com for e acrescente à lista nova, com append(), as que são 6 ou mais.
+
+## Verificações
+
+- usa `for`
+- usa `.append()`
 
 # Duas versões
 
@@ -158,6 +230,15 @@ c
 ```
 
 No `while`, a condição é `i < len(lista)`. Se usar `<=`, o programa dá `IndexError`.
+
+## Começo
+
+Mostre os itens primeiro com for, depois com while e um índice.
+
+## Verificações
+
+- usa `for`
+- usa `while`
 
 # Mini-projeto: Conceitos da turma
 

@@ -27,6 +27,15 @@ A saída tem seis linhas.
 2 3
 ```
 
+## Começo
+
+Use um for com range para as linhas e, dentro dele, outro for com range para as colunas.
+
+## Verificações
+
+- usa `for` exatamente 2 vezes
+- usa `range()`
+
 # Tabela de multiplicação
 
 Escreva um programa que mostre a tabela de multiplicação de 1 a 4. Cada linha da tabela tem os resultados de um número, separados por espaço, com um espaço também depois do último.
@@ -55,6 +64,14 @@ A saída tem quatro linhas, cada uma com quatro números.
 ```
 
 Monte cada linha como texto com `str()`, e zere o texto no começo de cada linha.
+
+## Começo
+
+Use um for para as linhas e outro, dentro dele, para os números de cada linha.
+
+## Verificações
+
+- usa `for`
 
 # Combinações de camisetas
 
@@ -85,6 +102,14 @@ preta M
 preta G
 Total: 6
 ```
+
+## Começo
+
+Passe pelas cores e, dentro, pelos tamanhos, mostrando cada combinação e contando quantas foram.
+
+## Verificações
+
+- usa `for`
 
 # Escada
 
@@ -123,6 +148,41 @@ A saída tem n linhas.
 ```
 
 O laço interno depende do externo: `range(1, linha + 1)`.
+
+## Começo
+
+Leia n com input(), sem mensagem dentro dos parênteses, e monte cada linha da escada com dois laços.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 5
+
+**Saída:**
+
+```text
+1 
+1 2 
+1 2 3 
+1 2 3 4 
+1 2 3 4 5 
+```
+
+### Teste 2
+
+**Entrada:** 2
+
+**Saída:**
+
+```text
+1 
+1 2 
+```
+
+## Verificações
+
+- usa `for`
 
 # Quantas vezes roda?
 

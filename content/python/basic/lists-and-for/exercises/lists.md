@@ -48,6 +48,30 @@ Zé
 Zé
 ```
 
+## Começo
+
+Leia os três nomes com input(), sem mensagem dentro dos parênteses, guarde-os em uma lista e mostre do último para o primeiro.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+Maria Clara
+João
+Ana
+```
+
+**Saída:**
+
+```text
+Ana
+João
+Maria Clara
+```
+
 # Trocando o primeiro e o último
 
 Escreva um programa que comece com a lista `[10, 20, 30, 40]`, troque o primeiro item com o último usando índices e mostre a lista. Use uma variável temporária para a troca, como na aula de variáveis.
@@ -73,6 +97,10 @@ A saída é a lista, em uma linha.
 ```
 
 Use `-1` para o último item, assim a troca continua certa se a lista mudar de tamanho.
+
+## Começo
+
+Troque o primeiro e o último item da lista usando uma variável temporária, e mostre a lista.
 
 # Montando uma lista
 
@@ -107,6 +135,50 @@ A saída tem duas linhas: a lista e o número de itens.
 
 Converta com `int()` antes de acrescentar, para a lista guardar números e não textos.
 
+## Começo
+
+Comece com uma lista vazia, leia os três números com input(), sem mensagem dentro dos parênteses, e acrescente cada um com append().
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+0
+0
+0
+```
+
+**Saída:**
+
+```text
+[0, 0, 0]
+3
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+100
+-100
+7
+```
+
+**Saída:**
+
+```text
+[100, -100, 7]
+3
+```
+
+## Verificações
+
+- usa `.append()`
+
 # O último da lista
 
 Escreva um programa que tenha a lista `["maçã", "pera", "uva"]` e mostre quantos itens ela tem e qual é o último, sem usar o índice `-1`. Use `len()` para calcular o índice.
@@ -133,6 +205,14 @@ Itens: 3
 ```
 
 O último índice é `len(lista) - 1`. Se usar `len(lista)`, o Python mostra um `IndexError`.
+
+## Começo
+
+Mostre o número de itens e o último item, calculando o índice com len().
+
+## Verificações
+
+- usa `len()`
 
 # Qual é o erro?
 
@@ -164,6 +244,17 @@ rosa
 ```
 
 Escreva também, em um comentário, qual é o nome do erro e por que ele acontece.
+
+## Começo
+
+```python
+cores = ["azul", "verde", "rosa"]
+print(cores[3])
+```
+
+## Verificações
+
+- tem comentário
 
 # Mini-projeto: Fila de atendimento
 
