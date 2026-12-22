@@ -22,6 +22,33 @@ The second level of the Python subject. Shared rules (audience, projects, exerci
 - **The API the student calls is a small project of ours, run on the student's own computer** (the user). So the lessons do not depend on someone else's server staying online or free. My reading, to confirm when the decks are planned: the course gives the student a small FastAPI program (one file) that they run with `fastapi dev`, and the "Usando APIs" group calls it at `http://127.0.0.1:8000`. That means FastAPI is installed and run (as a ready program, not explained) before the "Construindo APIs" group teaches it. How the file reaches the student (for example a download on the end screen, like the exercises PDF) is not decided.
 - **Tuples only if needed** (the user): no group or deck for tuples. A tuple is shown only where an API lesson needs one, and explained there.
 
+## Flow (Status: draft, approved by the user 2026-12-22)
+9 groups, 34 decks. The tools block comes first, then the APIs. Every tool group uses API-shaped data in its examples (a weather forecast, a list of products), so the student sees what each tool is for before the API arrives.
+
+**Tools block**
+
+| # | Group | Decks | Used later in |
+|---|---|---|---|
+| 1 | Módulos e imports | `import` and `from`; the standard library (`math`, `random`); `pip install` | Every API program starts by importing an installed library |
+| 2 | Argumentos e tipos | default values; keyword arguments; type hints | `requests.get(url, params=..., timeout=5)`, and the API's own functions |
+| 3 | Dados aninhados | lists of dictionaries; dictionaries of lists; `sum`, `min`, `max` over them | An API answer has this shape (the total of prices, the hottest day) |
+| 4 | JSON e arquivos | the `json` module; reading and writing files; saving and loading JSON | Saving an answer; the API built later keeps its data in a file |
+| 5 | Erros com try/except | `try`/`except`; specific errors and `finally`; `raise` | The network fails; the API built later answers with errors |
+
+**APIs**
+
+| # | Group | Decks |
+|---|---|---|
+| 6 | O que é uma API | client and server; URL, request and response; methods and status codes |
+| 7 | Usando APIs | first GET (start our ready API file with `fastapi dev`, call it with `requests`); query parameters; reading the JSON answer; errors and timeouts; headers and keys; POST |
+| 8 | Classes e objetos | `class` and `__init__`; methods; a list of objects |
+| 9 | Construindo APIs | first route; decorators (the light deck above); JSON in and out; parameters; validation; saving to a file; calling your own API |
+
+- The final project is a small API plus a program that calls it. The guided project has one part per group and uses `sum`, `min` and `max`.
+- My assumptions, not yet confirmed by the user:
+  - In "headers and keys", our local API asks for a key in a header, so no outside service is needed.
+  - The decorators deck comes right after the first route, once the student has seen `@app.get`.
+
 ## Not in this level
 - Recursion: the advanced level (the user: it has no immediate use except in very specific scenarios).
 - `*args`, `lambda` and docstrings: out of this level's scope (the user; for `lambda`: "I don't see a use for it now"). Which later level takes them is not decided.
@@ -31,8 +58,7 @@ The second level of the Python subject. Shared rules (audience, projects, exerci
 - 2026-12-21: a first round decided a general intermediate part (tuples, `*args`, `lambda`, recursion, docstrings, `sum`/`min`/`max`, classes, files), then a tools block, then the APIs. On 2026-12-22 the user redid it (the first round was rushed), which gave the decisions above.
 
 ## Not decided yet
-- The groups and decks, in order (a draft flow was shown to the user on 2026-12-22 and is being revised).
 - The theme of the guided project (it must use `sum`, `min` and `max`).
 - How the student gets the small API program of ours (see above), and what it serves (its theme could match the guided project).
-- The course does not teach installing Python (course-design.md); `pip install` is taught in the imports group (draft flow).
+- The course does not teach installing Python (course-design.md); `pip install` is taught in the imports group (group 1 of the flow).
 - The mini-projects of the level.
