@@ -24,6 +24,15 @@ lua 2
 mar 1
 ```
 
+## Começo
+
+Conte as palavras em um dicionário com get(chave, 0) + 1 e mostre cada palavra com sua contagem.
+
+## Verificações
+
+- usa `for`
+- usa `.get()`
+
 # Letras de uma palavra
 
 Escreva um programa que leia uma palavra e conte quantas vezes cada letra aparece nela. Mostre o dicionário de contagem.
@@ -60,6 +69,34 @@ Palavra: aa
 {'a': 2}
 ```
 
+## Começo
+
+Leia a palavra com input("Palavra: "), conte cada letra em um dicionário e mostre o dicionário.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** a
+
+**Saída:**
+
+```text
+Palavra: a
+{'a': 1}
+```
+
+### Teste 2
+
+**Entrada:** arara
+
+**Saída:**
+
+```text
+Palavra: arara
+{'a': 3, 'r': 2}
+```
+
 # Gastos por tipo
 
 Escreva um programa com duas listas que andam juntas: `tipos = ["comida", "transporte", "comida", "lazer", "transporte", "comida"]` e `valores = [30.0, 12.5, 18.0, 40.0, 12.5, 22.0]`. Some os valores por tipo, em um dicionário, e mostre uma linha por tipo com o total.
@@ -85,6 +122,14 @@ comida 70.0
 transporte 25.0
 lazer 40.0
 ```
+
+## Começo
+
+Passe pelas duas listas com for, some os valores por tipo em um dicionário e mostre cada tipo com seu total.
+
+## Verificações
+
+- usa `for`
 
 # Nome do mês
 
@@ -121,6 +166,50 @@ março
 Mês: 13
 mês inválido
 ```
+
+## Começo
+
+Monte a tabela dos meses, leia o número com input("Mês: ") e int(), e mostre o nome com get(), sem if.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 1
+
+**Saída:**
+
+```text
+Mês: 1
+janeiro
+```
+
+### Teste 2
+
+**Entrada:** 12
+
+**Saída:**
+
+```text
+Mês: 12
+dezembro
+```
+
+### Teste 3
+
+**Entrada:** 0
+
+**Saída:**
+
+```text
+Mês: 0
+mês inválido
+```
+
+## Verificações
+
+- usa `.get()`
+- não usa `if`
 
 # Mini-projeto: Apuração de votos
 

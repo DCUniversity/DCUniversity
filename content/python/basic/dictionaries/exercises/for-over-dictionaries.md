@@ -22,6 +22,15 @@ A saída tem uma linha, com o total.
 21
 ```
 
+## Começo
+
+Some as quantidades do dicionário com um for e mostre o total.
+
+## Verificações
+
+- usa `for`
+- não usa `sum()`
+
 # Aprovados e reprovados
 
 Escreva um programa com o dicionário `{"Ana": 8, "Bia": 5, "Caio": 7, "Dan": 4}`. Percorra os pares com `items()` e mostre, para cada pessoa, o nome e "aprovado" se a nota for 6 ou mais, ou "reprovado" nos outros casos.
@@ -48,6 +57,14 @@ Bia reprovado
 Caio aprovado
 Dan reprovado
 ```
+
+## Começo
+
+Percorra os pares com items() e mostre o nome e a situação de cada pessoa.
+
+## Verificações
+
+- usa `.items()`
 
 # Preço sem erro
 
@@ -85,6 +102,39 @@ Item: suco
 0
 ```
 
+## Começo
+
+Leia o item com input("Item: ") e mostre o preço com get(), sem if.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** pão
+
+**Saída:**
+
+```text
+Item: pão
+1.5
+```
+
+### Teste 2
+
+**Entrada:** Leite
+
+**Saída:**
+
+```text
+Item: Leite
+0
+```
+
+## Verificações
+
+- usa `.get()`
+- não usa `if`
+
 # Quem é mais velho
 
 Escreva um programa com o dicionário `{"Ana": 20, "Bia": 31, "Caio": 25}`, de idades. Ache a pessoa mais velha com o padrão do maior, guardando o nome e a idade, e mostre os dois na mesma linha.
@@ -108,6 +158,15 @@ A saída tem uma linha, com o nome e a idade.
 ```text
 Bia 31
 ```
+
+## Começo
+
+Percorra o dicionário com for, guardando o nome e a idade da pessoa mais velha, e mostre os dois.
+
+## Verificações
+
+- usa `for`
+- não usa `max()`
 
 # Mini-projeto: Estoque da loja
 

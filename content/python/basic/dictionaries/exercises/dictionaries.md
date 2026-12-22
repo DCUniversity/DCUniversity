@@ -34,6 +34,34 @@ Nome: Zé
 Aluno não encontrado.
 ```
 
+## Começo
+
+Leia o nome com input("Nome: ") e mostre a nota, sem dar KeyError quando o nome não existe.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** Caio
+
+**Saída:**
+
+```text
+Nome: Caio
+7
+```
+
+### Teste 2
+
+**Entrada:** ana
+
+**Saída:**
+
+```text
+Nome: ana
+Aluno não encontrado.
+```
+
 # Trocar e acrescentar
 
 Escreva um programa que comece com o dicionário `{"maçã": 3, "pera": 5}`. Troque a quantidade de `pera` para 7, acrescente `uva` com 4, mostre o dicionário e mostre quantos pares ele tem. Use a mesma forma, `d[chave] = valor`, para os dois casos.
@@ -58,6 +86,10 @@ A saída tem duas linhas: o dicionário e o número de pares.
 {'maçã': 3, 'pera': 7, 'uva': 4}
 3
 ```
+
+## Começo
+
+Troque a pera e acrescente a uva com d[chave] = valor, e mostre o dicionário e o número de pares.
 
 # Apagando uma chave
 
@@ -95,6 +127,38 @@ Chave: z
 Chave não existe.
 ```
 
+## Começo
+
+Leia a chave com input("Chave: ") e, se ela existir, apague o par com del e mostre o dicionário.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** a
+
+**Saída:**
+
+```text
+Chave: a
+{'b': 2, 'c': 3}
+```
+
+### Teste 2
+
+**Entrada:** B
+
+**Saída:**
+
+```text
+Chave: B
+Chave não existe.
+```
+
+## Verificações
+
+- usa `del`
+
 # Ficha de uma pessoa
 
 Escreva um programa com um dicionário que descreva uma pessoa: `nome` é "Ana", `idade` é 20 e `cidade` é "Recife". Mostre a frase com o nome e a cidade, depois some 10 à idade, **no próprio dicionário**, e mostre a idade nova e o dicionário inteiro.
@@ -120,6 +184,10 @@ Ana mora em Recife
 Daqui a 10 anos terá 30 anos
 {'nome': 'Ana', 'idade': 30, 'cidade': 'Recife'}
 ```
+
+## Começo
+
+Crie o dicionário da pessoa, mostre a frase, some 10 à idade dentro do dicionário e mostre a idade nova e o dicionário.
 
 # Mini-projeto: Agenda de contatos
 
