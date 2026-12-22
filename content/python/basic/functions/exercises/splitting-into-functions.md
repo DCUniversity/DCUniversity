@@ -42,6 +42,37 @@ A saída é uma linha, no formato `212.0`.
 -40.0
 ```
 
+## Começo
+
+Defina celsius_para_fahrenheit(c) com return e uma main() que lê a temperatura com input(), sem mensagem dentro dos parênteses, e mostra o resultado. Chame a main() no fim.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 0
+
+**Saída:**
+
+```text
+32.0
+```
+
+### Teste 2
+
+**Entrada:** 36.6
+
+**Saída:**
+
+```text
+97.9
+```
+
+## Verificações
+
+- define a função `celsius_para_fahrenheit(c)`
+- define a função `main()`
+
 # Contar vogais
 
 Escreva um programa com a função `contar_vogais(texto)`, que devolve quantas vogais (a, e, i, o, u, sem diferenciar maiúsculas) o texto tem, e a função `main()`, que lê um texto e mostra a contagem.
@@ -76,6 +107,37 @@ Vogais: 6
 Vogais: 0
 ```
 
+## Começo
+
+Defina contar_vogais(texto) com return e uma main() que lê o texto com input(), sem mensagem dentro dos parênteses, e mostra a contagem. Chame a main() no fim.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** AEIOU aeiou
+
+**Saída:**
+
+```text
+Vogais: 10
+```
+
+### Teste 2
+
+**Entrada:** xyz
+
+**Saída:**
+
+```text
+Vogais: 0
+```
+
+## Verificações
+
+- define a função `contar_vogais(texto)`
+- define a função `main()`
+
 # Palíndromo em funções
 
 Escreva um programa com a função `inverter(texto)`, que devolve o texto ao contrário, e a função `eh_palindromo(texto)`, que **chama** `inverter` e devolve `True` se o texto, em minúsculas, é igual ao seu inverso. A `main` lê uma palavra e mostra "Sim" ou "Não".
@@ -109,6 +171,37 @@ Sim
 ```text
 Não
 ```
+
+## Começo
+
+Defina inverter(texto) e eh_palindromo(texto), que chama inverter, e uma main() que lê a palavra com input(), sem mensagem dentro dos parênteses. Chame a main() no fim.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** ab
+
+**Saída:**
+
+```text
+Não
+```
+
+### Teste 2
+
+**Entrada:** Ovo
+
+**Saída:**
+
+```text
+Sim
+```
+
+## Verificações
+
+- define a função `inverter(texto)`
+- define a função `eh_palindromo(texto)`
 
 # Maior e menor
 
@@ -160,6 +253,73 @@ Maior: -1
 Menor: -8
 ```
 
+## Começo
+
+Defina maior(lista) e menor(lista) com o padrão do maior e do menor, e uma main() que lê os quatro números com input(), sem mensagem dentro dos parênteses. Chame a main() no fim.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+0
+0
+0
+0
+```
+
+**Saída:**
+
+```text
+Maior: 0
+Menor: 0
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+1
+2
+3
+4
+```
+
+**Saída:**
+
+```text
+Maior: 4
+Menor: 1
+```
+
+### Teste 3
+
+**Entrada:**
+
+```text
+4
+3
+2
+1
+```
+
+**Saída:**
+
+```text
+Maior: 4
+Menor: 1
+```
+
+## Verificações
+
+- define a função `maior(lista)`
+- define a função `menor(lista)`
+- não usa `max()`
+- não usa `min()`
+
 # Dividir um programa
 
 O programa abaixo está em um bloco só e repete a mesma verificação duas vezes. Reescreva-o com uma função `ler_positivo(mensagem)`, que repete a pergunta até a pessoa digitar um número maior que zero e devolve esse número, e com uma `main`.
@@ -208,6 +368,69 @@ Valor inválido.
 Altura: 3
 6.0
 ```
+
+## Começo
+
+```python
+a = float(input("Base: "))
+while a <= 0:
+    print("Valor inválido.")
+    a = float(input("Base: "))
+b = float(input("Altura: "))
+while b <= 0:
+    print("Valor inválido.")
+    b = float(input("Altura: "))
+print(a * b / 2)
+```
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+1
+1
+```
+
+**Saída:**
+
+```text
+Base: 1
+Altura: 1
+0.5
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+0
+-2
+10
+0.5
+```
+
+**Saída:**
+
+```text
+Base: 0
+Valor inválido.
+Base: -2
+Valor inválido.
+Base: 10
+Altura: 0.5
+2.5
+```
+
+## Verificações
+
+- define a função `ler_positivo(mensagem)`
+- define a função `main()`
+- usa `ler_positivo()` exatamente 2 vezes
+- usa `while` exatamente 1 vez
 
 # Mini-projeto: Verificador de senha em funções
 

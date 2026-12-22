@@ -23,6 +23,15 @@ Bem-vindo ao curso!
 Vamos aprender Python.
 ```
 
+## Começo
+
+Defina a função boas_vindas() com os dois print e chame-a uma vez.
+
+## Verificações
+
+- define a função `boas_vindas()`
+- usa `boas_vindas()` exatamente 1 vez
+
 # Chamando três vezes
 
 Escreva um programa com uma função `linha()` que mostra uma linha de 10 sinais `-`. O programa mostra a linha, o texto "Menu", a linha, o texto "Fim" e a linha, nesta ordem, usando a função nas três linhas.
@@ -51,6 +60,15 @@ Fim
 ----------
 ```
 
+## Começo
+
+Defina a função linha() e use-a nas três linhas de sinais.
+
+## Verificações
+
+- define a função `linha()`
+- usa `linha()` exatamente 3 vezes
+
 # Antes de chamar
 
 Escreva um programa com uma função `parabens()`, que mostra "Parabéns!", e outra função `festa()`, que chama `parabens()` duas vezes e mostra "Bom dia!" depois. O programa chama só `festa()`.
@@ -78,6 +96,16 @@ Bom dia!
 ```
 
 As duas funções precisam estar definidas **antes** da chamada a `festa()`.
+
+## Começo
+
+Defina parabens() e festa(), e chame só festa().
+
+## Verificações
+
+- define a função `parabens()`
+- define a função `festa()`
+- usa `festa()` exatamente 1 vez
 
 # Qual é a ordem?
 
@@ -148,6 +176,15 @@ A saída do programa corrigido.
 
 ```text
 Olá!
+```
+
+## Começo
+
+```python
+def saudacao():
+    print("Olá!")
+
+saudacao
 ```
 
 # Mini-projeto: Recibo da lanchonete

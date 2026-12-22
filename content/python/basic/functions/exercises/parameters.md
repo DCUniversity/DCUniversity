@@ -28,6 +28,32 @@ Olá, Ana
 Olá, Bia
 ```
 
+## Começo
+
+Defina saudar(nome) e chame-a para dois nomes lidos com input(), sem mensagem dentro dos parênteses.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+Maria Clara
+Zé
+```
+
+**Saída:**
+
+```text
+Olá, Maria Clara
+Olá, Zé
+```
+
+## Verificações
+
+- define a função `saudar(nome)`
+
 # Retângulo
 
 Escreva um programa que defina a função `retangulo(base, altura)`, que mostra a área e o perímetro do retângulo, nas linhas "Área: " e "Perímetro: ", e a chame para a base e a altura lidas do teclado (números inteiros).
@@ -73,6 +99,48 @@ Perímetro: 14
 Área: 25
 Perímetro: 20
 ```
+
+## Começo
+
+Defina retangulo(base, altura) e chame-a com a base e a altura lidas com input(), sem mensagem dentro dos parênteses.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+1
+1
+```
+
+**Saída:**
+
+```text
+Área: 1
+Perímetro: 4
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+10
+2
+```
+
+**Saída:**
+
+```text
+Área: 20
+Perímetro: 24
+```
+
+## Verificações
+
+- define a função `retangulo(base, altura)`
 
 # Moldura
 
@@ -122,6 +190,50 @@ Oi
 ##
 ```
 
+## Começo
+
+Defina moldura(texto, simbolo) e chame-a com o texto e o símbolo lidos com input(), sem mensagem dentro dos parênteses.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+a
+-
+```
+
+**Saída:**
+
+```text
+-
+a
+-
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+Bom dia
+=
+```
+
+**Saída:**
+
+```text
+=======
+Bom dia
+=======
+```
+
+## Verificações
+
+- define a função `moldura(texto, simbolo)`
+
 # Tabuada por função
 
 Escreva um programa que defina a função `tabuada(numero)`, que mostra a tabuada do número de 1 a 5, no formato `3 x 1 = 3`. O programa lê um número inteiro e chama a função.
@@ -149,6 +261,44 @@ A saída tem cinco linhas.
 3 x 4 = 12
 3 x 5 = 15
 ```
+
+## Começo
+
+Defina tabuada(numero) e chame-a com o número lido com input(), sem mensagem dentro dos parênteses.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 0
+
+**Saída:**
+
+```text
+0 x 1 = 0
+0 x 2 = 0
+0 x 3 = 0
+0 x 4 = 0
+0 x 5 = 0
+```
+
+### Teste 2
+
+**Entrada:** -2
+
+**Saída:**
+
+```text
+-2 x 1 = -2
+-2 x 2 = -4
+-2 x 3 = -6
+-2 x 4 = -8
+-2 x 5 = -10
+```
+
+## Verificações
+
+- define a função `tabuada(numero)`
 
 # Qual é o erro?
 
@@ -180,6 +330,19 @@ A saída do programa corrigido.
 ```text
 Ana tem 20 anos
 ```
+
+## Começo
+
+```python
+def apresentar(nome, idade):
+    print(f"{nome} tem {idade} anos")
+
+apresentar(20, "Ana")
+```
+
+## Verificações
+
+- tem comentário
 
 # Mini-projeto: Recibo com parâmetros
 

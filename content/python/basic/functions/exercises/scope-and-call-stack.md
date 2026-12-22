@@ -77,6 +77,37 @@ Volume: 27
 Volume: 1
 ```
 
+## Começo
+
+Defina area_face(lado) e volume(lado), que chama area_face, leia o lado com input(), sem mensagem dentro dos parênteses, e mostre o volume.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 0
+
+**Saída:**
+
+```text
+Volume: 0
+```
+
+### Teste 2
+
+**Entrada:** 10
+
+**Saída:**
+
+```text
+Volume: 1000
+```
+
+## Verificações
+
+- define a função `area_face(lado)`
+- define a função `volume(lado)`
+
 # Preço com imposto
 
 Escreva um programa com a função `imposto(preco)`, que devolve 10% do preço, e a função `preco_final(preco)`, que **chama** `imposto` e devolve o preço mais o imposto. O programa lê o preço e mostra o preço final com duas casas decimais.
@@ -110,6 +141,37 @@ Preço final: R$ 110.00
 ```text
 Preço final: R$ 10.45
 ```
+
+## Começo
+
+Defina imposto(preco) e preco_final(preco), que chama imposto, leia o preço com input(), sem mensagem dentro dos parênteses, e mostre o preço final.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 0
+
+**Saída:**
+
+```text
+Preço final: R$ 0.00
+```
+
+### Teste 2
+
+**Entrada:** 19.99
+
+**Saída:**
+
+```text
+Preço final: R$ 21.99
+```
+
+## Verificações
+
+- define a função `imposto(preco)`
+- define a função `preco_final(preco)`
 
 # Desenhe a pilha
 
@@ -189,6 +251,68 @@ A saída é uma linha, com a soma.
 ```text
 12
 ```
+
+## Começo
+
+```python
+total = 0
+
+def somar(n):
+    total = total + n
+
+somar(5)
+```
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+0
+0
+```
+
+**Saída:**
+
+```text
+0
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+-5
+5
+```
+
+**Saída:**
+
+```text
+0
+```
+
+### Teste 3
+
+**Entrada:**
+
+```text
+100
+-1
+```
+
+**Saída:**
+
+```text
+99
+```
+
+## Verificações
+
+- usa `return`
 
 # Mini-projeto: Salário líquido
 

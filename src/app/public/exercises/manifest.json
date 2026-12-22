@@ -22,9 +22,9 @@
   "exercises/python/basic/text/text-as-sequence.zip": "c06abf3b898213bd4bb1db2e2f0df0c710552327f942c8698edbfea3d0204813",
   "exercises/python/basic/text/f-strings.zip": "5b2c10071dfe8aacac02e022a5289555d2fadbf24aa179f5620753d78a87bfde",
   "exercises/python/basic/text/text-patterns.zip": "43d9dea32fe207b949ef4214edebe143ed1a898add2ca7aa28cdb88befdda6bd",
-  "exercises/python/basic/functions/defining-and-calling.zip": "4e0bddb3c9c1dede4a7b4a337b1fd95c66695a797c018487f0ec9b890a5285c7",
-  "exercises/python/basic/functions/parameters.zip": "fecc2ee8701b1f2e6757b48610ef2ef46acf4607ccc6b6384bec6619c69ac231",
-  "exercises/python/basic/functions/return.zip": "5eae68f1cf35209b3f58f13af08b9439e586500b0ee8dffd63a7d96f9c85d34e",
-  "exercises/python/basic/functions/scope-and-call-stack.zip": "30b4b2ce8ebf9071afcd0f9479ece083c62df9defc970afc39e861bab0b7dcd7",
-  "exercises/python/basic/functions/splitting-into-functions.zip": "a9a8d0d2c02a6dc02bcb046b75b64a07327544d892f0d71840dc709005200e6d"
+  "exercises/python/basic/functions/defining-and-calling.zip": "41253b3c4337c8a7431c449f3cbe7d51669376c68bbe07cc6b8f961616d8c473",
+  "exercises/python/basic/functions/parameters.zip": "da8166cfc9b4e10d34f29238d946eb44926395baf409aeb32a9f87b83fc50e3d",
+  "exercises/python/basic/functions/return.zip": "71fbc2ef16baa15006ef6a0d957b599a885e2d4424ed8f9ac73a5323ad3c755e",
+  "exercises/python/basic/functions/scope-and-call-stack.zip": "decd9556f556e93bf93c3e6e5002d75da728501628935a7a7a4e60330707ad21",
+  "exercises/python/basic/functions/splitting-into-functions.zip": "22f46b82bcd78aedd7d13f38f7760da1f9385d763af670e4e32d858e179400f0"
 }

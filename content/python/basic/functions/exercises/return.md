@@ -36,6 +36,39 @@ A saída tem duas linhas.
 
 O quadrado do quadrado é `quadrado(quadrado(n))`.
 
+## Começo
+
+Defina quadrado(n) com return, leia o número com input(), sem mensagem dentro dos parênteses, e mostre o quadrado e o quadrado do quadrado.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 0
+
+**Saída:**
+
+```text
+0
+0
+```
+
+### Teste 2
+
+**Entrada:** 10
+
+**Saída:**
+
+```text
+100
+10000
+```
+
+## Verificações
+
+- define a função `quadrado(n)`
+- usa `return`
+
 # É maior de idade?
 
 Escreva um programa que defina a função `maior_de_idade(idade)`, que devolve `True` se a idade é 18 ou mais e `False` caso contrário. O programa lê uma idade e mostra "Pode entrar" ou "Não pode entrar", usando a função em um `if`.
@@ -69,6 +102,38 @@ Pode entrar
 ```text
 Não pode entrar
 ```
+
+## Começo
+
+Defina maior_de_idade(idade) com return, leia a idade com input(), sem mensagem dentro dos parênteses, e use a função em um if.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 0
+
+**Saída:**
+
+```text
+Não pode entrar
+```
+
+### Teste 2
+
+**Entrada:** 99
+
+**Saída:**
+
+```text
+Pode entrar
+```
+
+## Verificações
+
+- define a função `maior_de_idade(idade)`
+- usa `return`
+- usa `if`
 
 # Maior de três
 
@@ -115,6 +180,65 @@ A saída é o maior dos três.
 ```text
 5
 ```
+
+## Começo
+
+Defina maior(a, b) com return, leia os três números com input(), sem mensagem dentro dos parênteses, e use a função duas vezes.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+-1
+-5
+-3
+```
+
+**Saída:**
+
+```text
+-1
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+1
+2
+3
+```
+
+**Saída:**
+
+```text
+3
+```
+
+### Teste 3
+
+**Entrada:**
+
+```text
+3
+2
+1
+```
+
+**Saída:**
+
+```text
+3
+```
+
+## Verificações
+
+- define a função `maior(a, b)`
+- usa `maior()` exatamente 2 vezes
 
 # Média por função
 
@@ -164,6 +288,51 @@ Média: 4.7
 Situação: Reprovado
 ```
 
+## Começo
+
+Defina media(a, b, c) e situacao(nota) com return, leia as notas com input(), sem mensagem dentro dos parênteses, e mostre a média e a situação.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+0
+0
+0
+```
+
+**Saída:**
+
+```text
+Média: 0.0
+Situação: Reprovado
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+6
+6
+6
+```
+
+**Saída:**
+
+```text
+Média: 6.0
+Situação: Aprovado
+```
+
+## Verificações
+
+- define a função `media(a, b, c)`
+- define a função `situacao(nota)`
+
 # Qual é o erro?
 
 A função abaixo deveria devolver o dobro, mas o programa dá `TypeError`. Explique o motivo e corrija.
@@ -195,6 +364,21 @@ A saída do programa corrigido.
 ```text
 9
 ```
+
+## Começo
+
+```python
+def dobro(n):
+    print(n * 2)
+
+x = dobro(4)
+print(x + 1)
+```
+
+## Verificações
+
+- usa `return`
+- tem comentário
 
 # Mini-projeto: Recibo com total
 
