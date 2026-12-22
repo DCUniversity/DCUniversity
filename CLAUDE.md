@@ -12,7 +12,7 @@ The website is an engine that reads a Markdown-based slide format and renders an
 
 - The homepage shows one subject at a time: its levels and groups, and the decks of the chosen group.
 - Click-to-advance navigation. Syntax highlighting always. Code is shown, not run.
-- Students jump freely between decks. Progress (last slide, slides seen and whether each deck is done) is saved locally.
+- Students jump freely between groups. Inside a group, a deck opens only after the one before it is done; a debug mode in the settings turns this lock off. Progress (last slide, slides seen and whether each deck is done) is saved locally.
 - Animations are a closed, reusable catalog the format can call. They are less flexible by design. Adding one means updating its spec and the engine.
 - Parser errors must say exactly where and why, since you are the main author of the content.
 - No lesson metadata (level, prerequisites, time) for now.
