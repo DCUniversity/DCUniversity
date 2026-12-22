@@ -25,6 +25,12 @@
 - Accepted cost: two more dependencies and a larger first download, which the
   browser then caches.
 
+## Zip files: fflate (Status: draft, 2026-12-22)
+- The exercise download is a zip (content/exercises-pdf.md). The build makes it
+  with fflate's `zipSync` (fflate 0.8.4, MIT, no dependencies; dev dependency,
+  build only). Chosen by the user over our own zip writer on Node's zlib and over
+  jszip (4 dependencies, asynchronous API only).
+
 ## Markdown parser: remark (slides only)
 - Chosen: gives a syntax tree with line and column on every node, which our
   precise parser errors need. Phase 2's stack is not decided: it is not tied to
