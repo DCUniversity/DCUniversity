@@ -54,8 +54,8 @@ describe('manifestFor', () => {
   it('has one hash for each PDF path of the content', () => {
     const manifest = manifestFor(fixture, 'Rodapé');
     expect(Object.keys(manifest)).toEqual([
-      'exercises/python/basic/first/one.pdf',
-      'exercises/python/basic/first/two.pdf',
+      'exercises/python/basic/first/one.zip',
+      'exercises/python/basic/first/two.zip',
     ]);
     for (const hash of Object.values(manifest)) expect(hash).toMatch(/^[0-9a-f]{64}$/);
   });
@@ -76,10 +76,10 @@ describe('staleExercisePdfs', () => {
 
   it('names a deck whose PDF file is missing', () => {
     const folder = publicFolderFor(fixture, 'Rodapé');
-    rmSync(join(folder, 'exercises/python/basic/first/two.pdf'));
+    rmSync(join(folder, 'exercises/python/basic/first/two.zip'));
     const problems = staleExercisePdfs(fixture, folder, 'Rodapé');
     expect(problems).toHaveLength(1);
-    expect(problems[0]).toMatch(/exercises\/python\/basic\/first\/two\.pdf/);
+    expect(problems[0]).toMatch(/exercises\/python\/basic\/first\/two\.zip/);
     expect(problems[0]).toMatch(/missing/);
   });
 

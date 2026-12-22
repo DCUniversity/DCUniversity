@@ -168,4 +168,83 @@ describe('readExercises', () => {
       expect(error.reason).toMatch(/thematicBreak/);
     });
   });
+
+  describe('the sections for the exercise file (Começo and Testes)', () => {
+    const exercise = [
+      '# Um',
+      '',
+      'Enunciado.',
+      '',
+      '## Começo',
+      '',
+      'Leia dois nomes.',
+      '',
+      '## Testes',
+      '',
+      '### Teste 1',
+      '',
+      '**Entrada:** 0',
+      '',
+      '**Saída:**',
+      '',
+      '```text',
+      'zero',
+      '```',
+      '',
+    ].join('\n');
+
+    it('keeps them out of the blocks the PDF shows', () => {
+      const doc = readExercises(exercise, FILE);
+      expect(doc.problems[0].blocks).toEqual([{ kind: 'paragraph', runs: [{ text: 'Enunciado.' }] }]);
+    });
+
+    it('reads Começo as a comment when it is a paragraph', () => {
+      expect(readExercises(exercise, FILE).problems[0].start).toEqual({ kind: 'comment', text: 'Leia dois nomes.' });
+    });
+
+    it('reads Começo as code when it is a python block', () => {
+      const doc = readExercises('# Um\n\n## Começo\n\n```python\nprint("oi"\n```\n', FILE);
+      expect(doc.problems[0].start).toEqual({ kind: 'code', text: 'print("oi"' });
+    });
+
+    it('keeps the blocks of Testes apart, in order', () => {
+      const doc = readExercises(exercise, FILE);
+      expect(doc.problems[0].testBlocks).toEqual([
+        { kind: 'heading', level: 3, text: 'Teste 1' },
+        { kind: 'paragraph', runs: [{ text: 'Entrada:', bold: true }, { text: ' 0' }] },
+        { kind: 'paragraph', runs: [{ text: 'Saída:', bold: true }] },
+        { kind: 'code', language: 'text', text: 'zero' },
+      ]);
+    });
+
+    it('has no start and no test blocks when the sections are missing', () => {
+      const problem = readExercises('# Um\n\nTexto.\n', FILE).problems[0];
+      expect(problem.start).toBeUndefined();
+      expect(problem.testBlocks).toEqual([]);
+    });
+
+    it('goes back to the shown blocks at the next section', () => {
+      const doc = readExercises('# Um\n\n## Começo\n\nLeia.\n\n## Saída\n\nUma linha.\n', FILE);
+      expect(doc.problems[0].blocks).toEqual([
+        { kind: 'heading', level: 2, text: 'Saída' },
+        { kind: 'paragraph', runs: [{ text: 'Uma linha.' }] },
+      ]);
+    });
+
+    it('refuses a Começo with more than one block, naming the line', () => {
+      const error = failure('# Um\n\n## Começo\n\nLeia.\n\nE mostre.\n');
+      expect(error.line).toBe(7);
+      expect(error.reason).toMatch(/Começo/);
+    });
+
+    it('refuses a Começo that is not a paragraph or a python block', () => {
+      const error = failure('# Um\n\n## Começo\n\n- leia\n');
+      expect(error.reason).toMatch(/Começo/);
+    });
+
+    it('refuses an empty Começo', () => {
+      const error = failure('# Um\n\n## Começo\n\n## Saída\n\nX.\n');
+      expect(error.reason).toMatch(/Começo/);
+    });
+  });
 });

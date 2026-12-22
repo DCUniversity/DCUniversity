@@ -165,14 +165,14 @@ describe('App', () => {
     expect(window.location.hash).toBe(types);
   });
 
-  it('links the end screen to the exercises PDF of the open deck', () => {
+  it('links the end screen to the exercises zip of the open deck', () => {
     window.location.hash = `${types}/2`;
     const { container } = render(<App content={content} footer="Rodapé" />);
     fireEvent.click(frame(container)); // the end screen
 
     const link = screen.getByRole('link', { name: 'Baixar exercícios' });
-    expect(link.getAttribute('href')).toBe('./exercises/python/basic/variables/types.pdf');
-    expect(link.getAttribute('download')).toBe('tipos-exercicios.pdf');
+    expect(link.getAttribute('href')).toBe('./exercises/python/basic/variables/types.zip');
+    expect(link.getAttribute('download')).toBe('tipos-exercicios.zip');
   });
 
   it('changes deck when the address changes (a pasted link, or the next deck button)', () => {

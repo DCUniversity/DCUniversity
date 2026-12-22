@@ -41,16 +41,16 @@ function run(outDir: string, url: string) {
 }
 
 describe('devPdfMiddleware', () => {
-  it('serves a PDF that npm run pdf made, as application/pdf', () => {
-    const out = outDirWith('exercises/python/basic/g/d.pdf');
-    const sent = run(out, '/exercises/python/basic/g/d.pdf');
+  it('serves a zip that npm run pdf made, as application/zip', () => {
+    const out = outDirWith('exercises/python/basic/g/d.zip');
+    const sent = run(out, '/exercises/python/basic/g/d.zip');
     expect(sent.status).toBe(200);
-    expect(sent.headers['content-type']).toBe('application/pdf');
+    expect(sent.headers['content-type']).toBe('application/zip');
     expect(sent.body?.toString()).toBe('%PDF-1.4 teste');
   });
 
-  it('answers 404, not the page, when the PDF has not been made', () => {
-    const sent = run(outDirWith(), '/exercises/python/basic/g/d.pdf');
+  it('answers 404, not the page, when the zip has not been made', () => {
+    const sent = run(outDirWith(), '/exercises/python/basic/g/d.zip');
     expect(sent.status).toBe(404);
     expect(sent.headers['content-type']).toMatch(/text\/plain/);
     expect(String(sent.body)).toMatch(/npm run pdf/);
@@ -58,8 +58,8 @@ describe('devPdfMiddleware', () => {
   });
 
   it('ignores the query of the address', () => {
-    const out = outDirWith('exercises/python/basic/g/d.pdf');
-    expect(run(out, '/exercises/python/basic/g/d.pdf?x=1').status).toBe(200);
+    const out = outDirWith('exercises/python/basic/g/d.zip');
+    expect(run(out, '/exercises/python/basic/g/d.zip?x=1').status).toBe(200);
   });
 
   it('leaves every other address to the next handler', () => {
@@ -69,15 +69,21 @@ describe('devPdfMiddleware', () => {
   });
 
   it('never serves a file outside the exercises folder', () => {
-    const out = outDirWith('exercises/python/basic/g/d.pdf');
+    const out = outDirWith('exercises/python/basic/g/d.zip');
     writeFileSync(join(out, 'secret.txt'), 'x');
     const sent = run(out, '/exercises/../secret.txt');
     expect(sent.status).toBe(404);
     expect(run(out, '/exercises/%2e%2e/secret.txt').status).toBe(404);
   });
 
-  it('answers 404 for an address that is not a .pdf file', () => {
-    const out = outDirWith('exercises/python/basic/g/d.pdf');
+  it('answers 404 for an address that is not a .zip file', () => {
+    const out = outDirWith('exercises/python/basic/g/d.zip');
+    writeFileSync(join(out, 'exercises/python/basic/g/d.pdf'), '%PDF-');
+    expect(run(out, '/exercises/python/basic/g/d.pdf').status).toBe(404);
+  });
+
+  it('answers 404 for a folder address', () => {
+    const out = outDirWith('exercises/python/basic/g/d.zip');
     expect(run(out, '/exercises/python/basic/g/').status).toBe(404);
   });
 });

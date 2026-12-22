@@ -3,6 +3,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } 
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { unzipSync } from 'fflate';
 import { afterEach, describe, expect, it } from 'vitest';
 import { ContentError } from '../../../src/compiler/errors/ContentError';
 import { DeckError } from '../../../src/compiler/errors/DeckError';
@@ -25,23 +26,60 @@ function copyOfFixture(): string {
   return folder;
 }
 
+// The files of a zip, by path (the entry of the folder itself, ending with /, is left out).
+const unzip = (file: string) =>
+  Object.fromEntries(Object.entries(unzipSync(new Uint8Array(readFileSync(file)))).filter(([name]) => !name.endsWith('/')));
+const pages = (pdf: Uint8Array) => (Buffer.from(pdf).toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
+
 afterEach(() => {
   for (const folder of made.splice(0)) rmSync(folder, { recursive: true, force: true });
 });
 
 describe('buildExercisePdfs', () => {
-  it('makes one PDF for each deck, at the mirrored path under exercises/', async () => {
+  it('makes one zip for each deck, at the mirrored path under exercises/', async () => {
     const out = tempFolder();
     const files = await buildExercisePdfs({ contentRoot: fixture, outDir: out, footer: 'Rodapé' });
-    const one = join(out, 'exercises/python/basic/first/one.pdf');
-    const two = join(out, 'exercises/python/basic/first/two.pdf');
+    const one = join(out, 'exercises/python/basic/first/one.zip');
+    const two = join(out, 'exercises/python/basic/first/two.zip');
     expect(files.sort()).toEqual([one, two].sort());
-    for (const file of [one, two]) {
-      expect(readFileSync(file).subarray(0, 5).toString('latin1')).toBe('%PDF-');
-    }
+    expect(existsSync(join(out, 'exercises/python/basic/first/one.pdf'))).toBe(false);
   }, 120_000);
 
-  it('writes the manifest of the documents the PDFs were made from', async () => {
+  it('puts the PDF, verificador.py and the exercise files in one folder named after the deck', async () => {
+    const out = tempFolder();
+    await buildExercisePdfs({ contentRoot: fixture, outDir: out, footer: 'Rodapé' });
+    const entries = unzip(join(out, 'exercises/python/basic/first/one.zip'));
+    expect(Object.keys(entries).sort()).toEqual([
+      'um_exercicios/01_primeiro_problema.py',
+      'um_exercicios/um-exercicios.pdf',
+      'um_exercicios/verificador.py',
+    ]);
+    expect(Buffer.from(entries['um_exercicios/um-exercicios.pdf'].subarray(0, 5)).toString('latin1')).toBe('%PDF-');
+    const exercise = Buffer.from(entries['um_exercicios/01_primeiro_problema.py']).toString('utf8');
+    expect(exercise).toContain('# Primeiro problema');
+    expect(exercise).toContain('testar(__file__)');
+    expect(exercise).toContain('# Mostre a palavra Oi.');
+    const verificador = Buffer.from(entries['um_exercicios/verificador.py']).toString('utf8');
+    expect(verificador).toContain('01_primeiro_problema.py');
+    expect(verificador).toContain('Teste 1');
+  }, 120_000);
+
+  it('has only the PDF when no exercise of the deck has a Começo', async () => {
+    const out = tempFolder();
+    await buildExercisePdfs({ contentRoot: fixture, outDir: out, footer: 'Rodapé' });
+    expect(Object.keys(unzip(join(out, 'exercises/python/basic/first/two.zip')))).toEqual(['dois_exercicios/dois-exercicios.pdf']);
+  }, 120_000);
+
+  it('makes the same zip twice from the same content', async () => {
+    const first = tempFolder();
+    const second = tempFolder();
+    await buildExercisePdfs({ contentRoot: fixture, outDir: first, footer: 'Rodapé' });
+    await buildExercisePdfs({ contentRoot: fixture, outDir: second, footer: 'Rodapé' });
+    const names = (folder: string) => Object.keys(unzip(join(folder, 'exercises/python/basic/first/one.zip')));
+    expect(names(first)).toEqual(names(second));
+  }, 120_000);
+
+  it('writes the manifest of the documents the zips were made from', async () => {
     const out = tempFolder();
     await buildExercisePdfs({ contentRoot: fixture, outDir: out, footer: 'Rodapé' });
     const manifest = JSON.parse(readFileSync(join(out, MANIFEST_PATH), 'utf8'));
@@ -49,13 +87,11 @@ describe('buildExercisePdfs', () => {
     expect(staleExercisePdfs(fixture, out, 'Rodapé')).toEqual([]);
   }, 120_000);
 
-  it('puts each problem on its own page', async () => {
+  it('puts each problem on its own page of the PDF', async () => {
     const out = tempFolder();
     await buildExercisePdfs({ contentRoot: fixture, outDir: out, footer: 'Rodapé' });
-    const pages = (file: string) =>
-      (readFileSync(join(out, file)).toString('latin1').match(/\/Type\s*\/Page[^s]/g) ?? []).length;
-    expect(pages('exercises/python/basic/first/one.pdf')).toBe(2); // two problems
-    expect(pages('exercises/python/basic/first/two.pdf')).toBe(1);
+    expect(pages(unzip(join(out, 'exercises/python/basic/first/one.zip'))['um_exercicios/um-exercicios.pdf'])).toBe(2);
+    expect(pages(unzip(join(out, 'exercises/python/basic/first/two.zip'))['dois_exercicios/dois-exercicios.pdf'])).toBe(1);
   }, 120_000);
 
   it('fails with the path of the missing file when a deck has no exercise document', async () => {
@@ -75,6 +111,17 @@ describe('buildExercisePdfs', () => {
     expect(error).toBeInstanceOf(DeckError);
     expect(error.file).toBe('python/basic/first/exercises/two.md');
     expect(error.line).toBe(3);
+  }, 120_000);
+
+  it('fails, naming the problem, when a case of an exercise file is broken', async () => {
+    const content = copyOfFixture();
+    writeFileSync(
+      join(content, 'python/basic/first/exercises/two.md'),
+      '# Um\n\n## Começo\n\nFaça.\n\n## Testes\n\n### Teste 1\n\n**Entrada:** 1\n',
+    );
+    const error = await buildExercisePdfs({ contentRoot: content, outDir: tempFolder(), footer: 'x' }).catch((e) => e);
+    expect(error).toBeInstanceOf(ContentError);
+    expect(error.reason).toMatch(/"Um", Teste 1/);
   }, 120_000);
 
   it('writes nothing when a document is not valid', async () => {

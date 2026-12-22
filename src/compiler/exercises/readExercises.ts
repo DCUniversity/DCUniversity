@@ -2,7 +2,7 @@ import type { PhrasingContent, RootContent, Table } from 'mdast';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
-import type { ExerciseBlock, ExerciseDocument, Problem, Run } from '../../types/exercise';
+import type { ExerciseBlock, ExerciseDocument, ExerciseStart, Problem, Run } from '../../types/exercise';
 import { DeckError } from '../errors/DeckError.ts';
 import { errorAt, textOf } from '../deck/nodeHelpers.ts';
 
@@ -12,21 +12,64 @@ function tree(markdown: string) {
   return unified().use(remarkParse).use(remarkGfm).parse(markdown);
 }
 
+// The two sections that are for the exercise file and not for the PDF
+// (docs/specs/content/exercises-pdf.md).
+const START = 'Começo';
+const TESTS = 'Testes';
+
 // Reads an exercise document. `file` is only used in the errors, which name the line and column.
 export function readExercises(markdown: string, file: string): ExerciseDocument {
   const problems: Problem[] = [];
+  // Where the blocks go now: the shown blocks, the Começo section or the Testes section.
+  let section: 'shown' | 'start' | 'tests' = 'shown';
+  let startNodes: RootContent[] = [];
+  let startHeading: RootContent | undefined;
+
+  const closeStart = () => {
+    const problem = problems[problems.length - 1];
+    if (startHeading !== undefined && problem !== undefined) problem.start = readStart(startHeading, startNodes, file);
+    startHeading = undefined;
+    startNodes = [];
+  };
+
   for (const node of tree(markdown).children) {
+    if (node.type === 'heading' && node.depth <= 2) closeStart();
     if (node.type === 'heading' && node.depth === 1) {
-      problems.push({ title: textOf(node), blocks: [] });
+      problems.push({ title: textOf(node), blocks: [], testBlocks: [] });
+      section = 'shown';
       continue;
     }
     const problem = problems[problems.length - 1];
     if (problem === undefined) {
       throw errorAt(file, node, 'Content before the first problem title. A problem starts with a level 1 heading ("# Title").');
     }
-    problem.blocks.push(readBlock(node, file));
+    if (node.type === 'heading' && node.depth === 2) {
+      const name = textOf(node);
+      section = name === START ? 'start' : name === TESTS ? 'tests' : 'shown';
+      if (section === 'start') {
+        startHeading = node;
+        continue;
+      }
+      if (section === 'tests') continue;
+    }
+    if (section === 'start') startNodes.push(node);
+    else if (section === 'tests') problem.testBlocks!.push(readBlock(node, file));
+    else problem.blocks.push(readBlock(node, file));
   }
+  closeStart();
   return { problems };
+}
+
+// The Começo section holds one paragraph (the comment line) or one python block (the code to start
+// from). Anything else is an error at the place it is.
+function readStart(heading: RootContent, nodes: RootContent[], file: string): ExerciseStart {
+  const rule = `The "${START}" section holds one paragraph (a comment line) or one python code block.`;
+  if (nodes.length === 0) throw errorAt(file, heading, `${rule} This one is empty.`);
+  if (nodes.length > 1) throw errorAt(file, nodes[1], `${rule} This one has more than one block.`);
+  const node = nodes[0];
+  if (node.type === 'paragraph') return { kind: 'comment', text: textOf(node) };
+  if (node.type === 'code' && node.lang === 'python') return { kind: 'code', text: node.value };
+  throw errorAt(file, node, rule);
 }
 
 function readBlock(node: RootContent, file: string): ExerciseBlock {

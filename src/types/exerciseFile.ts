@@ -1,6 +1,6 @@
-// Where the PDF of a deck's exercises is, and what it is called when downloaded. Shared by the
-// build step that makes the PDFs and by the end screen that links to them
-// (docs/specs/content/exercises-pdf.md).
+// Where the exercise download of a deck is (a zip with the PDF and the exercise files), and what it
+// is called when downloaded. Shared by the build step that makes the zips and by the end screen
+// that links to them (docs/specs/content/exercises-pdf.md).
 
 export interface DeckLocation {
   subject: string;
@@ -9,19 +9,28 @@ export interface DeckLocation {
   deck: string; // the deck file name, without .md
 }
 
-// The path of the PDF, relative to the site: it mirrors the content path.
-export function exercisePdfPath({ subject, level, group, deck }: DeckLocation): string {
-  return `exercises/${subject}/${level}/${group}/${deck}.pdf`;
+// The path of the zip, relative to the site: it mirrors the content path.
+export function exerciseZipPath({ subject, level, group, deck }: DeckLocation): string {
+  return `exercises/${subject}/${level}/${group}/${deck}.zip`;
 }
 
-// The name the student sees: the deck title in lower case without accents, hyphens between words,
-// then -exercicios.pdf.
-export function exerciseDownloadName(title: string): string {
+// The deck title in lower case without accents, hyphens between words, then -exercicios.
+function baseName(title: string): string {
   const words = title
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
-  return words === '' ? 'exercicios.pdf' : `${words}-exercicios.pdf`;
+  return words === '' ? 'exercicios' : `${words}-exercicios`;
+}
+
+// The name the student sees when downloading.
+export function exerciseDownloadName(title: string): string {
+  return `${baseName(title)}.zip`;
+}
+
+// The name of the PDF inside the zip.
+export function exercisePdfName(title: string): string {
+  return `${baseName(title)}.pdf`;
 }

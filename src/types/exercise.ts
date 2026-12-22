@@ -17,10 +17,24 @@ export type ExerciseBlock =
   | { kind: 'code'; language: 'python' | 'text'; text: string }
   | { kind: 'table'; header: Run[][]; rows: Run[][][] };
 
+// What the exercise file holds under the marked line (docs/specs/content/exercises-pdf.md): a
+// one-line comment, or code (the broken program of a "fix it" exercise).
+export type ExerciseStart = { kind: 'comment'; text: string } | { kind: 'code'; text: string };
+
+// One case the exercise file tests: what is typed (the lines, each ending with a line break) and
+// what the program must print.
+export interface ExerciseCase {
+  name: string; // "Exemplo 1", "Teste 2"
+  input: string;
+  output: string;
+}
+
 // One problem: an exercise or a project. It starts on a page of its own in the PDF.
 export interface Problem {
   title: string;
-  blocks: ExerciseBlock[];
+  blocks: ExerciseBlock[]; // what the PDF shows
+  start?: ExerciseStart; // the "Começo" section; without it, the exercise gets no file
+  testBlocks?: ExerciseBlock[]; // the "Testes" section, not shown in the PDF
 }
 
 export interface ExerciseDocument {

@@ -2,43 +2,46 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { listExerciseDecks } from './listExerciseDecks.ts';
+import { verificadorTemplate } from './verificador.ts';
 
-// The PDFs are made locally and committed (docs/specs/content/exercises-pdf.md). This file lists,
-// for each PDF, a hash of the document and footer it was made from, so a test can tell when a
-// document changed and its PDF was not made again (PDF bytes cannot be compared: they hold a date).
+// The downloads (zips) are made locally and committed (docs/specs/content/exercises-pdf.md). This
+// file lists, for each zip, a hash of what it was made from: the document, the footer and the
+// verificador.py template. A test can then tell when one of them changed and the zip was not made
+// again (zip bytes cannot be compared: the PDF inside holds a date).
 export const MANIFEST_PATH = 'exercises/manifest.json';
 
-export type ExerciseManifest = Record<string, string>; // PDF path -> hash
+export type ExerciseManifest = Record<string, string>; // zip path -> hash
 
-export function sourceHash(markdown: string, footer: string): string {
-  return createHash('sha256').update(footer).update('\0').update(markdown).digest('hex');
+// `made` is everything else the zip depends on (the footer and the template), as one text.
+export function sourceHash(markdown: string, made: string): string {
+  return createHash('sha256').update(made).update('\0').update(markdown).digest('hex');
 }
+
+const madeFrom = (footer: string) => `${footer}\0${verificadorTemplate()}`;
 
 // The manifest the current documents would give. Reads each document of the indexes.
 export function manifestFor(contentRoot: string, footer: string): ExerciseManifest {
   const manifest: ExerciseManifest = {};
+  const made = madeFrom(footer);
   for (const deck of listExerciseDecks(contentRoot)) {
-    manifest[deck.pdfPath] = sourceHash(readFileSync(join(contentRoot, deck.documentPath), 'utf8'), footer);
+    manifest[deck.zipPath] = sourceHash(readFileSync(join(contentRoot, deck.documentPath), 'utf8'), made);
   }
   return manifest;
 }
 
-// What is wrong with the PDFs in pdfFolder: one message per problem, empty when all is well.
-export function staleExercisePdfs(contentRoot: string, pdfFolder: string, footer: string): string[] {
-  const manifestFile = join(pdfFolder, MANIFEST_PATH);
-  if (!existsSync(manifestFile)) {
-    return [`${MANIFEST_PATH} is missing in ${pdfFolder}. Run "npm run pdf" and commit the PDFs.`];
-  }
-  const made = JSON.parse(readFileSync(manifestFile, 'utf8')) as ExerciseManifest;
+// What is wrong with the zips in folder: one message per problem, empty when all is well.
+export function staleExercisePdfs(contentRoot: string, folder: string, footer: string): string[] {
+  const manifestFile = join(folder, MANIFEST_PATH);
+  const run = 'Run "npm run pdf" and commit the downloads.';
+  if (!existsSync(manifestFile)) return [`${MANIFEST_PATH} is missing in ${folder}. ${run}`];
+  const saved = JSON.parse(readFileSync(manifestFile, 'utf8')) as ExerciseManifest;
+  const current = manifestFor(contentRoot, footer);
   const problems: string[] = [];
   for (const deck of listExerciseDecks(contentRoot)) {
-    if (!existsSync(join(pdfFolder, deck.pdfPath))) {
-      problems.push(`${deck.pdfPath} is missing (deck "${deck.title}"). Run "npm run pdf" and commit the PDFs.`);
-      continue;
-    }
-    const hash = sourceHash(readFileSync(join(contentRoot, deck.documentPath), 'utf8'), footer);
-    if (made[deck.pdfPath] !== hash) {
-      problems.push(`${deck.pdfPath} was made from an older ${deck.documentPath}. Run "npm run pdf" and commit the PDFs.`);
+    if (!existsSync(join(folder, deck.zipPath))) {
+      problems.push(`${deck.zipPath} is missing (deck "${deck.title}"). ${run}`);
+    } else if (saved[deck.zipPath] !== current[deck.zipPath]) {
+      problems.push(`${deck.zipPath} was made from an older ${deck.documentPath} (or verificador.py). ${run}`);
     }
   }
   return problems;

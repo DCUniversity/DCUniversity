@@ -22,6 +22,22 @@ Uma linha.
 Oi
 ```
 
+## Começo
+
+Mostre a palavra Oi.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** nenhuma
+
+**Saída:**
+
+```text
+Oi
+```
+
 # Segundo problema
 
 Corrija o programa.

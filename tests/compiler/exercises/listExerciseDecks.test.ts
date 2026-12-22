@@ -6,11 +6,11 @@ import { listExerciseDecks } from '../../../src/compiler/exercises/listExerciseD
 const fixture = fileURLToPath(new URL('../../test-decks/exercise-content', import.meta.url));
 
 describe('listExerciseDecks', () => {
-  it('lists every deck of the indexes with its document path, PDF path and title', () => {
+  it('lists every deck of the indexes with its document path, zip path and title', () => {
     const decks = listExerciseDecks(fixture);
-    expect(decks.map((deck) => deck.pdfPath)).toEqual([
-      'exercises/python/basic/first/one.pdf',
-      'exercises/python/basic/first/two.pdf',
+    expect(decks.map((deck) => deck.zipPath)).toEqual([
+      'exercises/python/basic/first/one.zip',
+      'exercises/python/basic/first/two.zip',
     ]);
     expect(decks[0].documentPath).toBe('python/basic/first/exercises/one.md');
     expect(typeof decks[0].title).toBe('string');
