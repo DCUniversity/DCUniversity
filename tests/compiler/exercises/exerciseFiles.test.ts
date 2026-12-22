@@ -120,10 +120,13 @@ describe('exerciseFiles', () => {
     expect(exerciseFiles(doc, FILE).files[0].content).toMatch(/abaixo -+\nprint\("oi"\n$/);
   });
 
-  it('gives the cases of each file, by file name', () => {
-    const doc = readExercises(exercise('Soma'), FILE);
-    expect(exerciseFiles(doc, FILE).cases).toEqual({
-      '01_soma.py': [{ name: 'Exemplo 1', input: '1\n', output: 'um\n' }],
+  it('gives the cases and the checks of each file, by file name', () => {
+    const doc = readExercises(`${exercise('Soma')}\n## Verificações\n\n- usa \`for\`\n`, FILE);
+    expect(exerciseFiles(doc, FILE).tests).toEqual({
+      '01_soma.py': {
+        cases: [{ name: 'Exemplo 1', input: '1\n', output: 'um\n' }],
+        checks: [{ text: 'usa `for`', kind: 'uses', target: 'for' }],
+      },
     });
   });
 });

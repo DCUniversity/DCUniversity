@@ -21,9 +21,6 @@ interface Job {
   files: Zippable; // the Python files of the zip, by name (no folder yet)
 }
 
-// A fixed date for every file in the zips, so the same content gives the same file list and dates.
-const ZIP_DATE = new Date(2026, 0, 1);
-
 // Every deck listed in the indexes, with its exercise document read (and so checked), and the
 // Python files made. A missing document, an unsupported piece of Markdown or a broken case fails
 // here, before anything is written.
@@ -34,10 +31,10 @@ function readJobs(contentRoot: string): Job[] {
       throw new ContentError(deck.documentPath, 'The exercise document of this deck does not exist.');
     }
     const document = readExercises(readFileSync(path, 'utf8'), deck.documentPath);
-    const { files, cases } = exerciseFiles(document, deck.documentPath);
+    const { files, tests } = exerciseFiles(document, deck.documentPath);
     const python: Zippable = {};
     if (files.length > 0) {
-      python['verificador.py'] = strToU8(verificadorPy(cases));
+      python['verificador.py'] = strToU8(verificadorPy(tests));
       for (const file of files) python[file.name] = strToU8(file.content);
     }
     return { path: deck.zipPath, title: deck.title, document, files: python };
@@ -69,7 +66,7 @@ export async function buildExercisePdfs({
       const pdf = await maker.make(html, footer);
       const folder = `${fileSlug(job.title)}_exercicios`;
       const entries: Zippable = { [exercisePdfName(job.title)]: new Uint8Array(pdf), ...job.files };
-      const zip = zipSync({ [folder]: entries }, { mtime: ZIP_DATE });
+      const zip = zipSync({ [folder]: entries }); // the files get the date of the build
       const file = join(outDir, job.path);
       mkdirSync(dirname(file), { recursive: true });
       writeFileSync(file, zip);

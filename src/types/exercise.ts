@@ -29,12 +29,23 @@ export interface ExerciseCase {
   output: string;
 }
 
+// One check of the student's code, from the closed list (docs/specs/content/exercises-pdf.md, Code
+// checks). `text` is the check as written in the document, shown to the student.
+export type ExerciseCheck = { text: string } & (
+  | { kind: 'uses' | 'avoids'; target: string }
+  | { kind: 'count'; target: string; count: number }
+  | { kind: 'printValues' | 'blankLine' | 'range3' }
+  | { kind: 'comments'; count: number }
+  | { kind: 'defines'; name: string; params: string[] }
+);
+
 // One problem: an exercise or a project. It starts on a page of its own in the PDF.
 export interface Problem {
   title: string;
   blocks: ExerciseBlock[]; // what the PDF shows
   start?: ExerciseStart; // the "Começo" section; without it, the exercise gets no file
   testBlocks?: ExerciseBlock[]; // the "Testes" section, not shown in the PDF
+  checks?: ExerciseCheck[]; // the "Verificações" section, not shown in the PDF
 }
 
 export interface ExerciseDocument {

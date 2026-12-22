@@ -1,4 +1,4 @@
-import type { ExerciseBlock, ExerciseCase, ExerciseDocument, Problem, Run } from '../../types/exercise';
+import type { ExerciseBlock, ExerciseCase, ExerciseCheck, ExerciseDocument, Problem, Run } from '../../types/exercise';
 import { problemCases } from './exerciseCases.ts';
 
 // The Python files of a deck's exercise download (docs/specs/content/exercises-pdf.md): one file
@@ -83,19 +83,25 @@ function fileContent(problem: Problem): string {
   );
 }
 
-// The exercise files of a document, numbered in order (two digits), and the cases of each file by
+// What verificador.py runs for one exercise file: its cases and its code checks.
+export interface FileTests {
+  cases: ExerciseCase[];
+  checks: ExerciseCheck[];
+}
+
+// The exercise files of a document, numbered in order (two digits), and the tests of each file by
 // its name. Projects and exercises without a Começo get no file, and are not counted.
 export function exerciseFiles(
   document: ExerciseDocument,
   file: string,
-): { files: { name: string; content: string }[]; cases: Record<string, ExerciseCase[]> } {
+): { files: { name: string; content: string }[]; tests: Record<string, FileTests> } {
   const files: { name: string; content: string }[] = [];
-  const cases: Record<string, ExerciseCase[]> = {};
+  const tests: Record<string, FileTests> = {};
   for (const problem of document.problems) {
     if (isProject(problem.title) || problem.start === undefined) continue;
     const name = `${String(files.length + 1).padStart(2, '0')}_${fileSlug(problem.title)}.py`;
     files.push({ name, content: fileContent(problem) });
-    cases[name] = problemCases(problem, file);
+    tests[name] = { cases: problemCases(problem, file), checks: problem.checks ?? [] };
   }
-  return { files, cases };
+  return { files, tests };
 }

@@ -2,7 +2,8 @@ import type { PhrasingContent, RootContent, Table } from 'mdast';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
 import { unified } from 'unified';
-import type { ExerciseBlock, ExerciseDocument, ExerciseStart, Problem, Run } from '../../types/exercise';
+import type { ExerciseBlock, ExerciseCheck, ExerciseDocument, ExerciseStart, Problem, Run } from '../../types/exercise';
+import { CHECK_LIST, parseCheck } from './exerciseChecks.ts';
 import { DeckError } from '../errors/DeckError.ts';
 import { errorAt, textOf } from '../deck/nodeHelpers.ts';
 
@@ -12,16 +13,17 @@ function tree(markdown: string) {
   return unified().use(remarkParse).use(remarkGfm).parse(markdown);
 }
 
-// The two sections that are for the exercise file and not for the PDF
+// The three sections that are for the exercise file and not for the PDF
 // (docs/specs/content/exercises-pdf.md).
 const START = 'Começo';
 const TESTS = 'Testes';
+const CHECKS = 'Verificações';
 
 // Reads an exercise document. `file` is only used in the errors, which name the line and column.
 export function readExercises(markdown: string, file: string): ExerciseDocument {
   const problems: Problem[] = [];
-  // Where the blocks go now: the shown blocks, the Começo section or the Testes section.
-  let section: 'shown' | 'start' | 'tests' = 'shown';
+  // Where the blocks go now: the shown blocks, or one of the three sections for the exercise file.
+  let section: 'shown' | 'start' | 'tests' | 'checks' = 'shown';
   let startNodes: RootContent[] = [];
   let startHeading: RootContent | undefined;
 
@@ -35,7 +37,7 @@ export function readExercises(markdown: string, file: string): ExerciseDocument 
   for (const node of tree(markdown).children) {
     if (node.type === 'heading' && node.depth <= 2) closeStart();
     if (node.type === 'heading' && node.depth === 1) {
-      problems.push({ title: textOf(node), blocks: [], testBlocks: [] });
+      problems.push({ title: textOf(node), blocks: [], testBlocks: [], checks: [] });
       section = 'shown';
       continue;
     }
@@ -45,19 +47,36 @@ export function readExercises(markdown: string, file: string): ExerciseDocument 
     }
     if (node.type === 'heading' && node.depth === 2) {
       const name = textOf(node);
-      section = name === START ? 'start' : name === TESTS ? 'tests' : 'shown';
+      section = name === START ? 'start' : name === TESTS ? 'tests' : name === CHECKS ? 'checks' : 'shown';
       if (section === 'start') {
         startHeading = node;
         continue;
       }
-      if (section === 'tests') continue;
+      if (section !== 'shown') continue;
     }
     if (section === 'start') startNodes.push(node);
     else if (section === 'tests') problem.testBlocks!.push(readBlock(node, file));
+    else if (section === 'checks') problem.checks!.push(...readChecks(node, file));
     else problem.blocks.push(readBlock(node, file));
   }
   closeStart();
   return { problems };
+}
+
+// The Verificações section is a list, one check per item, each from the closed list
+// (exerciseChecks.ts). The inline code of an item keeps its backticks, as the check is written.
+function readChecks(node: RootContent, file: string): ExerciseCheck[] {
+  if (node.type !== 'list') throw errorAt(file, node, `The "${CHECKS}" section holds one bulleted list, one check per item.`);
+  return node.children.map((item) => {
+    const paragraph = item.children[0];
+    const text =
+      item.children.length === 1 && paragraph.type === 'paragraph'
+        ? paragraph.children.map((child) => (child.type === 'inlineCode' ? `\`${child.value}\`` : textOf(child as RootContent))).join('')
+        : '';
+    const check = parseCheck(text);
+    if (check === undefined) throw errorAt(file, item as unknown as RootContent, `"${text}" is not a check. ${CHECK_LIST}`);
+    return check;
+  });
 }
 
 // The Começo section holds one paragraph (the comment line) or one python block (the code to start

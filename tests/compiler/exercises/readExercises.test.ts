@@ -242,6 +242,31 @@ describe('readExercises', () => {
       expect(error.reason).toMatch(/Começo/);
     });
 
+    it('reads Verificações as checks, out of the shown blocks', () => {
+      const doc = readExercises('# Um\n\nTexto.\n\n## Verificações\n\n- usa `for`\n- tem comentário\n', FILE);
+      expect(doc.problems[0].blocks).toEqual([{ kind: 'paragraph', runs: [{ text: 'Texto.' }] }]);
+      expect(doc.problems[0].checks).toEqual([
+        { text: 'usa `for`', kind: 'uses', target: 'for' },
+        { text: 'tem comentário', kind: 'comments', count: 1 },
+      ]);
+    });
+
+    it('has no checks when the section is missing', () => {
+      expect(readExercises('# Um\n\nTexto.\n', FILE).problems[0].checks).toEqual([]);
+    });
+
+    it('refuses a check that is not in the list, naming its line and the allowed checks', () => {
+      const error = failure('# Um\n\n## Verificações\n\n- usa `for`\n- seja elegante\n');
+      expect(error.line).toBe(6);
+      expect(error.reason).toMatch(/seja elegante/);
+      expect(error.reason).toMatch(/usa X/);
+    });
+
+    it('refuses a Verificações section that is not one list', () => {
+      const error = failure('# Um\n\n## Verificações\n\nusa `for`\n');
+      expect(error.reason).toMatch(/Verificações/);
+    });
+
     it('refuses an empty Começo', () => {
       const error = failure('# Um\n\n## Começo\n\n## Saída\n\nX.\n');
       expect(error.reason).toMatch(/Começo/);
