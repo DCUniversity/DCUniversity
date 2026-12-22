@@ -47,6 +47,7 @@ How the "Baixar exercícios" button of a deck's end screen gets its file. What t
   - Each case may run for 10 seconds (`DCU_TEMPO_LIMITE` changes it, used by the tests). A program that reads more lines than the case has gets a message saying so. The zip holds a folder entry and fixed file dates.
   - The manifest hash also covers the verificador.py template, so a change to it marks every zip as stale.
   - A deck whose exercises have no `## Começo` yet gets a zip with only the PDF.
+  - My reading while writing the content (2026-12-22): an exercise that reads nothing from the keyboard gets no `## Testes`, since any extra case would be the same as its example (same empty input, same output). The "2 or 3 extra cases" are for the exercises that read input.
 
 ## Look taken from the sample (Status: draft, my reading of the sample the user approved; values estimated by eye, not measured from the file)
 - A4 portrait. Margins as in the sample page replica: about 15 mm at the top, 17 mm at the sides and 29 mm at the bottom (room for the footer).

@@ -23,6 +23,10 @@ Olá, mundo!
 Este é o meu primeiro programa em Python.
 ```
 
+## Começo
+
+Mostre as duas linhas da apresentação, cada uma com um print.
+
 # Placar do jogo
 
 Escreva um programa que mostre o placar de um jogo em uma única linha. Use um único `print`, com os valores separados por vírgula.
@@ -48,6 +52,10 @@ Brasil 2 x 1 Argentina
 ```
 
 Cada pedaço entre vírgulas é um valor do `print`. **Confira se o seu código tem um só `print`.**
+
+## Começo
+
+Mostre o placar com um único print, com os valores separados por vírgula.
 
 # Duas saudações
 
@@ -75,3 +83,7 @@ Até amanhã!
 ```
 
 A saída não mostra se o código está bem organizado, **então olhe o código** antes de enviar.
+
+## Começo
+
+Escreva os dois blocos, cada um com um comentário e um print, separados por uma linha em branco.

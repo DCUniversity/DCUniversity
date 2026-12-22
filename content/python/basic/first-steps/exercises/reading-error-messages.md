@@ -28,6 +28,12 @@ Bom dia
 
 Antes de consertar, **leia a última linha da mensagem de erro** e descubra o tipo do erro.
 
+## Começo
+
+```python
+print("Bom dia)
+```
+
 # Conserte os nomes
 
 Este programa deveria mostrar duas despedidas, mas tem dois erros. Conserte os dois.
@@ -62,6 +68,14 @@ Tchau
 
 O Python para no primeiro erro que encontra. **Conserte um erro e rode de novo** para ver o próximo.
 
+## Começo
+
+```python
+print("Boa noite")
+pritn("Até logo")
+Print("Tchau")
+```
+
 # Dois erros, duas rodadas
 
 Este programa tem dois erros de tipos diferentes. Rode, conserte o primeiro erro, rode de novo e conserte o segundo. Escreva, em um comentário no começo do código, o tipo de cada erro, na ordem em que apareceram.
@@ -95,6 +109,14 @@ Terceiro
 ```
 
 O comentário deve ter os dois tipos de erro, na ordem. **Dica:** um deles impede o programa de começar, e o outro só aparece quando o programa chega na linha do problema.
+
+## Começo
+
+```python
+print("Primeiro")
+print(Segundo)
+print("Terceiro"
+```
 
 # Mini-projeto: Ficha de personagem
 
