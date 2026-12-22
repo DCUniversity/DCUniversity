@@ -29,6 +29,14 @@ Fogo!
 
 O "Fogo!" fica **fora do laço**, pois só deve aparecer uma vez.
 
+## Começo
+
+Mostre a contagem de 5 até 1 com um laço while, e depois o "Fogo!".
+
+## Verificações
+
+- usa `while`
+
 # Números pares
 
 Escreva um programa que mostre os números pares de 2 até 10, um por linha. Use um laço `while` que some 2 a cada volta.
@@ -58,6 +66,15 @@ A saída deve ter cinco linhas.
 ```
 
 Não use `if` para descobrir se o número é par: **o passo do contador resolve**.
+
+## Começo
+
+Mostre os pares de 2 até 10 com um laço while que soma 2 ao contador a cada volta.
+
+## Verificações
+
+- usa `while`
+- não usa `if`
 
 # De 1 até n
 
@@ -98,6 +115,39 @@ A saída deve ter uma linha para cada número, de 1 até o número lido.
 
 Teste o limite: o número lido **aparece** na saída. Pense em `<` ou `<=`.
 
+## Começo
+
+Leia o número com input(), sem mensagem dentro dos parênteses, e mostre de 1 até ele com um laço while.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 7
+
+**Saída:**
+
+```text
+1
+2
+3
+4
+5
+6
+7
+```
+
+### Teste 2
+
+**Entrada:** 2
+
+**Saída:**
+
+```text
+1
+2
+```
+
 # Repetir uma saudação
 
 Escreva um programa que leia um número inteiro maior que zero e mostre a palavra "Olá" essa quantidade de vezes, uma por linha.
@@ -125,6 +175,36 @@ Olá
 ```
 
 Se você começar o contador em 0, use `<`. Se começar em 1, use `<=`. **Os dois dão o mesmo resultado.**
+
+## Começo
+
+Leia o número com input(), sem mensagem dentro dos parênteses, e mostre "Olá" essa quantidade de vezes.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 1
+
+**Saída:**
+
+```text
+Olá
+```
+
+### Teste 2
+
+**Entrada:** 5
+
+**Saída:**
+
+```text
+Olá
+Olá
+Olá
+Olá
+Olá
+```
 
 # Conserte o laço infinito
 
@@ -159,6 +239,18 @@ Depois de consertado, a saída deve ter três linhas.
 ```
 
 Escreva em um comentário **por que o programa original nunca terminava**.
+
+## Começo
+
+```python
+contador = 1
+while contador <= 3:
+    print(contador)
+```
+
+## Verificações
+
+- tem comentário
 
 # Mini-projeto: Tabuada
 

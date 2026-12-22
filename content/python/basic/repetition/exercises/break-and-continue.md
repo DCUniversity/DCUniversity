@@ -44,6 +44,34 @@ fim
 Olá, Bia
 ```
 
+## Começo
+
+Leia os nomes com input() dentro de um while True e pare com break quando vier "fim".
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+Zé
+Maria Clara
+fim
+```
+
+**Saída:**
+
+```text
+Olá, Zé
+Olá, Maria Clara
+```
+
+## Verificações
+
+- usa `while True`
+- usa `break`
+
 # Pulando o 3
 
 Escreva um programa que mostre os números de 1 a 5, um por linha, mas pule o número 3. Use `continue`.
@@ -72,6 +100,14 @@ A saída deve ter quatro linhas.
 ```
 
 Atualize o contador **antes** do `continue`. Se esquecer, o programa nunca termina.
+
+## Começo
+
+Mostre de 1 a 5 com um laço, pulando o 3 com continue.
+
+## Verificações
+
+- usa `continue`
 
 # O primeiro múltiplo de 7
 
@@ -108,6 +144,37 @@ A saída deve ser uma única linha, só com o número.
 ```
 
 Atenção ao segundo exemplo: **maior** quer dizer "maior que", sem incluir o próprio número.
+
+## Começo
+
+Leia o número com input(), sem mensagem dentro dos parênteses, e procure o próximo múltiplo de 7 com while True e break.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 6
+
+**Saída:**
+
+```text
+7
+```
+
+### Teste 2
+
+**Entrada:** 100
+
+**Saída:**
+
+```text
+105
+```
+
+## Verificações
+
+- usa `while True`
+- usa `break`
 
 # Nota válida
 
@@ -152,6 +219,40 @@ Nota: 10.0
 ```
 
 Os limites 0 e 10 são **válidos**. Teste os dois.
+
+## Começo
+
+Leia a nota com input(), sem mensagem dentro dos parênteses, e leia de novo enquanto ela estiver fora da faixa.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 0
+
+**Saída:**
+
+```text
+Nota: 0.0
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+10.5
+-0.5
+10
+```
+
+**Saída:**
+
+```text
+Nota inválida.
+Nota inválida.
+Nota: 10.0
+```
 
 # Três tentativas
 
@@ -199,6 +300,42 @@ Acesso bloqueado
 ```
 
 Use um **contador de tentativas** e `break` nos dois casos de saída.
+
+## Começo
+
+Leia cada tentativa com input(), sem mensagem dentro dos parênteses, conte as tentativas e pare com break.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 1234
+
+**Saída:**
+
+```text
+Acesso liberado
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+a
+b
+1234
+```
+
+**Saída:**
+
+```text
+Acesso liberado
+```
+
+## Verificações
+
+- usa `break`
 
 # Mini-projeto: Meta de poupança
 
