@@ -44,6 +44,32 @@ Adolescente
 
 Teste os limites **11, 12, 17 e 18**.
 
+## Começo
+
+Leia a idade com input(), sem mensagem dentro dos parênteses, e mostre a faixa.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 11
+
+**Saída:**
+
+```text
+Outra faixa
+```
+
+### Teste 2
+
+**Entrada:** 17
+
+**Saída:**
+
+```text
+Adolescente
+```
+
 # Fim de semana
 
 Escreva um programa que leia o número de um dia da semana (1 para segunda, 2 para terça, e assim até 7 para domingo) e mostre "Fim de semana" se for sábado (6) ou domingo (7), e "Dia útil" nos demais casos.
@@ -79,6 +105,46 @@ Dia útil
 ```
 
 Use `or` com **duas comparações completas**.
+
+## Começo
+
+Leia o número do dia com input(), sem mensagem dentro dos parênteses, e mostre se é fim de semana usando or.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 7
+
+**Saída:**
+
+```text
+Fim de semana
+```
+
+### Teste 2
+
+**Entrada:** 1
+
+**Saída:**
+
+```text
+Dia útil
+```
+
+### Teste 3
+
+**Entrada:** 5
+
+**Saída:**
+
+```text
+Dia útil
+```
+
+## Verificações
+
+- usa `or`
 
 # Fora da faixa
 
@@ -126,6 +192,46 @@ Normal
 
 Pense no que acontece **exatamente no limite**: 36 e 37.5 são normais.
 
+## Começo
+
+Leia a temperatura com input(), sem mensagem dentro dos parênteses, e mostre se está fora do normal, usando not ao menos uma vez.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 36
+
+**Saída:**
+
+```text
+Normal
+```
+
+### Teste 2
+
+**Entrada:** 35.9
+
+**Saída:**
+
+```text
+Fora do normal
+```
+
+### Teste 3
+
+**Entrada:** 37.6
+
+**Saída:**
+
+```text
+Fora do normal
+```
+
+## Verificações
+
+- usa `not`
+
 # Conserte a condição
 
 Este programa deveria dizer se uma nota é válida (entre 0 e 10, inclusive), mas a condição tem um erro. Conserte o código.
@@ -171,6 +277,55 @@ Nota inválida
 ```
 
 Escreva em um comentário o **tipo do erro** que o Python mostrava.
+
+## Começo
+
+```python
+nota = float(input("Nota: "))
+if nota >= 0 and <= 10:
+    print("Nota válida")
+else:
+    print("Nota inválida")
+```
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 0
+
+**Saída:**
+
+```text
+Nota: 0
+Nota válida
+```
+
+### Teste 2
+
+**Entrada:** 10
+
+**Saída:**
+
+```text
+Nota: 10
+Nota válida
+```
+
+### Teste 3
+
+**Entrada:** -1
+
+**Saída:**
+
+```text
+Nota: -1
+Nota inválida
+```
+
+## Verificações
+
+- tem comentário
 
 # Mini-projeto: Ingresso do cinema
 

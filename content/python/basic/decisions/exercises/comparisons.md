@@ -46,6 +46,60 @@ True
 
 Lembre que o `input` devolve texto. **Converta os dois números antes de comparar.**
 
+## Começo
+
+Leia os dois números com input(), sem mensagem dentro dos parênteses, e mostre as duas comparações.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+3
+5
+```
+
+**Saída:**
+
+```text
+False
+False
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+-2
+-2
+```
+
+**Saída:**
+
+```text
+False
+True
+```
+
+### Teste 3
+
+**Entrada:**
+
+```text
+0
+-1
+```
+
+**Saída:**
+
+```text
+True
+False
+```
+
 # Par ou ímpar
 
 Escreva um programa que leia um número inteiro e mostre `True` se ele é par e `False` se é ímpar.
@@ -82,6 +136,32 @@ False
 
 Um número é par quando o **resto da divisão por 2** é zero.
 
+## Começo
+
+Leia o número com input(), sem mensagem dentro dos parênteses, e mostre se ele é par.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 0
+
+**Saída:**
+
+```text
+True
+```
+
+### Teste 2
+
+**Entrada:** -3
+
+**Saída:**
+
+```text
+False
+```
+
 # Maioridade
 
 Escreva um programa que leia uma idade e mostre se a pessoa é maior de idade, isto é, se tem 18 anos ou mais.
@@ -117,6 +197,32 @@ Maior de idade? True
 ```
 
 O limite é o valor **18**: pense no comparador que inclui o limite.
+
+## Começo
+
+Leia a idade com input(), sem mensagem dentro dos parênteses, e mostre se a pessoa é maior de idade.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 0
+
+**Saída:**
+
+```text
+Maior de idade? False
+```
+
+### Teste 2
+
+**Entrada:** 60
+
+**Saída:**
+
+```text
+Maior de idade? True
+```
 
 # A mesma palavra
 
@@ -163,6 +269,46 @@ False
 ```
 
 Escreva um comentário explicando **por que o segundo exemplo dá `False`**.
+
+## Começo
+
+Leia as duas palavras com input(), sem mensagem dentro dos parênteses, e mostre se são iguais.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+mar
+mares
+```
+
+**Saída:**
+
+```text
+False
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+água
+água
+```
+
+**Saída:**
+
+```text
+True
+```
+
+## Verificações
+
+- tem comentário
 
 # Mini-projeto: Tabela de comparações
 
