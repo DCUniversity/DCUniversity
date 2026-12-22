@@ -26,6 +26,14 @@ A saída deve ter três linhas: o valor, um espaço e o tipo, como no exemplo.
 
 Repare que as linhas 1 e 3 **mostram o mesmo valor**, e só o tipo diferencia as duas.
 
+## Começo
+
+Mostre cada valor seguido do seu tipo, um por linha.
+
+## Verificações
+
+- usa `type()`
+
 # O mesmo número, dois tipos
 
 Escreva um programa que guarde o número 10 em uma variável chamada `quantidade_numero` e o texto "10" em uma variável chamada `quantidade_texto`. Mostre o tipo de cada uma.
@@ -52,6 +60,14 @@ quantidade_texto <class 'str'>
 ```
 
 Os nomes que aparecem na saída são **texto**. Os valores que aparecem no código são **valores guardados** nas variáveis.
+
+## Começo
+
+Guarde o número e o texto nas duas variáveis e mostre o tipo de cada uma.
+
+## Verificações
+
+- usa `type()`
 
 # Conserte o TypeError
 
@@ -83,6 +99,16 @@ Total: 15
 
 Há mais de um jeito de consertar. **Escolha um e explique em um comentário** por que o erro acontecia.
 
+## Começo
+
+```python
+print("Total: " + 15)
+```
+
+## Verificações
+
+- tem comentário
+
 # Soma de números e de textos
 
 Escreva um programa que mostre o resultado de somar os números 4 e 6, e depois o resultado de somar os textos "4" e "6".
@@ -109,6 +135,14 @@ A saída deve ter duas linhas.
 ```
 
 Escreva um comentário dizendo por que as duas somas dão resultados diferentes.
+
+## Começo
+
+Mostre a soma dos números e a soma dos textos, e explique a diferença em um comentário.
+
+## Verificações
+
+- tem comentário
 
 # Mini-projeto: Ficha de tipos
 

@@ -25,6 +25,10 @@ Destino: Recife
 
 Use um nome de variável que diga o que ela guarda. **Os valores devem aparecer só na linha em que são guardados**, e não nos `print`.
 
+## Começo
+
+Guarde o nome e o destino em duas variáveis e mostre uma linha para cada um.
+
 # Placar atualizado
 
 Escreva um programa que guarde uma pontuação inicial em uma variável, mostre o valor, adicione 5 pontos à mesma variável e mostre o valor de novo.
@@ -52,6 +56,10 @@ A saída deve ter duas linhas: a pontuação antes e depois de ganhar os pontos.
 
 A mesma variável deve ser usada nos dois `print`. **Não crie uma segunda variável para guardar o 15.**
 
+## Começo
+
+Guarde a pontuação, mostre, some 5 pontos à mesma variável e mostre de novo.
+
 # Troca de lugares
 
 Escreva um programa que guarde o número 3 em `a` e o número 8 em `b`, e depois troque os valores das duas variáveis, usando uma terceira variável temporária. Mostre os valores antes e depois da troca.
@@ -78,6 +86,10 @@ Depois: 8 3
 ```
 
 Não escreva os números 8 e 3 de novo depois da troca: a troca tem de ser feita **só com as variáveis**.
+
+## Começo
+
+Guarde 3 em a e 8 em b, mostre, troque os valores usando uma variável temporária e mostre de novo.
 
 # Corrigindo os nomes
 
@@ -109,6 +121,15 @@ Depois de consertado, a saída deve ter duas linhas.
 ```text
 Nome: Maria
 Idade: 21
+```
+
+## Começo
+
+```python
+x = "Maria"
+y = 21
+print("Nome:", z)
+print("Idade:", y)
 ```
 
 # Mini-projeto: Cartão com dados que mudam

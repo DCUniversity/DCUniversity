@@ -24,6 +24,10 @@ Total: 14.0
 
 Repare que o total tem **um ponto decimal**. Pense no tipo de `3.5 * 4`.
 
+## Começo
+
+Guarde o preço e a quantidade em variáveis e mostre o total.
+
 # Média de duas notas
 
 Escreva um programa que guarde as notas 7 e 9 em duas variáveis e mostre a média entre elas.
@@ -50,6 +54,10 @@ Média: 8.0
 
 A média é a soma dividida por 2. **Cuidado com a ordem das contas**: a soma tem de ser feita primeiro.
 
+## Começo
+
+Guarde as duas notas em variáveis e mostre a média.
+
 # Minutos em horas
 
 Escreva um programa que guarde uma quantidade de minutos (135) e mostre quantas horas inteiras e quantos minutos sobram.
@@ -75,6 +83,10 @@ A saída deve ser uma única linha, como no exemplo.
 ```
 
 Use `//` para as horas e `%` para os minutos que sobram.
+
+## Começo
+
+Guarde os minutos e mostre as horas inteiras e os minutos que sobram.
 
 # Conserte a conta
 
@@ -105,6 +117,16 @@ A saída deve ser uma única linha.
 ```
 
 Antes de consertar, **escreva em um comentário** qual resultado o código errado mostra e por quê.
+
+## Começo
+
+```python
+print(100 - 20 / 4)
+```
+
+## Verificações
+
+- tem comentário
 
 # Mini-projeto: Divisão da pizza
 

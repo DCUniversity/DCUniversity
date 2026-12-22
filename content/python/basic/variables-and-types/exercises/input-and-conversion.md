@@ -34,6 +34,32 @@ Olá, Carlos!
 
 Se você usar vírgulas no `print`, o Python coloca um espaço antes do `!`. **Junte os textos com `+`** para controlar os espaços.
 
+## Começo
+
+Leia o nome com input(), sem mensagem dentro dos parênteses, e mostre a saudação.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** Maria Clara
+
+**Saída:**
+
+```text
+Olá, Maria Clara!
+```
+
+### Teste 2
+
+**Entrada:** João
+
+**Saída:**
+
+```text
+Olá, João!
+```
+
 # O dobro
 
 Escreva um programa que leia um número inteiro e mostre o dobro dele.
@@ -69,6 +95,32 @@ A saída deve ser uma única linha, só com o número.
 ```
 
 O `input` devolve texto. **Converta antes de multiplicar.**
+
+## Começo
+
+Leia o número com input(), sem mensagem dentro dos parênteses, converta e mostre o dobro.
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 0
+
+**Saída:**
+
+```text
+0
+```
+
+### Teste 2
+
+**Entrada:** 1000
+
+**Saída:**
+
+```text
+2000
+```
 
 # Área do retângulo
 
@@ -116,6 +168,42 @@ A saída deve ser uma única linha, como no exemplo.
 
 Use o tipo de conversão que aceita **números com ponto decimal**.
 
+## Começo
+
+Leia a base e a altura com input(), sem mensagem dentro dos parênteses, e mostre a área.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+0.5
+0.5
+```
+
+**Saída:**
+
+```text
+Área: 0.25
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+10
+0
+```
+
+**Saída:**
+
+```text
+Área: 0.0
+```
+
 # A média das notas
 
 Escreva um programa que leia duas notas, em duas linhas, e mostre a média.
@@ -147,6 +235,57 @@ Média: 8.25
 
 Cuidado com a ordem das contas: **a soma vem antes da divisão**.
 
+## Começo
+
+Leia as duas notas com input(), sem mensagem dentro dos parênteses, e mostre a média.
+
+## Testes
+
+### Teste 1
+
+**Entrada:**
+
+```text
+10
+10
+```
+
+**Saída:**
+
+```text
+Média: 10.0
+```
+
+### Teste 2
+
+**Entrada:**
+
+```text
+0
+5
+```
+
+**Saída:**
+
+```text
+Média: 2.5
+```
+
+### Teste 3
+
+**Entrada:**
+
+```text
+6.5
+7
+```
+
+**Saída:**
+
+```text
+Média: 6.75
+```
+
 # Conserte a idade
 
 Este programa deveria mostrar a idade que a pessoa terá no ano que vem, mas dá um erro. Rode o programa, leia a mensagem e conserte o código.
@@ -162,7 +301,7 @@ A entrada tem uma linha, com um número inteiro.
 
 ## Saída
 
-Depois de consertado, a saída deve ser uma única linha, como no exemplo.
+Depois de consertado, a saída deve ter duas linhas, como no exemplo: a pergunta com a idade digitada, e a resposta.
 
 ## Exemplos
 
@@ -173,10 +312,46 @@ Depois de consertado, a saída deve ser uma única linha, como no exemplo.
 **Saída:**
 
 ```text
+Idade: 20
 Ano que vem: 21
 ```
 
 Escreva um comentário com o **tipo do erro** que aparecia antes de consertar.
+
+## Começo
+
+```python
+idade = input("Idade: ")
+print("Ano que vem:", idade + 1)
+```
+
+## Testes
+
+### Teste 1
+
+**Entrada:** 0
+
+**Saída:**
+
+```text
+Idade: 0
+Ano que vem: 1
+```
+
+### Teste 2
+
+**Entrada:** 99
+
+**Saída:**
+
+```text
+Idade: 99
+Ano que vem: 100
+```
+
+## Verificações
+
+- tem comentário
 
 # Mini-projeto: Cadastro rápido
 
