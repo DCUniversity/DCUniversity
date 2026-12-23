@@ -43,6 +43,14 @@ describe('makePdf', () => {
     expect(pagesOf(second)).toBe(2);
   }, 60_000);
 
+  // The dark colors themselves are checked by eye (the PDF content is compressed); this checks that
+  // the dark page options still make one A4 page per break.
+  it('makes a dark PDF with the same pages', async () => {
+    const dark = await maker.make(page(3), 'Rodapé', 'dark');
+    expect(dark.subarray(0, 5).toString('latin1')).toBe('%PDF-');
+    expect(pagesOf(dark)).toBe(3);
+  }, 60_000);
+
   it('does not fail on a footer with characters that mean something in HTML', async () => {
     const pdf = await maker.make(page(1), 'A & B <C>');
     expect(pdf.subarray(0, 5).toString('latin1')).toBe('%PDF-');

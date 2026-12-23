@@ -36,13 +36,26 @@ afterEach(() => {
 });
 
 describe('buildExercisePdfs', () => {
-  it('makes one zip for each deck, at the mirrored path under exercises/', async () => {
+  it('makes a light and a dark zip for each deck, at the mirrored path under exercises/', async () => {
     const out = tempFolder();
     const files = await buildExercisePdfs({ contentRoot: fixture, outDir: out, footer: 'Rodapé' });
-    const one = join(out, 'exercises/python/basic/first/one.zip');
-    const two = join(out, 'exercises/python/basic/first/two.zip');
-    expect(files.sort()).toEqual([one, two].sort());
+    const zips = ['one.zip', 'one.escuro.zip', 'two.zip', 'two.escuro.zip'].map((name) =>
+      join(out, 'exercises/python/basic/first', name),
+    );
+    expect(files.sort()).toEqual(zips.sort());
     expect(existsSync(join(out, 'exercises/python/basic/first/one.pdf'))).toBe(false);
+  }, 120_000);
+
+  it('gives the dark zip the same files as the light one, and a PDF with the same pages', async () => {
+    const out = tempFolder();
+    await buildExercisePdfs({ contentRoot: fixture, outDir: out, footer: 'Rodapé' });
+    const light = unzip(join(out, 'exercises/python/basic/first/one.zip'));
+    const dark = unzip(join(out, 'exercises/python/basic/first/one.escuro.zip'));
+    expect(Object.keys(dark).sort()).toEqual(Object.keys(light).sort());
+    const pdf = 'um_exercicios/um-exercicios.pdf';
+    expect(Buffer.from(dark[pdf].subarray(0, 5)).toString('latin1')).toBe('%PDF-');
+    expect(pages(dark[pdf])).toBe(pages(light[pdf]));
+    expect(Buffer.from(dark['um_exercicios/verificador.py']).equals(Buffer.from(light['um_exercicios/verificador.py']))).toBe(true);
   }, 120_000);
 
   it('puts the PDF, verificador.py and the exercise files in one folder named after the deck', async () => {

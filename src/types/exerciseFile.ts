@@ -9,9 +9,14 @@ export interface DeckLocation {
   deck: string; // the deck file name, without .md
 }
 
-// The path of the zip, relative to the site: it mirrors the content path.
-export function exerciseZipPath({ subject, level, group, deck }: DeckLocation): string {
-  return `exercises/${subject}/${level}/${group}/${deck}.zip`;
+// Each deck has a light and a dark download, matching the site themes.
+export type ExerciseTheme = 'light' | 'dark';
+
+// The path of the zip, relative to the site: it mirrors the content path. The dark zip sits beside
+// the light one, as <deck>.escuro.zip.
+export function exerciseZipPath({ subject, level, group, deck }: DeckLocation, theme: ExerciseTheme = 'light'): string {
+  const ending = theme === 'dark' ? '.escuro.zip' : '.zip';
+  return `exercises/${subject}/${level}/${group}/${deck}${ending}`;
 }
 
 // The deck title in lower case without accents, hyphens between words, then -exercicios.

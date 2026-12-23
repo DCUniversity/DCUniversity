@@ -7,6 +7,12 @@ describe('exerciseZipPath', () => {
       'exercises/python/basic/repetition/while-and-counter.zip',
     );
   });
+
+  it('is the same for the light theme, and ends with .escuro.zip for the dark theme', () => {
+    const deck = { subject: 'python', level: 'basic', group: 'repetition', deck: 'while-and-counter' };
+    expect(exerciseZipPath(deck, 'light')).toBe('exercises/python/basic/repetition/while-and-counter.zip');
+    expect(exerciseZipPath(deck, 'dark')).toBe('exercises/python/basic/repetition/while-and-counter.escuro.zip');
+  });
 });
 
 describe('exerciseDownloadName', () => {

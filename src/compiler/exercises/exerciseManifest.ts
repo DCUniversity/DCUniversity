@@ -24,7 +24,9 @@ export function manifestFor(contentRoot: string, footer: string): ExerciseManife
   const manifest: ExerciseManifest = {};
   const made = madeFrom(footer);
   for (const deck of listExerciseDecks(contentRoot)) {
-    manifest[deck.zipPath] = sourceHash(readFileSync(join(contentRoot, deck.documentPath), 'utf8'), made);
+    const hash = sourceHash(readFileSync(join(contentRoot, deck.documentPath), 'utf8'), made);
+    manifest[deck.zipPath] = hash;
+    manifest[deck.darkZipPath] = hash; // both are made from the same document
   }
   return manifest;
 }
@@ -38,10 +40,12 @@ export function staleExercisePdfs(contentRoot: string, folder: string, footer: s
   const current = manifestFor(contentRoot, footer);
   const problems: string[] = [];
   for (const deck of listExerciseDecks(contentRoot)) {
-    if (!existsSync(join(folder, deck.zipPath))) {
-      problems.push(`${deck.zipPath} is missing (deck "${deck.title}"). ${run}`);
-    } else if (saved[deck.zipPath] !== current[deck.zipPath]) {
-      problems.push(`${deck.zipPath} was made from an older ${deck.documentPath} (or verificador.py). ${run}`);
+    for (const zipPath of [deck.zipPath, deck.darkZipPath]) {
+      if (!existsSync(join(folder, zipPath))) {
+        problems.push(`${zipPath} is missing (deck "${deck.title}"). ${run}`);
+      } else if (saved[zipPath] !== current[zipPath]) {
+        problems.push(`${zipPath} was made from an older ${deck.documentPath} (or verificador.py). ${run}`);
+      }
     }
   }
   return problems;

@@ -1,4 +1,5 @@
 import type { ExerciseBlock, ExerciseDocument, Run } from '../../types/exercise';
+import type { ExerciseTheme } from '../../types/exerciseFile.ts';
 import { highlightPython } from '../deck/highlightCode.ts';
 
 // The look of the PDF, from docs/specs/content/exercises-pdf.md (colors estimated from the sample).
@@ -41,6 +42,19 @@ const STYLE = `
   th { font-weight: 700; }
 `;
 
+// The dark PDF: the colors of the site's dark theme (docs/specs/content/exercises-pdf.md). The dark
+// PDF is printed with no side margins (makePdf), so the body is padded by the same 17 mm instead.
+const DARK_STYLE = `
+  html { background: #24292e; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { color: #d1d5da; padding: 0 17mm; }
+  h1, h2 { color: #f97583; }
+  h3, strong { color: #e1e4e8; }
+  pre, code { color: #e1e4e8; }
+  pre.code { background: #2f363d; }
+  ul.check li::before { border-color: #d1d5da; }
+  th, td { border-color: #444d56; }
+`;
+
 const ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 
 function escape(text: string): string {
@@ -63,15 +77,21 @@ function isExampleLine(runs: Run[]): boolean {
   return runs[0]?.bold === true && /^(Entrada|Saída):/.test(runs[0].text);
 }
 
-// A python block, colored with the light theme of the slides' highlighter.
-function renderPython(text: string): string {
+// A python block, colored with the slides' highlighter, in the colors of the PDF's theme.
+function renderPython(text: string, theme: ExerciseTheme): string {
   const lines = highlightPython(text).map((line) =>
-    line.map((piece) => `<span style="color:${piece.light}">${escape(piece.text)}</span>`).join(''),
+    line.map((piece) => `<span style="color:${piece[theme]}">${escape(piece.text)}</span>`).join(''),
   );
   return `<pre class="code">${lines.join('\n')}</pre>`;
 }
 
-function renderBlock(block: ExerciseBlock, state: { section: string; afterExampleLine: boolean }): string {
+interface RenderState {
+  section: string;
+  afterExampleLine: boolean;
+  theme: ExerciseTheme;
+}
+
+function renderBlock(block: ExerciseBlock, state: RenderState): string {
   const afterExampleLine = state.afterExampleLine;
   state.afterExampleLine = false;
   switch (block.kind) {
@@ -91,7 +111,7 @@ function renderBlock(block: ExerciseBlock, state: { section: string; afterExampl
       return `<${tag}${attribute}>${items}</${tag}>`;
     }
     case 'code':
-      if (block.language === 'python') return renderPython(block.text);
+      if (block.language === 'python') return renderPython(block.text, state.theme);
       return `<pre class="${afterExampleLine ? 'out' : 'plain'}">${escape(block.text)}</pre>`;
     case 'table': {
       const head = block.header.map((cell) => `<th>${renderRuns(cell)}</th>`).join('');
@@ -104,13 +124,14 @@ function renderBlock(block: ExerciseBlock, state: { section: string; afterExampl
 }
 
 // The page that the PDF is printed from: every problem in its own section. `fontCss` holds the
-// @font-face rules. initHighlighter() must have finished first when a problem has python code.
+// @font-face rules; `theme` (light by default) picks the colors. initHighlighter() must have
+// finished first when a problem has python code.
 export function renderExerciseHtml(
   document: ExerciseDocument,
-  { title, fontCss }: { title: string; fontCss: string },
+  { title, fontCss, theme = 'light' }: { title: string; fontCss: string; theme?: ExerciseTheme },
 ): string {
   const problems = document.problems.map((problem) => {
-    const state = { section: '', afterExampleLine: false };
+    const state: RenderState = { section: '', afterExampleLine: false, theme };
     const blocks = problem.blocks.map((block) => renderBlock(block, state)).join('\n');
     return `<section class="problem">\n<h1>${escape(problem.title)}</h1>\n${blocks}\n</section>`;
   });
@@ -119,7 +140,7 @@ export function renderExerciseHtml(
 <head>
 <meta charset="utf-8">
 <title>${escape(title)}</title>
-<style>${fontCss}${STYLE}</style>
+<style>${fontCss}${STYLE}${theme === 'dark' ? DARK_STYLE : ''}</style>
 </head>
 <body>
 ${problems.join('\n')}

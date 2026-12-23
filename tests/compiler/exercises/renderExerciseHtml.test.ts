@@ -92,6 +92,31 @@ describe('renderExerciseHtml', () => {
     expect(page).toContain('oi');
   });
 
+  it('is light by default: no dark page colors', () => {
+    expect(html('# Um\n')).not.toContain('#24292e');
+  });
+
+  it('uses the site dark theme colors when the theme is dark', () => {
+    const page = renderExerciseHtml(readExercises('# Um\n', 'x.md'), { title: 'Deck', fontCss: '', theme: 'dark' });
+    expect(page).toMatch(/html\s*\{[^}]*background:\s*#24292e/);
+    expect(page).toMatch(/body\s*\{[^}]*color:\s*#d1d5da/);
+    expect(page).toMatch(/h1, h2\s*\{[^}]*color:\s*#f97583/);
+    expect(page).toMatch(/pre\.code\s*\{[^}]*background:\s*#2f363d/);
+    // No side margins in the dark PDF, so the body is padded instead.
+    expect(page).toMatch(/body\s*\{[^}]*padding:\s*0 17mm/);
+  });
+
+  it('colors a python block with the dark highlighter colors when the theme is dark', async () => {
+    const { highlightPython } = await import('../../../src/compiler/deck/highlightCode');
+    const markdown = '# Um\n\n```python\nprint("oi")\n```\n';
+    const light = highlightPython('print("oi")')[0][0].light;
+    const dark = highlightPython('print("oi")')[0][0].dark;
+    expect(light).not.toBe(dark);
+    const page = renderExerciseHtml(readExercises(markdown, 'x.md'), { title: 'Deck', fontCss: '', theme: 'dark' });
+    expect(page).toContain(`<span style="color:${dark}">print</span>`);
+    expect(page).not.toContain(`<span style="color:${light}">print</span>`);
+  });
+
   it('escapes the text inside a colored python block', () => {
     const page = html('# Um\n\n```python\nx = "<b>"\n```\n');
     expect(page).toContain('&lt;b&gt;');

@@ -98,7 +98,7 @@ export function App({
         onHome={goHome}
         next={found.next}
         exercises={{
-          href: `./${exerciseZipPath(found.path)}`,
+          href: `./${exerciseZipPath(found.path, theme)}`, // the zip of the theme in use
           fileName: exerciseDownloadName(found.deck.title),
         }}
         initialSlide={found.slide}

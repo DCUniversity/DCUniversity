@@ -51,12 +51,15 @@ describe('sourceHash', () => {
 });
 
 describe('manifestFor', () => {
-  it('has one hash for each PDF path of the content', () => {
+  it('has one hash for each zip path of the content, light and dark, the same for both', () => {
     const manifest = manifestFor(fixture, 'Rodapé');
     expect(Object.keys(manifest)).toEqual([
       'exercises/python/basic/first/one.zip',
+      'exercises/python/basic/first/one.escuro.zip',
       'exercises/python/basic/first/two.zip',
+      'exercises/python/basic/first/two.escuro.zip',
     ]);
+    expect(manifest['exercises/python/basic/first/one.escuro.zip']).toBe(manifest['exercises/python/basic/first/one.zip']);
     for (const hash of Object.values(manifest)) expect(hash).toMatch(/^[0-9a-f]{64}$/);
   });
 });
@@ -83,19 +86,30 @@ describe('staleExercisePdfs', () => {
     expect(problems[0]).toMatch(/missing/);
   });
 
+  it('names a deck whose dark zip is missing', () => {
+    const folder = publicFolderFor(fixture, 'Rodapé');
+    rmSync(join(folder, 'exercises/python/basic/first/one.escuro.zip'));
+    const problems = staleExercisePdfs(fixture, folder, 'Rodapé');
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toMatch(/exercises\/python\/basic\/first\/one\.escuro\.zip/);
+    expect(problems[0]).toMatch(/missing/);
+  });
+
   it('names a deck whose document changed after its PDF was made', () => {
     const content = tempFolder();
     cpSync(fixture, content, { recursive: true });
     const folder = publicFolderFor(content, 'Rodapé');
     writeFileSync(join(content, 'python/basic/first/exercises/one.md'), '# Outro\n');
     const problems = staleExercisePdfs(content, folder, 'Rodapé');
-    expect(problems).toHaveLength(1);
-    expect(problems[0]).toMatch(/python\/basic\/first\/exercises\/one\.md/);
-    expect(problems[0]).toMatch(/npm run pdf/);
+    expect(problems).toHaveLength(2); // its light and its dark zip
+    for (const problem of problems) {
+      expect(problem).toMatch(/python\/basic\/first\/exercises\/one\.md/);
+      expect(problem).toMatch(/npm run pdf/);
+    }
   });
 
-  it('names every deck when the footer changed', () => {
+  it('names every zip when the footer changed', () => {
     const folder = publicFolderFor(fixture, 'Rodapé');
-    expect(staleExercisePdfs(fixture, folder, 'Outro rodapé')).toHaveLength(2);
+    expect(staleExercisePdfs(fixture, folder, 'Outro rodapé')).toHaveLength(4);
   });
 });

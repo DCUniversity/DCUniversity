@@ -28,6 +28,21 @@ test('the theme chosen on the homepage is kept on a slide, and can be switched b
   expect(await theme(page)).toBe('light');
 });
 
+test('the exercises download follows the theme: the dark zip in dark, the light zip in light', async ({ page }) => {
+  await page.goto('/#/');
+  await page.getByRole('button', { name: 'Mudar para o tema escuro' }).click();
+
+  await page.goto('/#/python/basic/variables/types/999'); // opens the last slide
+  await page.mouse.click(700, 400); // the end screen
+  const link = page.getByRole('link', { name: 'Baixar exercícios' });
+  await expect(link).toHaveAttribute('href', './exercises/python/basic/variables/types.escuro.zip');
+
+  await page.mouse.move(700, 300);
+  await page.getByRole('button', { name: 'Mudar para o tema claro' }).click();
+  await expect(link).toHaveAttribute('href', './exercises/python/basic/variables/types.zip');
+  await expect(link).toHaveAttribute('download', 'tipos-de-dados-exercicios.zip');
+});
+
 test('the computer setting is used when nothing was chosen', async ({ browser }) => {
   const context = await browser.newContext({ colorScheme: 'dark' });
   const page = await context.newPage();

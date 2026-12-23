@@ -175,6 +175,17 @@ describe('App', () => {
     expect(link.getAttribute('download')).toBe('tipos-exercicios.zip');
   });
 
+  it('links to the dark zip when the dark theme is on, with the same download name', () => {
+    window.localStorage.setItem('dcu.theme', 'dark');
+    window.location.hash = `${types}/2`;
+    const { container } = render(<App content={content} footer="Rodapé" />);
+    fireEvent.click(frame(container)); // the end screen
+
+    const link = screen.getByRole('link', { name: 'Baixar exercícios' });
+    expect(link.getAttribute('href')).toBe('./exercises/python/basic/variables/types.escuro.zip');
+    expect(link.getAttribute('download')).toBe('tipos-exercicios.zip');
+  });
+
   it('changes deck when the address changes (a pasted link, or the next deck button)', () => {
     window.location.hash = `${types}/2`;
     const { container } = render(<App content={content} footer="Rodapé" />);

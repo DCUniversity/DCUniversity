@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { strToU8, zipSync, type Zippable } from 'fflate';
 import type { ExerciseDocument } from '../../types/exercise';
-import { exercisePdfName } from '../../types/exerciseFile.ts';
+import { exercisePdfName, type ExerciseTheme } from '../../types/exerciseFile.ts';
 import { initHighlighter } from '../deck/highlightCode.ts';
 import { ContentError } from '../errors/ContentError.ts';
 import { MANIFEST_PATH, manifestFor } from './exerciseManifest.ts';
@@ -15,7 +15,8 @@ import { renderExerciseHtml } from './renderExerciseHtml.ts';
 import { verificadorPy } from './verificador.ts';
 
 interface Job {
-  path: string; // where the zip goes, relative to outDir
+  path: string; // where the light zip goes, relative to outDir
+  darkPath: string; // where the dark zip goes
   title: string;
   document: ExerciseDocument;
   files: Zippable; // the Python files of the zip, by name (no folder yet)
@@ -37,12 +38,13 @@ function readJobs(contentRoot: string): Job[] {
       python['verificador.py'] = strToU8(verificadorPy(tests));
       for (const file of files) python[file.name] = strToU8(file.content);
     }
-    return { path: deck.zipPath, title: deck.title, document, files: python };
+    return { path: deck.zipPath, darkPath: deck.darkZipPath, title: deck.title, document, files: python };
   });
 }
 
-// Makes the download of every deck's exercises into outDir (docs/specs/content/exercises-pdf.md):
-// a zip at exercises/<subject>/<level>/<group>/<deck file>.zip holding one folder with the PDF,
+// Makes the downloads of every deck's exercises into outDir (docs/specs/content/exercises-pdf.md):
+// a light zip at exercises/<subject>/<level>/<group>/<deck file>.zip and a dark one beside it at
+// <deck file>.escuro.zip, each holding one folder with the PDF (in the colors of its theme),
 // verificador.py and the exercise files, and exercises/manifest.json beside the zips. `footer` is
 // the text at the bottom right of every PDF page. Returns the zip files written. Nothing is written
 // when a document is not valid.
@@ -62,15 +64,21 @@ export async function buildExercisePdfs({
   const written: string[] = [];
   try {
     for (const job of jobs) {
-      const html = renderExerciseHtml(job.document, { title: job.title, fontCss: css });
-      const pdf = await maker.make(html, footer);
       const folder = `${fileSlug(job.title)}_exercicios`;
-      const entries: Zippable = { [exercisePdfName(job.title)]: new Uint8Array(pdf), ...job.files };
-      const zip = zipSync({ [folder]: entries }); // the files get the date of the build
-      const file = join(outDir, job.path);
-      mkdirSync(dirname(file), { recursive: true });
-      writeFileSync(file, zip);
-      written.push(file);
+      const zips: [ExerciseTheme, string][] = [
+        ['light', job.path],
+        ['dark', job.darkPath],
+      ];
+      for (const [theme, path] of zips) {
+        const html = renderExerciseHtml(job.document, { title: job.title, fontCss: css, theme });
+        const pdf = await maker.make(html, footer, theme);
+        const entries: Zippable = { [exercisePdfName(job.title)]: new Uint8Array(pdf), ...job.files };
+        const zip = zipSync({ [folder]: entries }); // the files get the date of the build
+        const file = join(outDir, path);
+        mkdirSync(dirname(file), { recursive: true });
+        writeFileSync(file, zip);
+        written.push(file);
+      }
     }
   } finally {
     await maker.close();

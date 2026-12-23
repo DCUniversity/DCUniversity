@@ -12,6 +12,10 @@ describe('listExerciseDecks', () => {
       'exercises/python/basic/first/one.zip',
       'exercises/python/basic/first/two.zip',
     ]);
+    expect(decks.map((deck) => deck.darkZipPath)).toEqual([
+      'exercises/python/basic/first/one.escuro.zip',
+      'exercises/python/basic/first/two.escuro.zip',
+    ]);
     expect(decks[0].documentPath).toBe('python/basic/first/exercises/one.md');
     expect(typeof decks[0].title).toBe('string');
     expect(decks[0].title.length).toBeGreaterThan(0);
