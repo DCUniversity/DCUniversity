@@ -73,6 +73,8 @@ How the "Baixar exercícios" button of a deck's end screen gets its file. What t
 
 - **Footer text: the site footer from config.json** (decided by the user, after comparing it with the sample's fixed text "Desgraça Club University" and with a new pdfFooter value). The PDFs read `footer` from `src/config.json` (today "DCU Computational University"), so the name lives in one place. This differs from the sample's text on purpose.
 
+- **Changed on 2026-12-22 (Status: draft): every zip holds a light PDF and a dark PDF** (the user asked that the PDFs match the theme the student uses, then chose this over two zips per deck with the download button picking the zip of the current theme). The site does not change: the student picks the file. Accepted costs, from the comparison: the PDF does not follow the site theme on its own; every download and the committed zips are about twice as big (2.1 MB today, about 4.2 MB estimated); `npm run pdf` takes about twice as long. The dark look, the dark PDF's name and how the build makes both are not decided yet.
+
 ## Details (Status: approved, my proposal for the small points, approved by the user)
 - Page number: bottom left, navy, "Página N de M", made with Playwright's footer template (`pageNumber` and `totalPages`); the footer text stays at the bottom right on the same line.
 - A Python block inside a problem (for example the code of a "Qual é o erro?" exercise) is colored with Shiki, the same engine the slides use, in the light theme, in a box with a light gray background; plain ```text blocks (input and output) are not colored and have no box.
